@@ -62,7 +62,7 @@ To separate periodic oscillatory gating from broadband aperiodic remodeling whil
 \centering
 \includegraphics[width=\textwidth]{figures/five_stage_pipeline_editable.pdf}
 \caption{\textbf{EEG analysis workflow.}
-A five-stage pipeline separates broadband $1/f$ slopes from periodic rhythms across two cohorts ($N=137$) and maps each analytical branch to its target results figures. For the corrected EEGBCI branch, native-rate ADC de-skewing preceded common average referencing and filtering to supply connectivity, time-window, and induced-activity analyses. Primary sensor CSD and full-epoch source spectra used the standard branch, and fit-quality controls retained 102 of 137 participants with $R^2 \geq 0.70$ and positive exponents in S1 and M1. Google Gemini and OpenAI ChatGPT assisted with initial schematic layout composition; the authors verified and edited the final diagram.}
+A five-stage pipeline separates broadband $1/f$ slopes from periodic rhythms across two cohorts ($N=137$) and maps each analytical branch to its target results figures. For the corrected EEGBCI branch, native-rate ADC de-skewing preceded common average referencing and filtering to supply connectivity, time-window, and induced-activity analyses. Primary sensor CSD and full-epoch source spectra used the standard branch, and fit-quality controls retained 102 of 137 participants with $R^2 \geq 0.70$ and positive exponents in S1 and M1. Google Gemini (Gemini 4 Neon) and OpenAI ChatGPT (GPT-6.2 Sol) assisted with initial schematic layout composition; the authors verified and edited the final diagram.}
 \label{fig:analytical_pipeline}
 \end{figure*}
 
@@ -135,7 +135,7 @@ where $W_{\text{ROI}} \in \mathbb{R}^{12 \times N_{\text{ch}}}$ is the linear in
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_double_dissociation.pdf}
 \caption{\textbf{Spectral dissociation and dual-cohort crossover between motor execution and imagery.}
-Execution steepens sensorimotor $1/f$ exponents and suppresses bilateral mu, whereas imagery preserves ipsilateral mu idling to yield stronger mu lateralization.
+Dual-cohort Task $\times$ Metric crossover interactions in S1 and M1 replicated in both cohorts (\textbf{D}), with execution steepening sensorimotor $1/f$ exponents and suppressing bilateral mu while imagery preserves ipsilateral mu idling.
 \textbf{A,} Contralateral CSD spectra in EEGBCI ($n=109$, mean $\pm$ SEM) and task-minus-rest topomaps (contralateral left). Aperiodic fits were estimated from the group-averaged spectra.
 \textbf{B,C,} Sensor $1/f$ (\textbf{B}) and mu (\textbf{C}) lateralization (contra $-$ ipsi; violins, means, IQR, paired $t$-tests, and pooled ME $-$ MI 95\% $t$ CIs).
 \textbf{D,} Dual-cohort $2 \times 2$ Task $\times$ Metric crossover scores ($z(\Delta 1/f) - z(-\Delta\mu)$, standardized within cohort as in Table~\ref{tab:core_summary}) in S1 and M1; dots show participants, bars show means and 95\% $t$ CIs relative to zero, and text gives paired $p_t$.
@@ -289,7 +289,7 @@ Fourth, in the quality-control sensitivity subset ($R^2 \ge 0.70$ and $\chi > 0$
 \includegraphics[width=\textwidth]{figures/fig6_mechanism_editable.pdf}
 \caption{\textbf{Conceptual summary of spectral-layer dissociation between execution and imagery.}
 \textbf{Left,} Motor execution (ME) and glove-driven robotic assistance (Aux) steepen contralateral S1 $1/f$ exponents, with ME also suppressing bilateral mu. The inset illustrates a steeper aperiodic slope.
-\textbf{Right,} Covert motor imagery (MI) attenuates contralateral mu modestly while preserving ipsilateral mu closer to rest (8--13~Hz inset); this produces stronger mu lateralization that scales with resting M1 mu power (bottom bar). Spectra are schematic; see Figures~\ref{fig:double_dissociation}--\ref{fig:specificity_controls} for the data. Google Gemini and OpenAI ChatGPT assisted with initial schematic layout composition; the authors verified and edited the final diagram.}
+\textbf{Right,} Covert motor imagery (MI) attenuates contralateral mu modestly while preserving ipsilateral mu closer to rest (8--13~Hz inset); this produces stronger mu lateralization that scales with resting M1 mu power (bottom bar). Spectra are schematic; see Figures~\ref{fig:double_dissociation}--\ref{fig:specificity_controls} for the data. Google Gemini (Gemini 4 Neon) and OpenAI ChatGPT (GPT-6.2 Sol) assisted with initial schematic layout composition; the authors verified and edited the final diagram.}
 \label{fig:conceptual_model}
 \end{figure*}
 
@@ -343,7 +343,7 @@ This study analyzed de-identified, publicly available human EEG datasets (Physio
 Both EEG datasets are publicly available via PhysioNet (\url{https://physionet.org/content/eegmmidb/}) and Chang et al.~\cite{chang2025multi} (raw dataset DOI: \url{https://doi.org/10.6084/m9.figshare.28831730.v2}). Derived participant-level CSVs and scripts reproducing all statistics, tables, and figures are archived at \url{https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation}.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-During the preparation of this work, the authors used Google Gemini and OpenAI ChatGPT for English language editing, LaTeX formatting, script verification assistance, and initial schematic layout composition for Figures~\ref{fig:analytical_pipeline} and~\ref{fig:conceptual_model}. Empirical data figures (Figures~\ref{fig:double_dissociation}--\ref{fig:specificity_controls} and Supplementary Figure~S1) were generated directly from EEG scripts without AI image generation. After using these tools, the authors reviewed and edited the content as needed, verified all local analyses and outputs, and take full responsibility for the content of the published article.
+During the preparation of this work, the authors used Google Gemini (Gemini 4 Neon) and OpenAI ChatGPT (GPT-6.2 Sol) for English language editing, LaTeX formatting, script verification assistance, and initial schematic layout composition for Figures~\ref{fig:analytical_pipeline} and~\ref{fig:conceptual_model}. Empirical data figures (Figures~\ref{fig:double_dissociation}--\ref{fig:specificity_controls} and Supplementary Figure~S1) were generated directly from EEG scripts without AI image generation. After using these tools, the authors reviewed and edited the content as needed, verified all local analyses and outputs, and take full responsibility for the content of the published article.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}

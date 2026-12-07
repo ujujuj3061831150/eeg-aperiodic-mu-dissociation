@@ -812,7 +812,7 @@ def make_fig2(eb2, ch2, eb3):
     rng = np.random.default_rng(7)
     fig = plt.figure(figsize=(7.4, 7.62), constrained_layout=True)
     fig.get_layout_engine().set(rect=[0.0, 0.0, 1.0, 0.962])
-    gs = GridSpec(3, 2, figure=fig, height_ratios=[0.82, 1.0, 1.05], hspace=0.22, wspace=0.10)
+    gs = GridSpec(3, 2, figure=fig, height_ratios=[0.82, 1.0, 1.05], hspace=0.25, wspace=0.10)
 
     rois = ["S1", "M1", "SMA", "PMd", "PPC", "Occ"]
     comb = pd.concat([
@@ -906,14 +906,18 @@ def make_fig2(eb2, ch2, eb3):
     for lx, ly, lbl in [(x_col0, y_top_b, "A"), (x_col1, y_top_b, "B"), (x_col0, y_bot_c, "C"), (x_col1, y_bot_c, "D")]:
         fig.text(lx, ly, lbl, fontsize=11.0, fontweight="bold", ha="left", va="bottom", color="#111111")
 
-    # Add clear row labels distinguishing within-task cortical maps (top) from paired contrasts (middle)
+    # Add clear row labels distinguishing within-task cortical maps (top), paired contrasts (middle), and phase coupling (bottom)
     x_mid = 0.5 * (ax_a.get_position().x0 + ax_b.get_position().x1)
     y_row0_hdr = min(0.992, max(ax_brain_a.get_tightbbox(renderer).y1, ax_brain_b.get_tightbbox(renderer).y1) / fig_h + 0.008)
     y_cb_min = min(ax_brain_a.get_tightbbox(renderer).y0, ax_brain_b.get_tightbbox(renderer).y0) / fig_h
     y_row1_hdr = 0.5 * (y_cb_min + max(ax_a.get_position().y1, ax_b.get_position().y1))
+    y_row1_bot = min(ax_a.get_tightbbox(renderer).y0, ax_b.get_tightbbox(renderer).y0) / fig_h
+    y_row2_hdr = 0.5 * (y_row1_bot + max(ax_c.get_position().y1, ax_d.get_position().y1))
     fig.text(x_mid, y_row0_hdr, "Within-task lateralization", fontsize=8.4, fontweight="bold",
              color="#22272D", ha="center", va="bottom")
     fig.text(x_mid, y_row1_hdr, "Paired ME − MI", fontsize=8.4, fontweight="bold",
+             color="#22272D", ha="center", va="center")
+    fig.text(x_mid, y_row2_hdr, "Phase coupling", fontsize=8.4, fontweight="bold",
              color="#22272D", ha="center", va="center")
     return fig
 
@@ -998,9 +1002,8 @@ def make_fig3(ch2, ch3, eb3):
     # Subtle highlight border on the Post column (x=2) where Aux diverges
     from matplotlib.patches import Rectangle
     ax.add_patch(Rectangle((1.51, -0.49), 0.98, 3.98, fill=False, edgecolor="#333333", lw=0.85, ls="--", zorder=5))
-    ax.set_title(rf"Chang2025 S1 $1/f$ Dynamics ($n$ = 28)", fontsize=8.0, pad=23.5)
-    ax.text(2.0, -0.54, "Post-task · 4.0–5.2 s\n" + rf"Aux > MI ($p={p_aux_mi:.3f}$), ME ($2.14\times 10^{{-4}}$)",
-            ha="center", va="bottom", fontsize=6.4, color="#22272D")
+    ax.set_title(" ", fontsize=8.0, pad=14.5)
+    ax.text(2.0, -0.54, "Post-task", ha="center", va="bottom", fontsize=6.6, color="#22272D")
 
     cb = plt.colorbar(im, ax=ax, fraction=0.045, pad=0.04, shrink=0.82)
     cb.outline.set_visible(False)
@@ -1042,8 +1045,8 @@ def make_fig3(ch2, ch3, eb3):
 
     ax_d1.set(yticks=y_d1 + 0.10, yticklabels=[s[3] for s in exp_specs],
               xlim=(-1.04, 1.04), xticks=[-1.0, -0.5, 0.0, 0.5, 1.0], ylim=(-0.34, 2.58),
-              xlabel=r"Late $-$ Early $1/f$ Lat.",
-              title="EEGBCI Early-to-Late Change")
+              xlabel=r"Late $-$ Early $1/f$ Lat.")
+    ax_d1.set_title(" ", fontsize=8.0, pad=14.5)
     ax_d1.tick_params(axis="x", labelsize=6.8)
     ax_d1.tick_params(axis="y", length=0, labelsize=7.0)
     ax_d1.xaxis.label.set_size(7.2)
@@ -1074,6 +1077,15 @@ def make_fig3(ch2, ch3, eb3):
 
     align_panel_labels_grid(fig, np.array([[axes[0, 0], axes[0, 1]], [axes[1, 0], ax_d1]]),
                             ["A", "B", "C", "D"], fontsize=11.0)
+    # Place C and D titles on one shared vertical baseline cleanly above "Post-task"
+    fig.canvas.draw()
+    pos_c = axes[1, 0].get_position()
+    pos_d = ax_d1.get_position()
+    y_cd_title = max(pos_c.y1, pos_d.y1) + 0.036
+    fig.text(0.5 * (pos_c.x0 + pos_c.x1), y_cd_title, r"Chang2025 ($n$ = 28): S1 $1/f$ by Window",
+             ha="center", va="bottom", fontsize=8.0, color="#111111")
+    fig.text(0.5 * (pos_d.x0 + pos_d.x1), y_cd_title, r"EEGBCI ($n$ = 109): Late $-$ Early Shift",
+             ha="center", va="bottom", fontsize=8.0, color="#111111")
     return fig
 
 
