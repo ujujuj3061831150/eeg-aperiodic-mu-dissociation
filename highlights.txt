@@ -2,4 +2,4 @@
 - Execution steepens contralateral S1/M1 1/f slope and suppresses bilateral mu
 - Imagery yields stronger mu lateralization by preserving ipsilateral mu idling
 - Glove-driven robotic assistance also elicits contralateral S1 1/f steepening
-- Trait resting M1 mu power predicts imagery lateralization but not ME 1/f slope
+- Resting M1 mu predicts imagery-related mu lateralization
