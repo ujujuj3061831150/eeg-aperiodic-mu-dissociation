@@ -16,6 +16,7 @@ __pycache__/
 # Internal draft history & local workspace notes
 .codex-attachments/
 archive/
+submission_package/
 HANDOFF.md
 修订稿落实情况审计报告.md
 图表优化建议.md
