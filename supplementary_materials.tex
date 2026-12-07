@@ -35,7 +35,7 @@ Removing sequential multiplexed sampling delays collapses spurious zero-lag dwPL
 \scriptsize
 \setlength{\tabcolsep}{4.5pt}
 \begin{longtable}{llrcclcr}
-\caption{\textbf{Complete statistical summary across all primary-cohort, per-cohort, interaction, six-paradigm, connectivity, late-window, and control families.} Mean differences (first minus second term, or task minus zero, matching the contrast label), 95\% $t$-confidence intervals, Cohen's $d_z$, two-sided paired or one-sample $t$-statistics, and parametric $p_t$ / Wilcoxon $p_w$ / Benjamini--Hochberg $p_{\text{FDR}}$ are reported for all 89 primary-cohort contrasts (exact machine-readable values appear in \texttt{supplementary\_table\_s1.csv}; external Cho2017 validation appears in Table~S4).} \\
+\caption{\textbf{Complete statistical summary across all primary-cohort, per-cohort, interaction, six-paradigm, connectivity, late-window, and control families.} Mean differences (first minus second term, or task minus zero, matching the contrast label), 95\% $t$-confidence intervals, Cohen's $d_z$, two-sided paired or one-sample $t$-statistics, and parametric $p_t$ / Wilcoxon $p_w$ / Benjamini--Hochberg $p_{\text{FDR}}$ are reported for all 89 primary-cohort contrasts (SMA denotes SMA/SFG; exact machine-readable values appear in \texttt{Supplementary\_Table\_S1.csv}; external Cho2017 validation appears in Table~S4).} \\
 \toprule
 Contrast & Cohort & $n$ & Diff & 95\% CI & $d_z$ & $t$ & $p_t$ / $p_w$ / $p_{\text{FDR}}$ \\
 \midrule
@@ -219,7 +219,7 @@ Source coupling (dwPLI, PSI) & EEGBCI ($109$); Chang2025 ($28$) & $[0.5, 3.8]$~s
 Rehabilitation modalities & Chang2025 ($n=28$, 6 tasks) & $[0.5, 3.8]$~s vs.\ zero & Standard (1--45~Hz eLORETA) & 12-test (6 modalities $\times$ 2 metrics) \\
 Temporal dynamics & EEGBCI ($109$); Chang2025 ($28$) & Early $[0.2,1.2]$, Late $[1.5,3.8]$, Post $[4.0,5.2]$~s (Post: Chang2025 only) & ADC de-skewed (EEGBCI) / Std & 4 late-window contrasts (2 ROIs $\times$ 2 cohorts) BH-FDR \\
 Trait vs.\ pre-trial state & EEGBCI ($n=109$); Cho2017 ($N=52$) & Paired T0 $[0.5, 3.8]$~s (EEGBCI); 66.0--66.5~s rest (Cho2017) & Standard source + LME (trait); ADC de-skewed (state) & Cross-run, ratio, 8-outlier, and external Cho2017 (Fig.~S2B) \\
-Induced ERPsub \& Orth & Combined ($N=137$); Aux ($n=28$) & $[0.5, 3.8]$~s ERP-subtracted & ADC de-skewed (EEGBCI) / Std & 4-test control BH-FDR \\
+Induced ERPsub \& Orth & Combined ($N=137$); Aux ($n=28$) & $[0.5, 3.8]$~s ERP-subtracted & ADC de-skewed (EEGBCI) / Std & 4-test control BH-FDR (Combined); unadjusted (Aux) \\
 Fit-quality QC sensitivity & Primary ($n=102/137$); Cho2017 ($35/50$) & Full epoch ($R^2 \ge 0.70$, $\chi>0$) & Standard (all 8 primary cells) & Subset replication + EMG MWU (Tables~S2, S4) \\
 External EEG--EMG validation & Cho2017 ($N=52$; strict $n=50$) & $[0.5, 3.0]$~s / 66.0--66.5~s eyes-open rest & Standard (1--45~Hz eLORETA; 1--55~Hz CSD); 20--200~Hz EMG screen & 3-site BH-FDR + sensitivity grid (Table~S4, Fig.~S2) \\
 \bottomrule
