@@ -1,0 +1,25 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.spl
+*.synctex.gz
+
+# Python & scratch artifacts
+__pycache__/
+*.pyc
+*.bak*
+*.test*.pdf
+
+# Internal draft history & local workspace notes
+.codex-attachments/
+archive/
+HANDOFF.md
+修订稿落实情况审计报告.md
+图表优化建议.md
+审稿意见_manuscript.md
+投稿修改执行清单_整合版.md
+.DS_Store
+Thumbs.db
