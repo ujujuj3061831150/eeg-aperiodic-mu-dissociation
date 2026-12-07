@@ -50,6 +50,9 @@ EEGBCI_ROOT = os.path.abspath(
 CHANG_ROOT = os.path.abspath(
     os.environ.get("CHANG_ROOT", os.path.join(BCI_DATA_ROOT, "MNE-chang2025-data"))
 )
+CHO2017_ROOT = os.path.abspath(
+    os.environ.get("CHO2017_ROOT", os.path.join(BCI_DATA_ROOT, "Cho2017"))
+)
 
 
 def project_path(*parts):
