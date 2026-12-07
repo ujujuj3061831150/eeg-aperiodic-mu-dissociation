@@ -1,5 +1,5 @@
 - Overt movement and imagery dissociate across 1/f and periodic mu EEG layers
 - Execution steepens contralateral S1/M1 1/f slope and suppresses bilateral mu
-- Imagery yields stronger mu lateralization by preserving ipsilateral mu idling
-- Glove-driven robotic assistance also elicits contralateral S1 1/f steepening
-- Resting M1 mu predicts imagery-related mu lateralization
+- Imagery produces stronger mu lateralization by preserving ipsilateral mu idling
+- Glove-driven robotic assistance elicits contralateral S1 1/f steepening
+- Resting M1 mu predicts imagery mu lateralization across two independent cohorts

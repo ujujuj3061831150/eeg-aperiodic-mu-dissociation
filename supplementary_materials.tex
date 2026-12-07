@@ -35,7 +35,7 @@ Removing sequential multiplexed sampling delays collapses spurious zero-lag dwPL
 \scriptsize
 \setlength{\tabcolsep}{4.5pt}
 \begin{longtable}{llrcclcr}
-\caption{\textbf{Complete statistical summary across all primary, per-cohort, interaction, six-paradigm, connectivity, late-window, and control families.} Mean differences (first minus second term, or task minus zero, matching the contrast label), 95\% $t$-confidence intervals, Cohen's $d_z$, two-sided paired or one-sample $t$-statistics, and parametric $p_t$ / Wilcoxon $p_w$ / Benjamini--Hochberg $p_{\text{FDR}}$ are reported for all 89 contrasts (exact machine-readable values are also provided in \texttt{supplementary\_table\_s1.csv}).} \\
+\caption{\textbf{Complete statistical summary across all primary-cohort, per-cohort, interaction, six-paradigm, connectivity, late-window, and control families.} Mean differences (first minus second term, or task minus zero, matching the contrast label), 95\% $t$-confidence intervals, Cohen's $d_z$, two-sided paired or one-sample $t$-statistics, and parametric $p_t$ / Wilcoxon $p_w$ / Benjamini--Hochberg $p_{\text{FDR}}$ are reported for all 89 primary-cohort contrasts (exact machine-readable values appear in \texttt{supplementary\_table\_s1.csv}; external Cho2017 validation appears in Table~S4).} \\
 \toprule
 Contrast & Cohort & $n$ & Diff & 95\% CI & $d_z$ & $t$ & $p_t$ / $p_w$ / $p_{\text{FDR}}$ \\
 \midrule
@@ -168,7 +168,7 @@ Orth(M1|S1) M1 $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0358 & [-0.0009, +0.0
 \normalsize
 \begin{table}[ht!]
 \centering
-\caption{\textbf{Eight-cell conjunctive spectral fit-quality (QC) breakdown and $2 \times 2$ interaction replication.} Participants were retained in the QC subset ($n = 102/137$) only if all eight primary source cells (ME/MI $\times$ S1/M1 $\times$ Contra/Ipsi) satisfied both $R^2 \ge 0.70$ and $\chi > 0$. \textbf{Top:} Participant retention and full-cohort eight-cell mean $R^2$ medians; in EEGBCI, excluded participants ($n = 30$) showed higher resting 40--55~Hz broadband EMG log-power at temporal electrodes (median $-5.155$ vs.\ $-5.641$, Mann--Whitney $p = 1.12 \times 10^{-5}$) and flatter resting temporal $1/f$ exponents (median $0.586$ vs.\ $1.160$, $p = 1.15 \times 10^{-5}$) than retained participants ($n = 79$). \textbf{Bottom:} Replication of the $2 \times 2$ Task $\times$ Metric crossover interaction in the QC subset under the same pooled standardization and nine-test BH-FDR family as Table~1.}
+\caption{\textbf{Eight-cell conjunctive spectral fit-quality (QC) breakdown and $2 \times 2$ interaction replication.} Participants were retained in the QC subset ($n = 102/137$) only if all eight primary source cells (ME/MI $\times$ S1/M1 $\times$ Contra/Ipsi) satisfied both $R^2 \ge 0.70$ and $\chi > 0$. \textbf{Top:} Participant retention and full-cohort eight-cell mean $R^2$ medians; in EEGBCI, excluded participants ($n = 30$) showed higher resting 40--55~Hz broadband EMG log-power at temporal electrodes (median $-5.155$ vs.\ $-5.641$, Mann--Whitney $p = 1.12 \times 10^{-5}$) and flatter resting temporal $1/f$ exponents (median $0.586$ vs.\ $1.160$, $p = 1.15 \times 10^{-5}$) than retained participants ($n = 79$). \textbf{Bottom:} Replication of the $2 \times 2$ Task $\times$ Metric crossover interaction in the QC subset under the same within-sample ME/MI-pooled standardization and nine-test BH-FDR family as Table~1.}
 \label{tab:qc_breakdown}
 \small
 \begin{tabular}{lccccccc}
@@ -218,10 +218,10 @@ Full-epoch 6-ROI sources & Combined ($N=137$: $109+28$) & $[0.5, 3.8]$~s / T0 ($
 Source coupling (dwPLI, PSI) & EEGBCI ($109$); Chang2025 ($28$) & $[0.5, 3.8]$~s full epoch & ADC de-skewed (EEGBCI) / Std & 12-edge BH-FDR per cohort \\
 Rehabilitation modalities & Chang2025 ($n=28$, 6 tasks) & $[0.5, 3.8]$~s vs.\ zero & Standard (1--45~Hz eLORETA) & 12-test (6 modalities $\times$ 2 metrics) \\
 Temporal dynamics & EEGBCI ($109$); Chang2025 ($28$) & Early $[0.2,1.2]$, Late $[1.5,3.8]$, Post $[4.0,5.2]$~s (Post: Chang2025 only) & ADC de-skewed (EEGBCI) / Std & 4 late-window contrasts (2 ROIs $\times$ 2 cohorts) BH-FDR \\
-Trait vs.\ pre-trial state & EEGBCI ($n=109$) & Paired T0 $[0.5, 3.8]$~s bins & Standard source + LME (trait); ADC de-skewed (pre-trial state) & Cross-run, ratio, and 8-outlier checks \\
+Trait vs.\ pre-trial state & EEGBCI ($n=109$); Cho2017 ($N=52$) & Paired T0 $[0.5, 3.8]$~s (EEGBCI); 66.0--66.5~s rest (Cho2017) & Standard source + LME (trait); ADC de-skewed (state) & Cross-run, ratio, 8-outlier, and external Cho2017 (Fig.~S2B) \\
 Induced ERPsub \& Orth & Combined ($N=137$); Aux ($n=28$) & $[0.5, 3.8]$~s ERP-subtracted & ADC de-skewed (EEGBCI) / Std & 4-test control BH-FDR \\
-Fit-quality QC sensitivity & QC subset ($n=102/137$) & Full epoch ($R^2 \ge 0.70$, $\chi>0$) & Standard (all 8 primary cells) & Subset replication + EMG MWU (Table~S2) \\
-External EEG--EMG validation & Cho2017 ($N=52$; strict $n=50$) & $[0.5, 3.0]$~s / standalone eyes-open rest & Standard (1--45~Hz eLORETA; 1--55~Hz CSD); 20--200~Hz EMG screen & 3-site BH-FDR + sensitivity grid (Table~S4, Fig.~S2) \\
+Fit-quality QC sensitivity & Primary ($n=102/137$); Cho2017 ($35/50$) & Full epoch ($R^2 \ge 0.70$, $\chi>0$) & Standard (all 8 primary cells) & Subset replication + EMG MWU (Tables~S2, S4) \\
+External EEG--EMG validation & Cho2017 ($N=52$; strict $n=50$) & $[0.5, 3.0]$~s / 66.0--66.5~s eyes-open rest & Standard (1--45~Hz eLORETA; 1--55~Hz CSD); 20--200~Hz EMG screen & 3-site BH-FDR + sensitivity grid (Table~S4, Fig.~S2) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -242,49 +242,40 @@ In EEGBCI ($n = 109$), expressing MI M1 mu lateralization as a full-sample linea
 
 \begin{table}[ht!]
 \centering
-\caption{\textbf{External validation sensitivity analyses in Cho2017 ($N = 52$, simultaneous 64-channel EEG and 4-channel forearm EMG).} Standardized $2 \times 2$ Task $\times$ Metric crossover scores ($z(\Delta 1/f) - z(-\Delta\mu)$) with 95\% $t$ confidence intervals, Cohen's $d_z$, two-sided paired $t$-test ($p_t$), three-site BH-FDR ($p_{\text{FDR}}$), and Wilcoxon signed-rank ($p_w$) across S1, M1, and C3/C4 CSD. Active-arm EMG increased $2.73\times$ over pre-cue baseline during ME (inactive arm $1.00\times$) vs.\ $1.02\times$ during MI (mean per-participant pass rate $95.0\%$ at EMG $\le 1.5\times$); across all 52 participants, $\log_{10}(\text{ME EMG ratio})$ was not negatively correlated with ME S1 $1/f$ lateralization ($r = +0.163, p = 0.248$). Eight-cell QC subsets applied the same inclusion rule as Table~S2 ($R^2 \ge 0.70$ and $\chi > 0$ across all eight all-trial ME and MI bilateral S1/M1 cells; $37/52$ overall, $35/50$ in the strict 20-trial/hand EMG-screened cohort).}
+\caption{\textbf{External validation sensitivity analyses and decompositions in Cho2017 ($N = 52$, simultaneous 64-channel EEG and 4-channel forearm EMG).} Top block: standardized $2 \times 2$ Task $\times$ Metric crossover scores ($z(\Delta 1/f) - z(-\Delta\mu)$, within-sample ME/MI-pooled standardization) with 95\% $t$ confidence intervals, Cohen's $d_z$, two-sided paired $t$-test ($p_t$), three-site BH-FDR ($p_{\text{FDR}}$), and Wilcoxon signed-rank ($p_w$) across S1, M1, and C3/C4 CSD. Bottom blocks: paired $\text{ME} - \text{MI}$ unilateral and single-metric lateralization decompositions in the primary strict cohort ($n = 50$). Active-arm EMG increased $2.73\times$ over pre-cue baseline during ME (inactive arm $1.00\times$) vs.\ $1.02\times$ during MI (mean per-participant pass rate $95.0\%$ at EMG $\le 1.5\times$); across all 52 participants, $\log_{10}(\text{ME EMG ratio})$ did not significantly correlate with ME S1 $1/f$ lateralization ($r = +0.163, p = 0.248$). Eight-cell QC subsets applied the same fixed all-trial participant mask as Table~S2 ($R^2 \ge 0.70$ and $\chi > 0$ across all eight all-trial ME and MI bilateral S1/M1 cells, avoiding draw-dependent subset changes; $37/52$ overall, $35/50$ in the strict 20-trial/hand EMG-screened cohort).}
 \label{tab:cho2017_val}
 \scriptsize
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{4.0pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Sensitivity Analysis & $n$ & Site & Mean $X$ ($z$) & 95\% CI & $d_z$ & $t$ ($p_t$ / $p_{\text{FDR}}$) & $p_w$ \\
+Sensitivity Analysis / Contrast & $n$ & Site & Mean Diff & 95\% CI & $d_z$ & $t$ ($p_t$ / $p_{\text{FDR}}$) & $p_w$ \\
 \midrule
 \textbf{Primary: Strict 20/hand, EMG $\le 1.5\times$} & 50 & S1 & $+0.718$ & $[+0.150,\ +1.286]$ & $+0.359$ & $+2.538$ ($0.0144$ / $0.0144$) & $0.0345$ \\
 \quad (excludes \texttt{S29}, \texttt{S34}) & 50 & M1 & $+1.000$ & $[+0.436,\ +1.565]$ & $+0.504$ & $+3.561$ ($8.33 \times 10^{-4}$ / $0.0014$) & $0.0020$ \\
  & 50 & C3/C4 CSD & $+0.860$ & $[+0.369,\ +1.350]$ & $+0.498$ & $+3.523$ ($9.35 \times 10^{-4}$ / $0.0014$) & $0.0011$ \\
-\addlinespace[2pt]
-Up-to-20/hand, EMG $\le 1.5\times$ & 51 & S1 & $+0.767$ & $[+0.207,\ +1.326]$ & $+0.386$ & $+2.754$ ($0.0082$ / $0.0082$) & $0.0216$ \\
-\quad (\texttt{S34}: 55 L / 6 R clean MI) & 51 & M1 & $+1.014$ & $[+0.465,\ +1.563]$ & $+0.519$ & $+3.709$ ($5.23 \times 10^{-4}$ / $0.0016$) & $0.0015$ \\
- & 51 & C3/C4 CSD & $+0.789$ & $[+0.304,\ +1.273]$ & $+0.458$ & $+3.268$ ($0.0020$ / $0.0029$) & $0.0038$ \\
-\addlinespace[2pt]
-All trials (unscreened) & 52 & S1 & $+0.655$ & $[+0.106,\ +1.205]$ & $+0.332$ & $+2.394$ ($0.0204$ / $0.0204$) & $0.0502$ \\
- & 52 & M1 & $+0.951$ & $[+0.454,\ +1.448]$ & $+0.533$ & $+3.840$ ($3.41 \times 10^{-4}$ / $0.0010$) & $8.04 \times 10^{-4}$ \\
- & 52 & C3/C4 CSD & $+0.844$ & $[+0.311,\ +1.377]$ & $+0.441$ & $+3.178$ ($0.0025$ / $0.0038$) & $0.0074$ \\
-\addlinespace[2pt]
-Trial-matched 20/hand (unscreened) & 52 & S1 & $+0.735$ & $[+0.164,\ +1.307]$ & $+0.358$ & $+2.583$ ($0.0127$ / $0.0127$) & $0.0323$ \\
- & 52 & M1 & $+0.939$ & $[+0.370,\ +1.508]$ & $+0.460$ & $+3.314$ ($0.0017$ / $0.0051$) & $0.0042$ \\
- & 52 & C3/C4 CSD & $+0.732$ & $[+0.229,\ +1.234]$ & $+0.405$ & $+2.921$ ($0.0052$ / $0.0078$) & $0.0076$ \\
-\addlinespace[2pt]
-EMG $\le 1.5\times$ (all clean MI trials) & 51 & S1 & $+0.706$ & $[+0.162,\ +1.250]$ & $+0.365$ & $+2.605$ ($0.0121$ / $0.0121$) & $0.0233$ \\
- & 51 & M1 & $+0.980$ & $[+0.493,\ +1.467]$ & $+0.566$ & $+4.040$ ($1.84 \times 10^{-4}$ / $5.52 \times 10^{-4}$) & $4.89 \times 10^{-4}$ \\
- & 51 & C3/C4 CSD & $+0.880$ & $[+0.338,\ +1.422]$ & $+0.457$ & $+3.261$ ($0.0020$ / $0.0030$) & $0.0048$ \\
-\addlinespace[2pt]
-Strict EMG $\le 1.2\times$ (all clean MI) & 50 & S1 & $+0.773$ & $[+0.233,\ +1.313]$ & $+0.407$ & $+2.876$ ($0.0059$ / $0.0059$) & $0.0103$ \\
- & 50 & M1 & $+0.878$ & $[+0.323,\ +1.433]$ & $+0.449$ & $+3.177$ ($0.0026$ / $0.0039$) & $0.0048$ \\
- & 50 & C3/C4 CSD & $+0.958$ & $[+0.435,\ +1.481]$ & $+0.520$ & $+3.680$ ($5.80 \times 10^{-4}$ / $0.0017$) & $6.98 \times 10^{-4}$ \\
-\addlinespace[2pt]
-Drop top 25\% EMG MI trials/hand & 52 & S1 & $+0.721$ & $[+0.185,\ +1.257]$ & $+0.374$ & $+2.700$ ($0.0094$ / $0.0094$) & $0.0143$ \\
- & 52 & M1 & $+0.911$ & $[+0.387,\ +1.436]$ & $+0.484$ & $+3.488$ ($0.0010$ / $0.0030$) & $0.0027$ \\
- & 52 & C3/C4 CSD & $+0.767$ & $[+0.245,\ +1.289]$ & $+0.409$ & $+2.948$ ($0.0048$ / $0.0072$) & $0.0114$ \\
-\addlinespace[2pt]
-8-cell QC $\cap$ strict 20/hand EMG $\le 1.5\times$ & 35 & S1 & $+0.827$ & $[+0.133,\ +1.522]$ & $+0.409$ & $+2.421$ ($0.0210$ / $0.0210$) & $0.0515$ \\
- & 35 & M1 & $+1.416$ & $[+0.761,\ +2.071]$ & $+0.742$ & $+4.392$ ($1.04 \times 10^{-4}$ / $3.11 \times 10^{-4}$) & $2.08 \times 10^{-4}$ \\
- & 35 & C3/C4 CSD & $+0.692$ & $[+0.205,\ +1.180]$ & $+0.488$ & $+2.887$ ($0.0067$ / $0.0101$) & $0.0174$ \\
-\addlinespace[2pt]
-8-cell QC $\cap$ up-to-20 EMG $\le 1.5\times$ & 36 & S1 & $+0.886$ & $[+0.208,\ +1.564]$ & $+0.442$ & $+2.654$ ($0.0119$ / $0.0175$) & $0.0283$ \\
- & 36 & M1 & $+1.410$ & $[+0.784,\ +2.037]$ & $+0.762$ & $+4.572$ ($5.80 \times 10^{-5}$ / $1.74 \times 10^{-4}$) & $1.17 \times 10^{-4}$ \\
- & 36 & C3/C4 CSD & $+0.603$ & $[+0.112,\ +1.093]$ & $+0.416$ & $+2.495$ ($0.0175$ / $0.0175$) & $0.0442$ \\
+\addlinespace[1.5pt]
+Up-to-20/hand, EMG $\le 1.5\times$ (\texttt{S34}: 55 L / 6 R) & 51 & S1 / M1 / C3--C4 & $+0.767 / +1.014 / +0.789$ & -- & $+0.386 / +0.519 / +0.458$ & $p_{\text{FDR}} = 0.0082 / 0.0016 / 0.0029$ & $0.0216 / 0.0015 / 0.0038$ \\
+All trials (unscreened) & 52 & S1 / M1 / C3--C4 & $+0.655 / +0.951 / +0.844$ & -- & $+0.332 / +0.533 / +0.441$ & $p_{\text{FDR}} = 0.0204 / 0.0010 / 0.0038$ & $0.0502 / 8.04{\times}10^{-4} / 0.0074$ \\
+Trial-matched 20/hand (unscreened) & 52 & S1 / M1 / C3--C4 & $+0.735 / +0.939 / +0.732$ & -- & $+0.358 / +0.460 / +0.405$ & $p_{\text{FDR}} = 0.0127 / 0.0051 / 0.0078$ & $0.0323 / 0.0042 / 0.0076$ \\
+EMG $\le 1.5\times$ (all clean MI trials) & 51 & S1 / M1 / C3--C4 & $+0.706 / +0.980 / +0.880$ & -- & $+0.365 / +0.566 / +0.457$ & $p_{\text{FDR}} = 0.0121 / 5.52{\times}10^{-4} / 0.0030$ & $0.0233 / 4.89{\times}10^{-4} / 0.0048$ \\
+Strict EMG $\le 1.2\times$ (all clean MI) & 50 & S1 / M1 / C3--C4 & $+0.773 / +0.878 / +0.958$ & -- & $+0.407 / +0.449 / +0.520$ & $p_{\text{FDR}} = 0.0059 / 0.0039 / 0.0017$ & $0.0103 / 0.0048 / 6.98{\times}10^{-4}$ \\
+Drop top 25\% EMG MI trials/hand & 52 & S1 / M1 / C3--C4 & $+0.721 / +0.911 / +0.767$ & -- & $+0.374 / +0.484 / +0.409$ & $p_{\text{FDR}} = 0.0094 / 0.0030 / 0.0072$ & $0.0143 / 0.0027 / 0.0114$ \\
+8-cell QC $\cap$ strict 20/hand EMG $\le 1.5\times$ & 35 & S1 / M1 / C3--C4 & $+0.827 / +1.416 / +0.692$ & -- & $+0.409 / +0.742 / +0.488$ & $p_{\text{FDR}} = 0.0210 / 3.11{\times}10^{-4} / 0.0101$ & $0.0515 / 2.08{\times}10^{-4} / 0.0174$ \\
+8-cell QC $\cap$ up-to-20 EMG $\le 1.5\times$ & 36 & S1 / M1 / C3--C4 & $+0.886 / +1.410 / +0.603$ & -- & $+0.442 / +0.762 / +0.416$ & $p_{\text{FDR}} = 0.0175 / 1.74{\times}10^{-4} / 0.0175$ & $0.0283 / 1.17{\times}10^{-4} / 0.0442$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Strict Cohort Unilateral Decomposition ($\text{ME} - \text{MI}$, $n = 50$)}} \\
+Contralateral $1/f$ exponent & 50 & S1 & $+0.158$ & $[+0.093,\ +0.223]$ & $+0.687$ & $+4.857$ ($1.26 \times 10^{-5}$) & $1.88 \times 10^{-5}$ \\
+Contralateral $1/f$ exponent & 50 & M1 & $+0.144$ & $[+0.083,\ +0.204]$ & $+0.679$ & $+4.801$ ($1.53 \times 10^{-5}$) & $1.23 \times 10^{-5}$ \\
+Ipsilateral periodic mu ($\log_{10}$) & 50 & S1 & $-0.065$ & $[-0.105,\ -0.025]$ & $-0.462$ & $-3.265$ ($0.0020$) & $3.67 \times 10^{-4}$ \\
+Ipsilateral periodic mu ($\log_{10}$) & 50 & M1 & $-0.080$ & $[-0.116,\ -0.044]$ & $-0.633$ & $-4.476$ ($4.55 \times 10^{-5}$) & $2.56 \times 10^{-5}$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Strict Cohort Single-Metric Lateralization ($\text{ME} - \text{MI}$, $n = 50$)}} \\
+$1/f$ lateralization ($\text{Contra} - \text{Ipsi}$) & 50 & S1 & $+0.042$ & $[-0.007,\ +0.091]$ & $+0.243$ & $+1.719$ ($0.0919$) & $0.1011$ \\
+$1/f$ lateralization ($\text{Contra} - \text{Ipsi}$) & 50 & M1 & $+0.042$ & $[-0.003,\ +0.088]$ & $+0.263$ & $+1.860$ ($0.0689$) & $0.0693$ \\
+$1/f$ lateralization ($\text{Contra} - \text{Ipsi}$) & 50 & C3/C4 CSD & $+0.047$ & $[+0.010,\ +0.083]$ & $+0.366$ & $+2.587$ ($0.0127$) & $0.0255$ \\
+Periodic mu lateralization ($\log_{10}$) & 50 & S1 & $+0.021$ & $[+0.001,\ +0.041]$ & $+0.295$ & $+2.087$ ($0.0422$) & $0.0530$ \\
+Periodic mu lateralization ($\log_{10}$) & 50 & M1 & $+0.037$ & $[+0.015,\ +0.060]$ & $+0.464$ & $+3.283$ ($0.0019$) & $0.0024$ \\
+Periodic mu lateralization ($\log_{10}$) & 50 & C3/C4 CSD & $+0.028$ & $[+0.006,\ +0.051]$ & $+0.355$ & $+2.510$ ($0.0154$) & $0.0166$ \\
 \bottomrule
 \end{tabular}
 \end{table}
