@@ -197,10 +197,11 @@ def build_apa_reference_runs(entry):
 # 2. LaTeX inline markup & math -> clean Word formatted runs
 # ---------------------------------------------------------------------------
 GREEK_MAP = {
-    r"\chi": "χ", r"\mu": "μ", r"\beta": "β", r"\rho": "ρ", r"\Delta": "Δ",
-    r"\lambda": "λ", r"\theta": "θ", r"\pi": "π", r"\times": "×", r"\pm": "±",
-    r"\le": "≤", r"\leq": "≤", r"\ge": "≥", r"\geq": "≥", r"\to": "→",
-    r"\rightarrow": "→", r"\sim": "~", r"\approx": "≈", r"\in": "∈",
+    r"\alpha": "α", r"\beta": "β", r"\gamma": "γ", r"\delta": "δ",
+    r"\chi": "χ", r"\mu": "μ", r"\rho": "ρ", r"\sigma": "σ", r"\tau": "τ",
+    r"\omega": "ω", r"\Delta": "Δ", r"\lambda": "λ", r"\theta": "θ", r"\pi": "π",
+    r"\times": "×", r"\pm": "±", r"\le": "≤", r"\leq": "≤", r"\ge": "≥", r"\geq": "≥",
+    r"\to": "→", r"\rightarrow": "→", r"\sim": "~", r"\approx": "≈", r"\in": "∈",
     r"\mathbb{R}": "ℝ", r"\ast": "*", r"\dagger": "†", r"\dots": "...",
     r"\cdot": "·", r"\cap": "∩", r"\hat{\chi}": "χ̂", r"\tilde{X}": "X̃",
 }
@@ -844,7 +845,7 @@ def build_main_package():
     all_text = "\n".join(p.text for p in doc.paragraphs) + "\n" + "\n".join(
         c.text for t in doc.tables for r in t.rows for c in r.cells
     )
-    bad_toks = re.findall(r"\\cite|\\ref|\\label|\\textbf|\\emph|\\texttt|\\url|\\&|\\%|\\_|\$", all_text)
+    bad_toks = re.findall(r"\\cite|\\ref|\\label|\\textbf|\\emph|\\texttt|\\url|\\&|\\%|\\_|\\(?:alpha|beta|gamma|delta|chi|mu|rho|lambda|theta|pi|sigma|tau|omega|Delta|times|pm|le|ge|to|approx|sim|cdot|ast|dagger)\b|\$", all_text)
     assert not bad_toks, f"Residual LaTeX tokens in main docx: {bad_toks[:10]}"
     assert len(doc.inline_shapes) == 7, f"Expected 7 embedded figures, got {len(doc.inline_shapes)}"
     assert len(used_keys) == len(bib), f"Citation count mismatch: used={len(used_keys)} vs bib={len(bib)}"
@@ -979,7 +980,7 @@ def build_supplementary_docx(bib, label_map):
     supp_all_text = "\n".join(p.text for p in sdoc.paragraphs) + "\n" + "\n".join(
         c.text for t in sdoc.tables for r in t.rows for c in r.cells
     )
-    bad_supp = re.findall(r"@\{\}|p\{[0-9.]+cm\}|lccccccc|llcccc|\\begin\{tabular\}|\\cite|\\ref|\\textbf|\\emph|\\&|\\%|\\_|\$", supp_all_text)
+    bad_supp = re.findall(r"@\{\}|p\{[0-9.]+cm\}|lccccccc|llcccc|\\begin\{tabular\}|\\cite|\\ref|\\textbf|\\emph|\\&|\\%|\\_|\\(?:alpha|beta|gamma|delta|chi|mu|rho|lambda|theta|pi|sigma|tau|omega|Delta|times|pm|le|ge|to|approx|sim|cdot|ast|dagger)\b|\$", supp_all_text)
     assert not bad_supp, f"Residual LaTeX/tabular tokens in supp docx: {bad_supp[:10]}"
     print(f"[SUPP DOCX] OK: {supp_docx} | figures={len(sdoc.inline_shapes)} | tables={t_idx-2}")
 
@@ -994,7 +995,7 @@ Dear Dr. Keil,
 
 Please find enclosed our original research manuscript entitled "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery" by Hongjie Chen and Fang Duan, submitted for consideration as an Original Article in Psychophysiology.
 
-Across three independent public human EEG cohorts totaling 189 healthy adults (EEGBCI, n = 109; Chang2025, n = 28; Cho2017 EEG-EMG cohort, N = 52), overt motor execution and covert motor imagery exhibited a replicable Task x Metric crossover dissociation in primary somatosensory (S1) and primary motor (M1) cortices. Execution produced stronger contralateral 1/f exponent steepening alongside bilateral mu suppression, whereas imagery produced greater periodic mu lateralization. Rest-to-task source decompositions in EEGBCI showed that this stronger mu lateralization during imagery reflected relative preservation of ipsilateral mu idling rather than deeper contralateral suppression.
+Across three independent public human EEG cohorts totaling 189 healthy adults (EEGBCI, n = 109; Chang2025, n = 28; Cho2017 EEG-EMG cohort, N = 52), overt motor execution and covert motor imagery exhibited a replicable 2 x 2 Task x Metric crossover interaction in primary somatosensory (S1) and primary motor (M1) cortices. Across pooled means, execution showed greater 1/f lateralization whereas imagery showed greater periodic mu lateralization. Rest-to-task source decompositions in EEGBCI showed that execution suppressed M1 mu power bilaterally, whereas stronger mu lateralization during imagery reflected relative preservation of ipsilateral mu idling rather than deeper contralateral suppression.
 
 Three psychophysiological and methodological features make this manuscript well suited for Psychophysiology. First, in Cho2017, the S1/M1 crossover persisted after forearm EMG screening and trial-count matching (n = 50; S1 p_FDR = 0.0144, M1 p_FDR = 0.0014, C3/C4 CSD p_FDR = 0.0014). Second, standalone eyes-open resting M1 mu power predicted imagery mu lateralization with nearly identical magnitude in EEGBCI R01 (r = -0.579, p = 4.39 x 10^-11) and Cho2017 (r = -0.573, p = 8.95 x 10^-6). These associations rested on high odd-even split-half reliability for standalone resting M1 mu (r_SB = 0.963-0.974 across the two cohorts with standalone rest) and acceptable-to-high reliability for imagery M1 mu lateralization (r_SB = 0.720-0.924 across all three cohorts, with Cho2017's 0.924 computed across all EMG-passing trials in the n = 50 strict cohort). By contrast, contralateral and ipsilateral execution 1/f exponents covaried tightly (r = 0.941-0.975), clarifying why execution 1/f lateralization behaves as a robust group-level condition signature rather than a trait-correlated individual-difference index. Third, reporting follows the journal's EEG/ERP frequency-domain guidelines (Keil et al., 2022): we include exact sensitivity power analyses for all fixed public cohorts, separate spectral resolution from zero-padding bin spacing, show how sequential multiplexed ADC delays in EEGBCI inflate phase-lag connectivity prior to Fourier de-skewing, and evaluate S1 specificity via cross-talk modeling, Monte Carlo spectral simulation, and evoked-response orthogonalization.
 
