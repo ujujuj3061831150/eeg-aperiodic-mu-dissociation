@@ -928,34 +928,37 @@ def make_fig3(ch2, ch3, eb3):
     fig.set_constrained_layout_pads(w_pad=0.09, h_pad=0.09, wspace=0.07, hspace=0.09)
 
     mods = ["MI", "Image", "VR", "MirrorActive", "Aux", "ME"]
-    lbls_a = ["MI", "Image\n(MG)", "VR", "Mirror\n(Act.)", "Aux\n(Glove)", "ME"]
+    lbls_a = ["MI", "Image\n(MG)", "VR", "Mirror\nAct.", "Aux\nGlove", "ME"]
     cols_a = [C_MI, C_OTHER, C_OTHER, C_OTHER, C_AUX, C_ME]
     pos_m = np.arange(len(mods)) * 1.15
 
+    # Panel A & B: 6-Modality S1 1/f and M1 Periodic Mu Lateralization (12-test BH-FDR)
+    vals_a = [ch2[f"{m}_S1_Lat_exp"].values if m != "MirrorActive" else -ch2["Mirror_S1_Lat_exp"].values for m in mods]
+    vals_b = [ch2[f"{m}_M1_Lat_mu"].values if m != "MirrorActive" else -ch2["Mirror_M1_Lat_mu"].values for m in mods]
+    p_raw_ab = [ttest_rel(v, np.zeros_like(v))[1] for v in vals_a] + [ttest_rel(v, np.zeros_like(v))[1] for v in vals_b]
+    _, p_fdr_ab, _, _ = multipletests(p_raw_ab, method="fdr_bh")
+    p_fdr_a, p_fdr_b = p_fdr_ab[:len(mods)], p_fdr_ab[len(mods):]
+
     # Panel A: 6-Modality S1 1/f Lateralization
     ax = axes[0, 0]
-    vals_a = [ch2[f"{m}_S1_Lat_exp"].values if m != "MirrorActive" else -ch2["Mirror_S1_Lat_exp"].values for m in mods]
     raincloud_plot(ax, vals_a, pos_m, cols_a, lbls_a, rng, cloud_w=0.27, box_w=0.12, rain_offset=0.14, rain_jitter=0.06, dot_size=10)
-    for idx, v in enumerate(vals_a):
-        _, p0 = ttest_rel(v, np.zeros_like(v))
-        if p0 < 0.05:
-            ax.text(pos_m[idx], np.max(v) + 0.02, p_stars(p0), ha="center", va="bottom",
+    for idx, (v, pf) in enumerate(zip(vals_a, p_fdr_a)):
+        if pf < 0.05:
+            ax.text(pos_m[idx], np.max(v) + 0.02, p_stars(pf), ha="center", va="bottom",
                     fontsize=7.0, fontweight="normal", color="#333333")
     ymin_a = min(np.min(v) for v in vals_a)
     ymax_a = max(np.max(v) for v in vals_a)
     ax.set_ylim(ymin_a - 0.05, ymax_a + 0.12)
-    ax.text(0.99, 0.03, "* vs. 0", transform=ax.transAxes, ha="right", va="bottom",
+    ax.text(0.99, 0.03, "* vs. 0 (FDR)", transform=ax.transAxes, ha="right", va="bottom",
             fontsize=5.9, color="#5C6670", style="italic")
     ax.set_ylabel(r"Source S1 $1/f$ Lat." + "\n" + r"(Contra $-$ Ipsi, $n$ = 28)")
 
     # Panel B: 6-Modality M1 Periodic Mu Lateralization
     ax = axes[0, 1]
-    vals_b = [ch2[f"{m}_M1_Lat_mu"].values if m != "MirrorActive" else -ch2["Mirror_M1_Lat_mu"].values for m in mods]
     raincloud_plot(ax, vals_b, pos_m, cols_a, lbls_a, rng, cloud_w=0.27, box_w=0.12, rain_offset=0.14, rain_jitter=0.06, dot_size=10)
-    for idx, v in enumerate(vals_b):
-        _, p0 = ttest_rel(v, np.zeros_like(v))
-        if p0 < 0.05:
-            ax.text(pos_m[idx], np.max(v) + 0.012, p_stars(p0), ha="center", va="bottom",
+    for idx, (v, pf) in enumerate(zip(vals_b, p_fdr_b)):
+        if pf < 0.05:
+            ax.text(pos_m[idx], np.max(v) + 0.012, p_stars(pf), ha="center", va="bottom",
                     fontsize=7.0, fontweight="normal", color="#333333")
     ymin_b = min(np.min(v) for v in vals_b)
     ymax_b = max(np.max(v) for v in vals_b)
