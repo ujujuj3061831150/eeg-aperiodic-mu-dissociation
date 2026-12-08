@@ -413,10 +413,15 @@ def add_formatted_runs(p, text: str, base_size=12, base_italic=False, base_bold=
 # ---------------------------------------------------------------------------
 # 3. DOCX styling helpers (APA 7th)
 # ---------------------------------------------------------------------------
-def configure_apa_doc(doc: Document, running_head: str):
+def configure_apa_doc(doc: Document, running_head: str, line_numbers: bool = False):
     sec = doc.sections[0]
     sec.top_margin = sec.bottom_margin = sec.left_margin = sec.right_margin = Inches(1.0)
     sec.different_first_page_header_footer = False
+    if line_numbers:
+        ln = OxmlElement("w:lnNumType")
+        ln.set(qn("w:countBy"), "1")
+        ln.set(qn("w:restart"), "continuous")
+        sec._sectPr.append(ln)
 
     # Header: Running head left + page number right
     hdr = sec.header
@@ -594,7 +599,7 @@ def build_main_package():
 
     used_keys = set()
     doc = Document()
-    configure_apa_doc(doc, "SPECTRAL DISSOCIATION OF EXECUTION AND IMAGERY")
+    configure_apa_doc(doc, "SPECTRAL DISSOCIATION OF EXECUTION AND IMAGERY", line_numbers=True)
 
     # ---- PAGE 1: TITLE PAGE + IMPACT STATEMENT ----
     p_title = doc.add_paragraph()
@@ -637,18 +642,18 @@ def build_main_package():
     )
 
     p_note = doc.add_paragraph()
-    p_note.paragraph_format.line_spacing = 1.15
-    p_note.paragraph_format.space_before = Pt(4)
+    p_note.paragraph_format.line_spacing = 1.1
+    p_note.paragraph_format.space_before = Pt(2)
     p_note.paragraph_format.space_after = Pt(4)
     add_formatted_runs(
         p_note,
-        r"\textbf{Author Note.} \textbf{Data and Code Availability:} PhysioNet EEGBCI (https://physionet.org/content/eegmmidb/), Chang2025 (https://doi.org/10.6084/m9.figshare.28831730.v2), and Cho2017 (https://doi.org/10.5524/100295) are publicly archived; analysis scripts and participant-level CSVs are available at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation. \textbf{CRediT:} Hongjie Chen: Conceptualization, Methodology, Software, Formal analysis, Visualization, Writing – original draft; Fang Duan: Conceptualization, Supervision, Project administration, Writing – review & editing. \textbf{Funding:} This research received no specific grant from any funding agency. \textbf{Conflict of Interest:} None declared.",
-        base_size=10,
+        r"\textbf{Author Note.} \textbf{Ethics Statement:} All three datasets are publicly available, de-identified human EEG archives whose original data collection received institutional ethics approval and participant informed consent (see original publications); secondary analysis of de-identified public records with no new human data collection required no additional institutional ethics approval. \textbf{Data and Code Availability:} PhysioNet EEGBCI (https://physionet.org/content/eegmmidb/), Chang2025 (https://doi.org/10.6084/m9.figshare.28831730.v2), and Cho2017 (https://doi.org/10.5524/100295) are publicly archived; analysis scripts and participant-level CSVs are available at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation. \textbf{CRediT:} Hongjie Chen: Conceptualization, Methodology, Software, Formal analysis, Visualization, Writing – original draft; Fang Duan: Conceptualization, Supervision, Project administration, Writing – review & editing. \textbf{Funding:} This research received no specific grant from any funding agency. \textbf{Conflict of Interest:} None declared.",
+        base_size=9.5,
     )
 
     p_imp_h = add_apa_heading(doc, "Impact Statement", level=2)
-    p_imp_h.paragraph_format.line_spacing = 1.2
-    p_imp_h.paragraph_format.space_before = Pt(8)
+    p_imp_h.paragraph_format.line_spacing = 1.15
+    p_imp_h.paragraph_format.space_before = Pt(6)
     p_imp_h.paragraph_format.space_after = Pt(2)
     p_imp = doc.add_paragraph()
     p_imp.paragraph_format.line_spacing = 1.15
@@ -660,7 +665,7 @@ def build_main_package():
     p_kw.paragraph_format.space_before = Pt(4)
     add_formatted_runs(
         p_kw,
-        r"\textbf{\emph{Keywords:}} Motor imagery; Motor execution; Aperiodic 1/f activity; Mu rhythm; Electroencephalography; Somatosensory reafference",
+        r"\textbf{\emph{Keywords:}} Electroencephalography; Spectral parameterization; Motor imagery; Motor execution; Aperiodic 1/f activity; Mu rhythm",
         base_size=11,
     )
 
@@ -906,7 +911,7 @@ def build_supplementary_docx(bib, label_map):
     p_s1.paragraph_format.line_spacing = 1.4
     add_formatted_runs(
         p_s1,
-        r"\textbf{Supplementary Table S1} (89 primary-cohort contrasts across all families) is provided in full in \texttt{supplementary\_materials\_psychophysiology.pdf} and in machine-readable format in \texttt{Supplementary\_Table\_S1.csv}.",
+        r"\textbf{Supplementary Table S1} (89 primary-cohort contrasts across all families) is provided in full in the accompanying machine-readable file \texttt{Supplementary\_Table\_S1.csv} (and in formatted archival form in \texttt{supplementary\_materials\_psychophysiology.pdf}).",
         base_size=10,
     )
 
@@ -982,18 +987,25 @@ def build_supplementary_docx(bib, label_map):
 def build_cover_letter_and_guide(abs_words: int):
     cl_txt = """December 8, 2026
 
-To the Editors of Psychophysiology,
+Andreas Keil, PhD
+Editor-in-Chief, Psychophysiology
+
+Dear Dr. Keil,
 
 Please find enclosed our original research manuscript entitled "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery" by Hongjie Chen and Fang Duan, submitted for consideration as an Original Article in Psychophysiology.
 
 Across three independent public human EEG cohorts totaling 189 healthy adults (EEGBCI, n = 109; Chang2025, n = 28; Cho2017 EEG-EMG cohort, N = 52), overt motor execution and covert motor imagery exhibited a replicable Task x Metric crossover dissociation in primary somatosensory (S1) and primary motor (M1) cortices. Execution produced stronger contralateral 1/f exponent steepening alongside bilateral mu suppression, whereas imagery produced greater periodic mu lateralization. Rest-to-task source decompositions in EEGBCI showed that this stronger mu lateralization during imagery reflected relative preservation of ipsilateral mu idling rather than deeper contralateral suppression.
 
-Three psychophysiological and methodological features make this manuscript well suited for Psychophysiology. First, in Cho2017, the S1/M1 crossover persisted after forearm EMG screening and trial-count matching (n = 50; S1 p_FDR = 0.0144, M1 p_FDR = 0.0014, C3/C4 CSD p_FDR = 0.0014). Second, standalone eyes-open resting M1 mu power predicted imagery mu lateralization with nearly identical magnitude in EEGBCI R01 (r = -0.579, p = 4.39 x 10^-11) and Cho2017 (r = -0.573, p = 8.95 x 10^-6). These associations rested on high odd-even split-half reliability for standalone resting M1 mu (r_SB = 0.963-0.974 across the two cohorts with standalone rest) and acceptable-to-high reliability for imagery M1 mu lateralization (r_SB = 0.720-0.924 across all three cohorts, with Cho2017's 0.924 computed across all EMG-passing trials in the n = 50 strict cohort). By contrast, contralateral and ipsilateral execution 1/f exponents covaried tightly (r = 0.941-0.975), clarifying why execution 1/f lateralization behaves as a robust group-level condition signature rather than a trait-correlated individual-difference index. Third, following frequency-domain reporting recommendations (Keil et al., 2022), we separate spectral resolution from zero-padding bin spacing, show how sequential multiplexed ADC delays in EEGBCI inflate phase-lag connectivity prior to Fourier de-skewing, and evaluate S1 specificity via cross-talk modeling, Monte Carlo spectral simulation, and evoked-response orthogonalization.
+Three psychophysiological and methodological features make this manuscript well suited for Psychophysiology. First, in Cho2017, the S1/M1 crossover persisted after forearm EMG screening and trial-count matching (n = 50; S1 p_FDR = 0.0144, M1 p_FDR = 0.0014, C3/C4 CSD p_FDR = 0.0014). Second, standalone eyes-open resting M1 mu power predicted imagery mu lateralization with nearly identical magnitude in EEGBCI R01 (r = -0.579, p = 4.39 x 10^-11) and Cho2017 (r = -0.573, p = 8.95 x 10^-6). These associations rested on high odd-even split-half reliability for standalone resting M1 mu (r_SB = 0.963-0.974 across the two cohorts with standalone rest) and acceptable-to-high reliability for imagery M1 mu lateralization (r_SB = 0.720-0.924 across all three cohorts, with Cho2017's 0.924 computed across all EMG-passing trials in the n = 50 strict cohort). By contrast, contralateral and ipsilateral execution 1/f exponents covaried tightly (r = 0.941-0.975), clarifying why execution 1/f lateralization behaves as a robust group-level condition signature rather than a trait-correlated individual-difference index. Third, reporting follows the journal's EEG/ERP frequency-domain guidelines (Keil et al., 2022): we include exact sensitivity power analyses for all fixed public cohorts, separate spectral resolution from zero-padding bin spacing, show how sequential multiplexed ADC delays in EEGBCI inflate phase-lag connectivity prior to Fourier de-skewing, and evaluate S1 specificity via cross-talk modeling, Monte Carlo spectral simulation, and evoked-response orthogonalization.
 
-Impact Statement:
-""" + IMPACT_STATEMENT + """
+Suggested Reviewers (all independent experts with no co-authorship or institutional conflict):
+1. Thomas Donoghue, PhD (Columbia University) - Spectral parameterization (specparam/FOOOF) and periodic vs. aperiodic 1/f EEG analysis.
+2. Robert M. Hardwick, PhD (UCLouvain) - Neural overlap and dissociation between motor imagery and overt movement execution.
+3. Moritz Gerster, PhD (Charite - Universitatsmedizin Berlin / Max Planck Institute for Human Cognitive and Brain Sciences) - Separating cortical oscillations from aperiodic 1/f activity in human EEG.
+4. Olaf Hauk, PhD (MRC Cognition and Brain Sciences Unit, University of Cambridge) - EEG/MEG source-imaging spatial resolution and cross-talk function analysis.
+5. Hohyun Cho, PhD (Gwangju Institute of Science and Technology / Washington University in St. Louis) - Simultaneous EEG-EMG motor execution and imagery physiology.
 
-We confirm that this manuscript is original, has not been published previously, is not under consideration elsewhere, and has been approved by both authors. Full data links and reproducible analysis code are archived publicly on GitHub.
+We confirm that this manuscript is original, has not been published previously, is not under consideration elsewhere, and has been approved by both authors. All three datasets are publicly available, de-identified human EEG archives collected with institutional ethics approval in the original studies, and reproducible analysis code and derived tables are archived publicly on GitHub.
 
 Thank you for your time and consideration.
 
@@ -1027,12 +1039,13 @@ On behalf of co-author Hongjie Chen (chenhj976@gmail.com)
 =========================================================
 
 1. Files in submission_package_psychophysiology/:
-   - Main Manuscript (Word, APA 7th, double-spaced):
+   - Main Manuscript (Word, APA 7th, double-spaced, continuous line numbers):
        manuscript_psychophysiology.docx
-       (includes Title Page, {imp_words}-word Impact Statement, {abs_words}-word Abstract,
-        Methods sample-size/AI/Keil 2022/split-half additions, Equations 1-4,
-        Table 1, embedded 300 DPI Figures 1-7, and 48 APA 7th References)
-   - Cover Letter:
+       (includes Title Page with Ethics Statement, {imp_words}-word Impact Statement,
+        {abs_words}-word Abstract, Methods sensitivity power / demographic / ethics /
+        AI / Keil 2022 / split-half sections, Equations 1-4, Table 1, embedded
+        300 DPI Figures 1-7, and 48 APA 7th References)
+   - Cover Letter (addressed to Editor-in-Chief Dr. Andreas Keil, with 5 suggested reviewers):
        cover_letter_psychophysiology.docx (or copy cover_letter_psychophysiology.txt)
    - Impact Statement (standalone form box, {imp_words} words; target 50-75 words):
        impact_statement.txt
@@ -1041,32 +1054,35 @@ On behalf of co-author Hongjie Chen (chenhj976@gmail.com)
    - Standalone High-Resolution Figures (backups / separate upload if requested):
        Figure_1.pdf .. Figure_7.pdf  (vector PDFs)
        Figure_1.png .. Figure_7.png  (300 DPI PNGs)
-   - Supporting Information:
-       supplementary_materials_psychophysiology.pdf  (8 pages: Figs S1-S2, Tables S1-S5, Note)
+   - Supporting Information (IMPORTANT: upload CSV files together with the DOCX/PDF!):
        supplementary_materials_psychophysiology.docx (Word version for Wiley production)
-       Supplementary_Table_S1.csv
+       supplementary_materials_psychophysiology.pdf  (8 pages: Figs S1-S2, Tables S1-S5, Note)
+       Supplementary_Table_S1.csv                    (REQUIRED alongside DOCX for full 89-row Table S1)
        Supplementary_Table_S5_Split_Half_Reliability.csv
 
 2. Before Uploading — Quick User Checklist:
    - Open https://onlinelibrary.wiley.com/page/journal/14698986/homepage/forauthors.html
      in your personal browser to verify any latest portal-specific field prompts.
-   - Verify current official institutional email addresses for at least 3 suggested
-     reviewers below before entering them into Wiley Research Exchange.
+   - In the portal's Keywords step, select at least one term from the journal's
+     Methods keyword list (e.g., EEG, Spectral analysis / Frequency-domain analysis).
+   - Verify current official institutional email addresses (and zero co-authorship
+     conflict) for at least 3 of the 5 suggested reviewers below before entering
+     them into Wiley Research Exchange. (Note: Andreas Keil is the current
+     Editor-in-Chief and has been removed from the reviewer list.)
 
-3. Recommended Suggested Reviewers (5 active authorities from our reference list;
-   select 3-5 and look up their current official institutional email addresses):
-   1) Thomas Donoghue, PhD (Columbia University / UC San Diego alumni)
+3. Recommended Suggested Reviewers (5 independent authorities from our reference list):
+   1) Thomas Donoghue, PhD (Columbia University)
       Expertise: Spectral parameterization (specparam/FOOOF), separating periodic
       and aperiodic 1/f EEG activity (Donoghue et al., 2020, 2022).
-   2) Andreas Keil, PhD (University of Florida)
-      Expertise: Psychophysiology frequency-domain/time-frequency EEG methodology
-      and publication standards (Keil et al., 2022, Psychophysiology).
-   3) Robert M. Hardwick, PhD (UCLouvain)
+   2) Robert M. Hardwick, PhD (UCLouvain)
       Expertise: Neural overlap and dissociation between motor imagery and overt
       movement execution (Hardwick et al., 2018; Van Caenegem et al., 2026).
-   4) Moritz Gerster, PhD (Charite - Universitatsmedizin Berlin / Max Planck)
+   3) Moritz Gerster, PhD (Charite - Universitatsmedizin Berlin / Max Planck)
       Expertise: Methodological separation of cortical oscillations from 1/f
       aperiodic activity in human EEG (Gerster et al., 2022).
+   4) Olaf Hauk, PhD (MRC Cognition and Brain Sciences Unit, University of Cambridge)
+      Expertise: EEG/MEG source-imaging resolution and cross-talk function (CTF)
+      spatial leakage analysis (Hauk et al., 2022).
    5) Hohyun Cho, PhD (Gwangju Institute of Science and Technology / Washington Univ.)
       Expertise: Simultaneous EEG-EMG motor execution vs. imagery datasets and
       sensorimotor rhythm physiology (Cho et al., 2017).
