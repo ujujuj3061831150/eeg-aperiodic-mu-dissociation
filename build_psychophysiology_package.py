@@ -642,7 +642,7 @@ def build_main_package():
     p_note.paragraph_format.space_after = Pt(4)
     add_formatted_runs(
         p_note,
-        r"\textbf{Author Note.} \textbf{Data and Code Availability:} PhysioNet EEGBCI (https://physionet.org/content/eegmmidb/), Chang2025 (https://doi.org/10.6084/m9.figshare.28831730.v2), and Cho2017 (https://doi.org/10.5524/100295) are publicly archived; analysis scripts and participant-level CSVs are available at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation. \textbf{CRediT:} Hongjie Chen: Conceptualization, Methodology, Software, Formal analysis, Visualization, Writing – original draft; Fang Duan: Conceptualization, Supervision, Project administration, Writing – review \& editing. \textbf{Funding:} This research received no specific grant from any funding agency. \textbf{Conflict of Interest:} None declared.",
+        r"\textbf{Author Note.} \textbf{Data and Code Availability:} PhysioNet EEGBCI (https://physionet.org/content/eegmmidb/), Chang2025 (https://doi.org/10.6084/m9.figshare.28831730.v2), and Cho2017 (https://doi.org/10.5524/100295) are publicly archived; analysis scripts and participant-level CSVs are available at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation. \textbf{CRediT:} Hongjie Chen: Conceptualization, Methodology, Software, Formal analysis, Visualization, Writing – original draft; Fang Duan: Conceptualization, Supervision, Project administration, Writing – review & editing. \textbf{Funding:} This research received no specific grant from any funding agency. \textbf{Conflict of Interest:} None declared.",
         base_size=10,
     )
 
@@ -839,7 +839,7 @@ def build_main_package():
     all_text = "\n".join(p.text for p in doc.paragraphs) + "\n" + "\n".join(
         c.text for t in doc.tables for r in t.rows for c in r.cells
     )
-    bad_toks = re.findall(r"\\cite|\\ref|\\label|\\textbf|\\emph|\\texttt|\\url|\$", all_text)
+    bad_toks = re.findall(r"\\cite|\\ref|\\label|\\textbf|\\emph|\\texttt|\\url|\\&|\\%|\\_|\$", all_text)
     assert not bad_toks, f"Residual LaTeX tokens in main docx: {bad_toks[:10]}"
     assert len(doc.inline_shapes) == 7, f"Expected 7 embedded figures, got {len(doc.inline_shapes)}"
     assert len(used_keys) == len(bib), f"Citation count mismatch: used={len(used_keys)} vs bib={len(bib)}"
@@ -974,7 +974,7 @@ def build_supplementary_docx(bib, label_map):
     supp_all_text = "\n".join(p.text for p in sdoc.paragraphs) + "\n" + "\n".join(
         c.text for t in sdoc.tables for r in t.rows for c in r.cells
     )
-    bad_supp = re.findall(r"@\{\}|p\{[0-9.]+cm\}|lccccccc|llcccc|\\begin\{tabular\}|\\cite|\\ref|\\textbf|\\emph|\$", supp_all_text)
+    bad_supp = re.findall(r"@\{\}|p\{[0-9.]+cm\}|lccccccc|llcccc|\\begin\{tabular\}|\\cite|\\ref|\\textbf|\\emph|\\&|\\%|\\_|\$", supp_all_text)
     assert not bad_supp, f"Residual LaTeX/tabular tokens in supp docx: {bad_supp[:10]}"
     print(f"[SUPP DOCX] OK: {supp_docx} | figures={len(sdoc.inline_shapes)} | tables={t_idx-2}")
 
@@ -988,7 +988,7 @@ Please find enclosed our original research manuscript entitled "Periodic Mu Gati
 
 Across three independent public human EEG cohorts totaling 189 healthy adults (EEGBCI, n = 109; Chang2025, n = 28; Cho2017 EEG-EMG cohort, N = 52), overt motor execution and covert motor imagery exhibited a replicable Task x Metric crossover dissociation in primary somatosensory (S1) and primary motor (M1) cortices. Execution produced stronger contralateral 1/f exponent steepening alongside bilateral mu suppression, whereas imagery produced greater periodic mu lateralization. Rest-to-task source decompositions in EEGBCI showed that this stronger mu lateralization during imagery reflected relative preservation of ipsilateral mu idling rather than deeper contralateral suppression.
 
-Three psychophysiological and methodological features make this manuscript well suited for Psychophysiology. First, in Cho2017, the S1/M1 crossover persisted after forearm EMG screening and trial-count matching (n = 50; S1 p_FDR = 0.0144, M1 p_FDR = 0.0014, C3/C4 CSD p_FDR = 0.0014). Second, standalone eyes-open resting M1 mu power predicted imagery mu lateralization with nearly identical magnitude in EEGBCI R01 (r = -0.579, p = 4.39 x 10^-11) and Cho2017 (r = -0.573, p = 8.95 x 10^-6), grounded in high odd-even split-half reliability (r_SB = 0.963-0.974 for standalone resting M1 mu across the two cohorts with standalone rest; r_SB = 0.720-0.924 for imagery M1 mu lateralization across all three cohorts, with Cho2017's 0.924 computed across all EMG-passing trials in the n = 50 strict cohort), whereas contralateral and ipsilateral execution 1/f exponents covaried tightly (r = 0.941-0.975), clarifying why execution 1/f lateralization behaves as a robust group-level condition signature rather than a trait-correlated individual-difference index. Third, following frequency-domain reporting recommendations (Keil et al., 2022), we separate spectral resolution from zero-padding bin spacing, show how sequential multiplexed ADC delays in EEGBCI inflate phase-lag connectivity prior to Fourier de-skewing, and evaluate S1 specificity via cross-talk modeling, Monte Carlo spectral simulation, and evoked-response orthogonalization.
+Three psychophysiological and methodological features make this manuscript well suited for Psychophysiology. First, in Cho2017, the S1/M1 crossover persisted after forearm EMG screening and trial-count matching (n = 50; S1 p_FDR = 0.0144, M1 p_FDR = 0.0014, C3/C4 CSD p_FDR = 0.0014). Second, standalone eyes-open resting M1 mu power predicted imagery mu lateralization with nearly identical magnitude in EEGBCI R01 (r = -0.579, p = 4.39 x 10^-11) and Cho2017 (r = -0.573, p = 8.95 x 10^-6), grounded in high odd-even split-half reliability for standalone resting M1 mu (r_SB = 0.963-0.974 across the two cohorts with standalone rest) and acceptable-to-high reliability for imagery M1 mu lateralization (r_SB = 0.720-0.924 across all three cohorts, with Cho2017's 0.924 computed across all EMG-passing trials in the n = 50 strict cohort), whereas contralateral and ipsilateral execution 1/f exponents covaried tightly (r = 0.941-0.975), clarifying why execution 1/f lateralization behaves as a robust group-level condition signature rather than a trait-correlated individual-difference index. Third, following frequency-domain reporting recommendations (Keil et al., 2022), we separate spectral resolution from zero-padding bin spacing, show how sequential multiplexed ADC delays in EEGBCI inflate phase-lag connectivity prior to Fourier de-skewing, and evaluate S1 specificity via cross-talk modeling, Monte Carlo spectral simulation, and evoked-response orthogonalization.
 
 Impact Statement:
 """ + IMPACT_STATEMENT + """
