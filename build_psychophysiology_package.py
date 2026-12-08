@@ -33,13 +33,12 @@ OUT = ROOT / "submission_package_psychophysiology"
 OUT.mkdir(exist_ok=True)
 
 IMPACT_STATEMENT = (
-    "Motor execution and motor imagery showed a reproducible crossover between "
-    "periodic mu and aperiodic EEG lateralization across three public datasets. "
-    "Bilateral comparisons in EEGBCI showed that stronger mu lateralization during "
-    "imagery reflected relative preservation of ipsilateral mu. Resting mu power "
-    "tracked imagery lateralization in two independent cohorts. These findings "
-    "clarify how rhythmic and broadband EEG activity distinguish imagined from "
-    "executed movement."
+    "Across three public human EEG cohorts, motor execution and motor imagery showed "
+    "a reproducible crossover between broadband aperiodic and periodic mu lateralization. "
+    "Bilateral comparisons in the largest cohort (n = 109) showed that stronger imagery "
+    "mu lateralization reflected relative preservation of ipsilateral mu rather than deeper "
+    "contralateral suppression, and resting mu power tracked imagery lateralization in two "
+    "cohorts. Separating spectral layers helps interpret motor EEG signals."
 )
 
 FIG_MAP = {
@@ -986,7 +985,7 @@ def build_supplementary_docx(bib, label_map):
 
 
 def build_cover_letter_and_guide(abs_words: int):
-    cl_txt = """December 8, 2026
+    cl_txt = """December 9, 2026
 
 Andreas Keil, PhD
 Editor-in-Chief, Psychophysiology
