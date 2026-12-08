@@ -15,7 +15,7 @@
 {\Large\bfseries Supplementary Material}\\[4pt]
 {\large Periodic Mu Gating and Aperiodic $1/f$ Remodeling Dissociate Motor Execution From Imagery}\\[3pt]
 {\normalsize Hongjie Chen, Fang Duan}\\[3pt]
-{\normalsize Supplementary Figures~S1--S2, Supplementary Tables~S1--S4, and Supplementary Note}
+{\normalsize Supplementary Figures~S1--S2, Supplementary Tables~S1--S5, and Supplementary Note}
 \end{center}
 
 \vspace{6pt}
@@ -222,6 +222,7 @@ Trait vs.\ pre-trial state & EEGBCI ($n=109$); Cho2017 ($N=52$) & Paired T0 $[0.
 Induced ERPsub \& Orth & Combined ($N=137$); Aux ($n=28$) & $[0.5, 3.8]$~s ERP-subtracted & ADC de-skewed (EEGBCI) / Std & 4-test control BH-FDR (Combined); unadjusted (Aux) \\
 Fit-quality QC sensitivity & Primary ($n=102/137$); Cho2017 ($35/50$) & Full epoch ($R^2 \ge 0.70$, $\chi>0$) & Standard (all 8 primary cells) & Subset replication + EMG MWU (Tables~S2, S4) \\
 External EEG--EMG validation & Cho2017 ($N=52$; strict $n=50$) & $[0.5, 3.0]$~s / 66.0--66.5~s eyes-open rest & Standard (1--45~Hz eLORETA; 1--55~Hz CSD); 20--200~Hz EMG screen & 3-site BH-FDR + sensitivity grid (Table~S4, Fig.~S2) \\
+Odd--even split-half reliability & EEGBCI ($109$); Chang2025 ($28$); Cho2017 ($52$, strict $50$) & Task epochs (odd vs.\ even/hand); non-overlapping 2.0~s rest & Standard 1--45~Hz eLORETA + 2--30~Hz \texttt{specparam} & Spearman--Brown $r_{\text{SB}}$, 95\% CI, $\rho_{\text{SB}}$, disattenuated $r$ (Table~S5) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -287,6 +288,50 @@ $1/f$ lateralization ($\text{Contra} - \text{Ipsi}$) & 50 & C3/C4 CSD & $+0.047$
 Periodic mu lateralization ($\log_{10}$) & 50 & S1 & $+0.021$ & $[+0.001,\ +0.041]$ & $+0.295$ & $+2.087$ ($0.0422$) & $0.0530$ \\
 Periodic mu lateralization ($\log_{10}$) & 50 & M1 & $+0.037$ & $[+0.015,\ +0.060]$ & $+0.464$ & $+3.283$ ($0.0019$) & $0.0024$ \\
 Periodic mu lateralization ($\log_{10}$) & 50 & C3/C4 CSD & $+0.028$ & $[+0.006,\ +0.051]$ & $+0.355$ & $+2.510$ ($0.0154$) & $0.0166$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[ht!]
+\centering
+\caption{\textbf{Odd--even split-half internal reliability across all three cohorts.} Task trials were split into alternating odd and even epochs within each hand; standalone eyes-open resting recordings (\texttt{R01} in EEGBCI; standalone rest in Cho2017) were segmented into non-overlapping 2.0~s windows before odd--even splitting. Pearson half correlations ($r_{\text{half}}$), Spearman--Brown-corrected reliability ($r_{\text{SB}}$) with Fisher-$z$-transformed 95\% confidence intervals, and Spearman rank reliability ($\rho_{\text{SB}}$) are reported (for negative $r_{\text{half}}$, non-monotone Spearman--Brown confidence bounds are omitted as `--'). Across cohorts, unilateral ME S1 $1/f$ exponents were highly reliable ($r_{\text{SB}} = 0.908\text{--}0.978$), while contralateral and ipsilateral S1 exponents covaried tightly ($r = 0.975$ in EEGBCI, $0.958$ in Chang2025, $0.941$ in Cho2017), explaining the low between-subject rank stability of the $\text{Contra} - \text{Ipsi}$ $1/f$ difference score. Disattenuated trait correlations for standalone resting M1 mu predicting MI M1 mu lateralization were $r_{\text{disatt}} = -0.694$ (EEGBCI, ceiling $0.833$) and $-0.611$ (Cho2017, ceiling $0.939$).}
+\label{tab:split_half}
+\scriptsize
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Cohort & Measure & $n$ & $r_{\text{half}}$ & $r_{\text{SB}}$ [95\% CI] & $\rho_{\text{SB}}$ \\
+\midrule
+EEGBCI & \texttt{R01} standalone rest M1 periodic mu & 109 & $+0.929$ & $+0.963$ [$+0.946,\ +0.975$] & $+0.959$ \\
+ & \texttt{R01} standalone rest M1 $1/f$ exponent & 109 & $+0.918$ & $+0.957$ [$+0.938,\ +0.971$] & $+0.948$ \\
+ & Interleaved \texttt{MI\_T0} rest M1 periodic mu & 109 & $+0.964$ & $+0.981$ [$+0.973,\ +0.987$] & $+0.970$ \\
+ & MI M1 periodic mu lateralization & 109 & $+0.563$ & $+0.721$ [$+0.591,\ +0.809$] & $+0.647$ \\
+ & MI M1 ipsilateral / contralateral mu & 109 & $+0.950$ / $+0.948$ & $+0.974$ / $+0.973$ & $+0.965$ / $+0.966$ \\
+ & MI SMA/SFG periodic mu lateralization & 109 & $+0.176$ & $+0.299$ [$-0.025,\ +0.521$] & $+0.122$ \\
+ & ME M1 periodic mu lateralization & 109 & $+0.316$ & $+0.480$ [$+0.240,\ +0.645$] & $+0.311$ \\
+ & ME S1 / M1 $1/f$ lateralization & 109 & $+0.043$ / $-0.139$ & $+0.083$ / $-0.324$ (--) & $+0.149$ / $-0.264$ \\
+ & ME S1 contralateral / ipsilateral $1/f$ & 109 & $+0.948$ / $+0.934$ & $+0.974$ / $+0.966$ & -- \\
+ & $2 \times 2$ Crossover S1 / M1 & 109 & $+0.360$ / $+0.301$ & $+0.530$ / $+0.463$ & $+0.391$ / $+0.357$ \\
+\addlinespace[2pt]
+Chang2025 & MI M1 periodic mu lateralization & 28 & $+0.562$ & $+0.720$ [$+0.386,\ +0.872$] & $+0.641$ \\
+ & MI SMA/SFG periodic mu lateralization & 28 & $+0.213$ & $+0.351$ [$-0.421,\ +0.704$] & $+0.279$ \\
+ & ME S1 / M1 $1/f$ lateralization & 28 & $-0.091$ / $+0.006$ & $-0.201$ / $+0.012$ (--) & $-0.394$ / $-0.339$ \\
+ & ME S1 contralateral / ipsilateral $1/f$ & 28 & $+0.831$ / $+0.956$ & $+0.908$ / $+0.978$ & -- \\
+ & $2 \times 2$ Crossover M1 / S1 & 28 & $+0.541$ / $-0.096$ & $+0.702$ / $-0.212$ & $+0.586$ / $-0.001$ \\
+\addlinespace[2pt]
+Cho2017 (All) & Standalone rest M1 periodic mu & 52 & $+0.950$ & $+0.974$ [$+0.955,\ +0.985$] & $+0.954$ \\
+ & Standalone rest M1 $1/f$ exponent & 52 & $+0.697$ & $+0.822$ [$+0.688,\ +0.898$] & $+0.924$ \\
+ & MI M1 periodic mu lateralization & 52 & $+0.826$ & $+0.904$ [$+0.833,\ +0.945$] & $+0.838$ \\
+ & MI M1 ipsilateral periodic mu & 52 & $+0.981$ & $+0.990$ [$+0.983,\ +0.994$] & $+0.983$ \\
+ & ME S1 / M1 $1/f$ lateralization & 52 & $+0.053$ / $+0.154$ & $+0.101$ / $+0.267$ (--) & $-0.058$ / $+0.221$ \\
+ & ME S1 contralateral / ipsilateral $1/f$ & 52 & $+0.890$ / $+0.881$ & $+0.942$ / $+0.937$ & -- \\
+ & $2 \times 2$ Crossover S1 / M1 & 52 & $+0.415$ / $+0.408$ & $+0.587$ / $+0.580$ & $+0.593$ / $+0.588$ \\
+\addlinespace[2pt]
+Cho2017 (Strict) & Standalone rest M1 periodic mu & 50 & $+0.950$ & $+0.974$ [$+0.954,\ +0.985$] & $+0.956$ \\
+ & MI (EMG $\le 1.5\times$) M1 mu lateralization & 50 & $+0.858$ & $+0.924$ [$+0.865,\ +0.957$] & $+0.865$ \\
+ & MI (EMG $\le 1.5\times$) M1 ipsilateral mu & 50 & $+0.987$ & $+0.993$ [$+0.988,\ +0.996$] & $+0.990$ \\
+ & $2 \times 2$ Crossover S1 / M1 (EMG $\le 1.5\times$) & 50 & $+0.406$ / $+0.428$ & $+0.577$ / $+0.599$ & $+0.601$ / $+0.618$ \\
 \bottomrule
 \end{tabular}
 \end{table}
