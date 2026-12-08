@@ -499,6 +499,45 @@ def render_pdf_to_png(pdf_path: Path, png_path: Path, dpi: int = 300):
     pix.save(str(png_path))
 
 
+def extract_tabular_bodies(block: str):
+    """Extract bodies of all \\begin{tabular}{...}...\\end{tabular} blocks,
+    properly skipping balanced nested braces (e.g., @{...}, p{4.0cm}) in the column spec."""
+    bodies = []
+    pos = 0
+    marker = r"\begin{tabular}"
+    end_marker = r"\end{tabular}"
+    while True:
+        start = block.find(marker, pos)
+        if start == -1:
+            break
+        i = start + len(marker)
+        while i < len(block) and block[i].isspace():
+            i += 1
+        # Optional [pos] argument
+        if i < len(block) and block[i] == "[":
+            end_opt = block.find("]", i)
+            if end_opt != -1:
+                i = end_opt + 1
+        while i < len(block) and block[i].isspace():
+            i += 1
+        # Skip balanced {...} column specification
+        if i < len(block) and block[i] == "{":
+            depth = 1
+            i += 1
+            while i < len(block) and depth > 0:
+                if block[i] == "{":
+                    depth += 1
+                elif block[i] == "}":
+                    depth -= 1
+                i += 1
+        end = block.find(end_marker, i)
+        if end == -1:
+            break
+        bodies.append(block[i:end])
+        pos = end + len(end_marker)
+    return bodies
+
+
 # ---------------------------------------------------------------------------
 # 4. Main builder for manuscript_psychophysiology.docx
 # ---------------------------------------------------------------------------
@@ -560,8 +599,9 @@ def build_main_package():
     # ---- PAGE 1: TITLE PAGE + IMPACT STATEMENT ----
     p_title = doc.add_paragraph()
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_title.paragraph_format.space_before = Pt(24)
-    p_title.paragraph_format.space_after = Pt(12)
+    p_title.paragraph_format.line_spacing = 1.2
+    p_title.paragraph_format.space_before = Pt(12)
+    p_title.paragraph_format.space_after = Pt(6)
     r = p_title.add_run("Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery")
     r.bold = True
     r.font.name = "Times New Roman"
@@ -569,6 +609,8 @@ def build_main_package():
 
     p_auth = doc.add_paragraph()
     p_auth.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_auth.paragraph_format.line_spacing = 1.2
+    p_auth.paragraph_format.space_after = Pt(2)
     p_auth.add_run("Hongjie Chen").font.size = Pt(12)
     r_s1 = p_auth.add_run("1")
     r_s1.font.superscript = True
@@ -578,13 +620,16 @@ def build_main_package():
 
     p_aff = doc.add_paragraph()
     p_aff.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_aff.paragraph_format.space_after = Pt(12)
+    p_aff.paragraph_format.line_spacing = 1.2
+    p_aff.paragraph_format.space_after = Pt(6)
     r_sup = p_aff.add_run("1")
     r_sup.font.superscript = True
     p_aff.add_run("College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China")
 
     p_cor = doc.add_paragraph()
     p_cor.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p_cor.paragraph_format.line_spacing = 1.15
+    p_cor.paragraph_format.space_after = Pt(4)
     add_formatted_runs(
         p_cor,
         r"\textbf{*Corresponding author:} Fang Duan (nkfetsh@gmail.com). Co-author: Hongjie Chen (chenhj976@gmail.com).",
@@ -592,29 +637,36 @@ def build_main_package():
     )
 
     p_note = doc.add_paragraph()
-    p_note.paragraph_format.space_before = Pt(6)
+    p_note.paragraph_format.line_spacing = 1.15
+    p_note.paragraph_format.space_before = Pt(4)
+    p_note.paragraph_format.space_after = Pt(4)
     add_formatted_runs(
         p_note,
         r"\textbf{Author Note.} \textbf{Data and Code Availability:} PhysioNet EEGBCI (https://physionet.org/content/eegmmidb/), Chang2025 (https://doi.org/10.6084/m9.figshare.28831730.v2), and Cho2017 (https://doi.org/10.5524/100295) are publicly archived; analysis scripts and participant-level CSVs are available at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation. \textbf{CRediT:} Hongjie Chen: Conceptualization, Methodology, Software, Formal analysis, Visualization, Writing – original draft; Fang Duan: Conceptualization, Supervision, Project administration, Writing – review \& editing. \textbf{Funding:} This research received no specific grant from any funding agency. \textbf{Conflict of Interest:} None declared.",
         base_size=10,
     )
 
-    add_apa_heading(doc, "Impact Statement", level=2)
+    p_imp_h = add_apa_heading(doc, "Impact Statement", level=2)
+    p_imp_h.paragraph_format.line_spacing = 1.2
+    p_imp_h.paragraph_format.space_before = Pt(8)
+    p_imp_h.paragraph_format.space_after = Pt(2)
     p_imp = doc.add_paragraph()
+    p_imp.paragraph_format.line_spacing = 1.15
+    p_imp.paragraph_format.space_after = Pt(4)
     p_imp.add_run(IMPACT_STATEMENT)
 
     p_kw = doc.add_paragraph()
-    p_kw.paragraph_format.space_before = Pt(8)
+    p_kw.paragraph_format.line_spacing = 1.15
+    p_kw.paragraph_format.space_before = Pt(4)
     add_formatted_runs(
         p_kw,
         r"\textbf{\emph{Keywords:}} Motor imagery; Motor execution; Aperiodic 1/f activity; Mu rhythm; Electroencephalography; Somatosensory reafference",
         base_size=11,
     )
 
-    doc.add_page_break()
-
     # ---- PAGE 2: ABSTRACT ----
-    add_apa_heading(doc, "Abstract", level=1)
+    p_abs_h = add_apa_heading(doc, "Abstract", level=1)
+    p_abs_h.paragraph_format.page_break_before = True
     abs_raw = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, re.S).group(1).strip()
     abs_clean = resolve_refs_and_cites(abs_raw, bib, label_map, used_keys)
     p_abs = doc.add_paragraph()
@@ -625,8 +677,6 @@ def build_main_package():
     abs_plain = re.sub(r"\s+", " ", abs_plain).strip()
     (OUT / "abstract_plain_text.txt").write_text(abs_plain + "\n", encoding="utf-8")
     (OUT / "impact_statement.txt").write_text(IMPACT_STATEMENT + "\n", encoding="utf-8")
-
-    doc.add_page_break()
 
     # ---- PAGE 3+: MAIN BODY ----
     body_start = tex.index(r"\section{Introduction}")
@@ -672,7 +722,9 @@ def build_main_package():
             sub_num = 0
             title = re.match(r"\\section\{(.+)\}", blk).group(1)
             title = resolve_refs_and_cites(title, bib, label_map, used_keys)
-            add_apa_heading(doc, f"{sec_num}. {title}", level=1)
+            h_sec = add_apa_heading(doc, f"{sec_num}. {title}", level=1)
+            if sec_num == 1:
+                h_sec.paragraph_format.page_break_before = True
         elif blk.startswith(r"\subsection{"):
             sub_num += 1
             title = re.match(r"\\subsection\{(.+)\}", blk).group(1)
@@ -730,7 +782,7 @@ def build_main_package():
             p_tc.paragraph_format.keep_with_next = True
             add_formatted_runs(p_tc, cap_res, base_size=10, base_italic=False)
 
-            tab_m = re.search(r"\\begin\{tabular\}\{[^}]+\}(.*?)\\end\{tabular\}", blk, re.S).group(1)
+            tab_m = extract_tabular_bodies(blk)[0]
             rows_raw = [r.strip() for r in tab_m.split(r"\\") if r.strip()]
             parsed_rows = []
             for rr in rows_raw:
@@ -792,7 +844,7 @@ def build_main_package():
     assert len(doc.inline_shapes) == 7, f"Expected 7 embedded figures, got {len(doc.inline_shapes)}"
     assert len(used_keys) == len(bib), f"Citation count mismatch: used={len(used_keys)} vs bib={len(bib)}"
     print(f"[MAIN DOCX] OK: {out_docx} | figures={len(doc.inline_shapes)} | refs={len(ref_items)} | abstract_words={len(abs_plain.split())} | impact_words={len(IMPACT_STATEMENT.split())}")
-    return bib, label_map
+    return bib, label_map, len(abs_plain.split())
 
 
 def build_supplementary_docx(bib, label_map):
@@ -865,8 +917,8 @@ def build_supplementary_docx(bib, label_map):
         lbl_m = re.search(r"\\label\{([^}]+)\}", tb)
         pt = sdoc.add_paragraph(); pt.paragraph_format.space_before = Pt(8); pt.paragraph_format.line_spacing = 1.4
         add_formatted_runs(pt, f"\\textbf{{Supplementary Table S{t_idx}.}} " + cap_by_lbl[lbl_m.group(1)], base_size=10)
-        for tab_m in re.finditer(r"\\begin\{tabular\}\{[^}]+\}(.*?)\\end\{tabular\}", tb, re.S):
-            rows_raw = [r.strip() for r in tab_m.group(1).split(r"\\") if r.strip()]
+        for tab_body in extract_tabular_bodies(tb):
+            rows_raw = [r.strip() for r in tab_body.split(r"\\") if r.strip()]
             prows = []
             for rr in rows_raw:
                 rr_c = re.sub(r"\\toprule|\\midrule|\\bottomrule|\\addlinespace(?:\[[^\]]+\])?", "", rr).strip()
@@ -919,19 +971,24 @@ def build_supplementary_docx(bib, label_map):
     shutil.copy2(ROOT / "supplementary_table_s1.csv", OUT / "Supplementary_Table_S1.csv")
     shutil.copy2(ROOT / "phase5_split_half_reliability.csv", OUT / "Supplementary_Table_S5_Split_Half_Reliability.csv")
     assert len(sdoc.inline_shapes) == 2
+    supp_all_text = "\n".join(p.text for p in sdoc.paragraphs) + "\n" + "\n".join(
+        c.text for t in sdoc.tables for r in t.rows for c in r.cells
+    )
+    bad_supp = re.findall(r"@\{\}|p\{[0-9.]+cm\}|lccccccc|llcccc|\\begin\{tabular\}|\\cite|\\ref|\\textbf|\\emph|\$", supp_all_text)
+    assert not bad_supp, f"Residual LaTeX/tabular tokens in supp docx: {bad_supp[:10]}"
     print(f"[SUPP DOCX] OK: {supp_docx} | figures={len(sdoc.inline_shapes)} | tables={t_idx-2}")
 
 
-def build_cover_letter_and_guide():
+def build_cover_letter_and_guide(abs_words: int):
     cl_txt = """December 8, 2026
 
 To the Editors of Psychophysiology,
 
-Please find enclosed our original research manuscript entitled "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery" by Hongjie Chen and Fang Duan, submitted for consideration as a Research Article in Psychophysiology.
+Please find enclosed our original research manuscript entitled "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery" by Hongjie Chen and Fang Duan, submitted for consideration as an Original Article in Psychophysiology.
 
 Across three independent public human EEG cohorts totaling 189 healthy adults (EEGBCI, n = 109; Chang2025, n = 28; Cho2017 EEG-EMG cohort, N = 52), overt motor execution and covert motor imagery exhibited a replicable Task x Metric crossover dissociation in primary somatosensory (S1) and primary motor (M1) cortices. Execution produced stronger contralateral 1/f exponent steepening alongside bilateral mu suppression, whereas imagery produced greater periodic mu lateralization. Rest-to-task source decompositions in EEGBCI showed that this stronger mu lateralization during imagery reflected relative preservation of ipsilateral mu idling rather than deeper contralateral suppression.
 
-Three psychophysiological and methodological features make this manuscript well suited for Psychophysiology. First, the S1/M1 crossover replicated in Cho2017 after forearm-EMG screening and strict trial-count matching (n = 50; S1 p_FDR = 0.0144, M1 p_FDR = 0.0014, C3/C4 CSD p_FDR = 0.0014), showing that the spectral dissociation is not driven by overt muscle leakage. Second, standalone eyes-open resting M1 mu power predicted imagery mu lateralization with nearly identical magnitude in EEGBCI R01 (r = -0.579, p = 4.39 x 10^-11) and Cho2017 (r = -0.573, p = 8.95 x 10^-6), grounded in high odd-even split-half reliability across all three cohorts (r_SB = 0.963-0.974 for resting mu; r_SB = 0.720-0.924 for imagery mu lateralization), whereas contralateral and ipsilateral execution 1/f exponents covaried tightly (r = 0.941-0.975), clarifying why execution 1/f lateralization behaves as a robust group-level condition signature rather than a trait-correlated individual-difference index. Third, following frequency-domain reporting recommendations (Keil et al., 2022), we separate spectral resolution from zero-padding bin spacing, show how sequential multiplexed ADC delays in EEGBCI inflate phase-lag connectivity prior to Fourier de-skewing, and evaluate S1 specificity via cross-talk modeling, Monte Carlo spectral simulation, and evoked-response orthogonalization.
+Three psychophysiological and methodological features make this manuscript well suited for Psychophysiology. First, the S1/M1 crossover replicated in Cho2017 after forearm-EMG screening and strict trial-count matching (n = 50; S1 p_FDR = 0.0144, M1 p_FDR = 0.0014, C3/C4 CSD p_FDR = 0.0014), showing that the spectral dissociation is not driven by overt muscle leakage. Second, standalone eyes-open resting M1 mu power predicted imagery mu lateralization with nearly identical magnitude in EEGBCI R01 (r = -0.579, p = 4.39 x 10^-11) and Cho2017 (r = -0.573, p = 8.95 x 10^-6), grounded in high odd-even split-half reliability (r_SB = 0.963-0.974 for standalone resting M1 mu across the two cohorts with standalone rest; r_SB = 0.720-0.924 for imagery M1 mu lateralization across all three cohorts, with Cho2017's 0.924 computed across all EMG-passing trials in the n = 50 strict cohort), whereas contralateral and ipsilateral execution 1/f exponents covaried tightly (r = 0.941-0.975), clarifying why execution 1/f lateralization behaves as a robust group-level condition signature rather than a trait-correlated individual-difference index. Third, following frequency-domain reporting recommendations (Keil et al., 2022), we separate spectral resolution from zero-padding bin spacing, show how sequential multiplexed ADC delays in EEGBCI inflate phase-lag connectivity prior to Fourier de-skewing, and evaluate S1 specificity via cross-talk modeling, Monte Carlo spectral simulation, and evoked-response orthogonalization.
 
 Impact Statement:
 """ + IMPACT_STATEMENT + """
@@ -965,18 +1022,19 @@ On behalf of co-author Hongjie Chen (chenhj976@gmail.com)
             r.font.size = Pt(11)
     cdoc.save(str(OUT / "cover_letter_psychophysiology.docx"))
 
-    guide = """Psychophysiology (Wiley Research Exchange) Submission Guide
+    imp_words = len(IMPACT_STATEMENT.split())
+    guide = f"""Psychophysiology (Wiley Research Exchange) Submission Guide
 =========================================================
 
 1. Files in submission_package_psychophysiology/:
    - Main Manuscript (Word, APA 7th, double-spaced):
        manuscript_psychophysiology.docx
-       (includes Title Page, 63-word Impact Statement, 237-word Abstract,
+       (includes Title Page, {imp_words}-word Impact Statement, {abs_words}-word Abstract,
         Methods sample-size/AI/Keil 2022/split-half additions, Equations 1-4,
         Table 1, embedded 300 DPI Figures 1-7, and 48 APA 7th References)
    - Cover Letter:
        cover_letter_psychophysiology.docx (or copy cover_letter_psychophysiology.txt)
-   - Impact Statement (standalone form box, 63 words; target 50-75 words):
+   - Impact Statement (standalone form box, {imp_words} words; target 50-75 words):
        impact_statement.txt
    - Abstract (standalone form box):
        abstract_plain_text.txt
@@ -1024,6 +1082,6 @@ On behalf of co-author Hongjie Chen (chenhj976@gmail.com)
 
 
 if __name__ == "__main__":
-    bib, label_map = build_main_package()
+    bib, label_map, abs_words = build_main_package()
     build_supplementary_docx(bib, label_map)
-    build_cover_letter_and_guide()
+    build_cover_letter_and_guide(abs_words)
