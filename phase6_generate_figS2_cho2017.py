@@ -103,7 +103,7 @@ def main():
     axA.set_xlim(-0.55, 2.55)
     axA.set_ylim(-3.4, 9.0)
     axA.set_yticks([-2, 0, 2, 4, 6, 8])
-    axA.set_ylabel(r"$2 \times 2$ Crossover ($z(\Delta 1/f) - z(-\Delta\mu)$)")
+    axA.set_ylabel("Standardized crossover score")
     axA.set_title("Cho2017 EMG-Screened & Matched (n = 50)", pad=8)
     axA.spines["top"].set_visible(False)
     axA.spines["right"].set_visible(False)
@@ -129,11 +129,11 @@ def main():
     axB.plot(xg, yg, color=C_MI, lw=1.4, zorder=3)
     axB.scatter(x, y, s=22, color=C_MI, alpha=0.72, edgecolors="white", linewidths=0.4, zorder=4)
 
+    p_mantissa, p_exponent = f"{p:.2e}".split("e")
     axB.text(
-        0.96, 0.94,
-        f"$r = -0.573$ ($N = 52$)\n$p = 8.95 \\times 10^{{-6}}$\nEMG-clean: $r = -0.571$",
+        0.98, 0.955,
+        rf"$r = {r:.3f},\ p = {p_mantissa} \times 10^{{{int(p_exponent)}}}$",
         transform=axB.transAxes, ha="right", va="top", fontsize=7.2, zorder=5,
-        bbox=dict(boxstyle="round,pad=0.30", facecolor="#F4F6FA", edgecolor="#C5CDD8", linewidth=0.7),
     )
     axB.set_xlabel(r"Standalone Resting M1 Periodic Mu ($\log_{10}$ power)")
     axB.set_ylabel(r"MI M1 Periodic Mu Lateralization ($\log_{10}$)")

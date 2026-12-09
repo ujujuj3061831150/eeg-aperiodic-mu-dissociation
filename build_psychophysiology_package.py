@@ -1029,7 +1029,6 @@ def build_cover_letter_and_guide(abs_words: int):
             "contribution from somatosensory feedback."
         ),
         (
-            "Three features make this manuscript well suited for \\emph{Psychophysiology}:\n"
             "• \\textbf{Muscular and methodological specificity:} The S1/M1 crossover replicated in Cho2017 "
             "after forearm-EMG screening and trial-count matching (\\emph{n} = 50), and the S1 contrast "
             "persisted in the primary cohorts after evoked-response subtraction and zero-lag "
@@ -1039,7 +1038,7 @@ def build_cover_letter_and_guide(abs_words: int):
             "\\emph{r} = −0.579; Cho2017 \\emph{r} = −0.573), backed by high split-half reliability for "
             "resting mu (0.963–0.974) and imagery lateralization (0.720–0.924), while the split-half "
             "reliability of individual crossover scores varied across regions and cohorts.\n"
-            "• \\textbf{Reporting standards and community utility:} Reporting follows the journal's "
+            "• \\textbf{Frequency-domain reporting and ADC correction:} Reporting follows the journal's "
             "frequency-domain guidelines (Keil et al., 2022), provides exact sensitivity power analyses "
             "for all fixed cohorts, and demonstrates how sequential multiplexed ADC delays in EEGBCI "
             "inflate phase-lag connectivity prior to Fourier de-skewing."
