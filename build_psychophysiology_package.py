@@ -303,7 +303,8 @@ def tokenize_latex_runs(text: str):
                 args.append(s[pos : j - 1])
                 pos = j
             den = f"({args[1]})" if (" " in args[1] or "_" in args[1]) and len(args[1]) > 2 else args[1]
-            s = s[:idx] + f"{args[0]} / {den}" + s[pos:]
+            sep = "/" if (args[0] == "1" and den == "2") else " / "
+            s = s[:idx] + f"{args[0]}{sep}{den}" + s[pos:]
         return s
 
     def parse_math(mstr, bold=False):
@@ -319,22 +320,31 @@ def tokenize_latex_runs(text: str):
         s = _replace_cmd_1(s, r"\texttt", lambda x: x)
         s = s.replace(r"\sum", "∑").replace(r"\exp", "exp").replace(r"\log", "log").replace(r"\cup", " ∪ ")
         s = s.replace(r"\qquad", "  ").replace(r"\quad", "  ")
-        # Convert unary minus to proper minus when numeric/math
+        # Convert unary minus to proper minus when numeric/math or leading inside $...$
+        s = re.sub(r"^\s*-", "−", s)
         s = re.sub(r"(?<![A-Za-z0-9])-(?=\d)", "−", s)
         s = s.replace(" - ", " − ").replace("(-", "(−").replace("Δ k", "Δk")
         s = re.sub(r"\s*×\s*10", "\u00A0×\u00A010", s)
 
-        # Parse ^ and _ tokens sequentially
+        # Parse ^ and _ tokens sequentially (balanced braces for nested subscripts in superscripts)
         i = 0
         while i < len(s):
             if s[i] in ("^", "_") and i + 1 < len(s):
                 is_sup = s[i] == "^"
                 if s[i + 1] == "{":
-                    end = s.find("}", i + 2)
-                    if end != -1:
-                        inner = s[i + 2 : end].replace("{", "").replace("}", "").replace("\uE001", "{").replace("\uE002", "}")
+                    depth, j = 1, i + 2
+                    while j < len(s) and depth > 0:
+                        if s[j] == "{":
+                            depth += 1
+                        elif s[j] == "}":
+                            depth -= 1
+                        j += 1
+                    if depth == 0:
+                        inner = s[i + 2 : j - 1].replace("{", "").replace("}", "").replace("\uE001", "{").replace("\uE002", "}")
+                        if is_sup:
+                            inner = inner.replace("_", "")
                         emit(inner, bold=bold, italic=False, sup=is_sup, sub=not is_sup)
-                        i = end + 1
+                        i = j
                         continue
                 else:
                     emit(s[i + 1], bold=bold, italic=False, sup=is_sup, sub=not is_sup)
@@ -687,7 +697,7 @@ def build_main_package():
     p_imp = doc.add_paragraph()
     p_imp.paragraph_format.line_spacing = 1.15
     p_imp.paragraph_format.space_after = Pt(4)
-    p_imp.add_run(IMPACT_STATEMENT)
+    add_formatted_runs(p_imp, IMPACT_STATEMENT.replace("(n = 109)", r"(\emph{n} = 109)"), base_size=11)
 
     p_kw = doc.add_paragraph()
     p_kw.paragraph_format.line_spacing = 1.15
@@ -825,7 +835,7 @@ def build_main_package():
                 rr_clean = re.sub(r"\\toprule|\\midrule|\\bottomrule|\\addlinespace\[[^\]]+\]", "", rr).strip()
                 if not rr_clean:
                     continue
-                cols = [resolve_refs_and_cites(c.strip(), bib, label_map, used_keys) for c in rr_clean.split("&")]
+                cols = [resolve_refs_and_cites(c.strip(), bib, label_map, used_keys) for c in re.split(r"(?<!\\)&", rr_clean)]
                 parsed_rows.append(cols)
 
             tbl = doc.add_table(rows=len(parsed_rows), cols=7)
@@ -951,7 +961,7 @@ def build_supplementary_docx(bib, label_map):
     p_s1.paragraph_format.line_spacing = 1.4
     add_formatted_runs(
         p_s1,
-        r"\textbf{Supplementary Table S1} (89 primary-cohort contrasts across all families) is provided in full in the accompanying machine-readable file \texttt{Supplementary\_Table\_S1.csv} (and in formatted archival form in \texttt{supplementary\_materials\_psychophysiology.pdf}).",
+        r"\textbf{Supplementary Table S1} (89 primary-cohort contrasts across all families) is provided in full in the accompanying machine-readable file \texttt{Supplementary\_Table\_S1.csv}.",
         base_size=10,
     )
 
@@ -984,7 +994,7 @@ def build_supplementary_docx(bib, label_map):
                         idx_mc = j
                     prows.append([resolve_refs_and_cites(args_mc[2], bib, label_map, dummy_keys)])
                 else:
-                    prows.append([resolve_refs_and_cites(c.strip(), bib, label_map, dummy_keys) for c in rr_c.split("&")])
+                    prows.append([resolve_refs_and_cites(c.strip(), bib, label_map, dummy_keys) for c in re.split(r"(?<!\\)&", rr_c)])
             ncols = max(len(r) for r in prows)
             wtbl = sdoc.add_table(rows=len(prows), cols=ncols)
             wtbl.alignment = WD_TABLE_ALIGNMENT.CENTER
