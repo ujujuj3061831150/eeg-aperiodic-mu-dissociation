@@ -19,6 +19,7 @@ Outputs:
 import os
 import re
 import shutil
+from datetime import datetime
 from pathlib import Path
 import fitz
 from docx import Document
@@ -413,6 +414,18 @@ def add_formatted_runs(p, text: str, base_size=12, base_italic=False, base_bold=
 # ---------------------------------------------------------------------------
 # 3. DOCX styling helpers (APA 7th)
 # ---------------------------------------------------------------------------
+def set_clean_core_properties(doc: Document, title: str):
+    cp = doc.core_properties
+    cp.author = "Hongjie Chen; Fang Duan"
+    cp.title = title
+    cp.subject = "Psychophysiology Original Article Submission"
+    cp.comments = ""
+    cp.last_modified_by = "Fang Duan"
+    now = datetime(2026, 12, 9, 12, 0, 0)
+    cp.created = now
+    cp.modified = now
+
+
 def configure_apa_doc(doc: Document, running_head: str, line_numbers: bool = False):
     sec = doc.sections[0]
     sec.top_margin = sec.bottom_margin = sec.left_margin = sec.right_margin = Inches(1.0)
@@ -599,6 +612,10 @@ def build_main_package():
 
     used_keys = set()
     doc = Document()
+    set_clean_core_properties(
+        doc,
+        "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery",
+    )
     configure_apa_doc(doc, "SPECTRAL DISSOCIATION OF EXECUTION AND IMAGERY", line_numbers=True)
 
     # ---- PAGE 1: TITLE PAGE + IMPACT STATEMENT ----
@@ -647,7 +664,7 @@ def build_main_package():
     p_note.paragraph_format.space_after = Pt(4)
     add_formatted_runs(
         p_note,
-        r"\textbf{Author Note.} \textbf{Ethics Statement:} All three datasets are publicly available, de-identified human EEG archives whose original data collection received institutional ethics approval and participant informed consent (see original publications); secondary analysis of de-identified public records with no new human data collection required no additional institutional ethics approval. \textbf{Data and Code Availability:} PhysioNet EEGBCI (https://physionet.org/content/eegmmidb/), Chang2025 (https://doi.org/10.6084/m9.figshare.28831730.v2), and Cho2017 (https://doi.org/10.5524/100295) are publicly archived; analysis scripts and participant-level CSVs are available at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation. \textbf{CRediT:} Hongjie Chen: Conceptualization, Methodology, Software, Formal analysis, Visualization, Writing – original draft; Fang Duan: Conceptualization, Supervision, Project administration, Writing – review & editing. \textbf{Funding:} This research received no specific grant from any funding agency. \textbf{Conflict of Interest:} None declared.",
+        r"\textbf{Author Note.} \textbf{Ethics Statement:} All three datasets are publicly available, de-identified human EEG archives whose original data collection received institutional ethics approval and participant informed consent (see original publications); secondary analysis of de-identified public records with no new human data collection required no additional institutional ethics approval. \textbf{Data and Code Availability:} PhysioNet EEGBCI (https://physionet.org/content/eegmmidb/), Chang2025 (https://doi.org/10.6084/m9.figshare.28831730.v2), and Cho2017 (https://doi.org/10.5524/100295) are publicly archived; analysis scripts and participant-level CSVs are available at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation. \textbf{CRediT:} Hongjie Chen: Conceptualization, Methodology, Software, Formal analysis, Visualization, Writing – original draft; Fang Duan: Conceptualization, Supervision, Project administration, Writing – review & editing. \textbf{Acknowledgements:} We thank the contributors of PhysioNet EEGBCI (NIH/NIBIB EB006356, EB00856), Chang2025, and Cho2017. \textbf{Funding:} None. \textbf{Conflict of Interest:} None declared.",
         base_size=9.5,
     )
 
@@ -857,6 +874,7 @@ def build_supplementary_docx(bib, label_map):
     dummy_keys = set()
 
     sdoc = Document()
+    set_clean_core_properties(sdoc, "Supplementary Material: Spectral Dissociation of Execution and Imagery")
     configure_apa_doc(sdoc, "SUPPLEMENTARY MATERIAL: SPECTRAL DISSOCIATION")
 
     p_h = sdoc.add_paragraph()
@@ -1021,6 +1039,7 @@ On behalf of co-author Hongjie Chen (chenhj976@gmail.com)
     (OUT / "cover_letter_psychophysiology.txt").write_text(cl_txt, encoding="utf-8")
 
     cdoc = Document()
+    set_clean_core_properties(cdoc, "Cover Letter: Psychophysiology Submission")
     s = cdoc.sections[0]
     s.top_margin = s.bottom_margin = s.left_margin = s.right_margin = Inches(1.0)
     for block in cl_txt.strip().split("\n\n"):
