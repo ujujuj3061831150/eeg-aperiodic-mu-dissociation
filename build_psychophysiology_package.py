@@ -1113,6 +1113,28 @@ def build_cover_letter_and_guide(abs_words: int):
             add_formatted_runs(p, line, base_size=10.0)
     cdoc.save(str(OUT / "cover_letter_psychophysiology.docx"))
 
+    # Standalone Impact Statement DOCX (Required upload slot on Wiley Research Exchange)
+    idoc = Document()
+    set_clean_core_properties(idoc, "Impact Statement: Psychophysiology Submission")
+    isec = idoc.sections[0]
+    isec.page_width = Inches(8.5)
+    isec.page_height = Inches(11.0)
+    isec.top_margin = isec.bottom_margin = Inches(1.0)
+    isec.left_margin = isec.right_margin = Inches(1.0)
+    ih = idoc.add_paragraph()
+    ih.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    ih.paragraph_format.space_before = Pt(0)
+    ih.paragraph_format.space_after = Pt(12)
+    ih.paragraph_format.line_spacing = 2.0
+    add_formatted_runs(ih, r"\textbf{Impact Statement}", base_size=12.0)
+    ip = idoc.add_paragraph()
+    ip.paragraph_format.space_before = Pt(0)
+    ip.paragraph_format.space_after = Pt(0)
+    ip.paragraph_format.line_spacing = 2.0
+    imp_rich = IMPACT_STATEMENT.replace("(n = 109)", r"(\emph{n} = 109)")
+    add_formatted_runs(ip, imp_rich, base_size=12.0)
+    idoc.save(str(OUT / "impact_statement_psychophysiology.docx"))
+
     cl_all_text = "\n".join(p.text for p in cdoc.paragraphs)
     assert not re.search(r"\\emph|\\textbf|p_FDR|r_SB|10\^-", cl_all_text), "Residual markup or ASCII tokens in cover letter!"
 
@@ -1126,11 +1148,11 @@ def build_cover_letter_and_guide(abs_words: int):
        (includes Title Page with Ethics Statement, {imp_words}-word Impact Statement,
         {abs_words}-word Abstract, Methods sensitivity power / demographic / ethics /
         AI / Keil 2022 / split-half sections, Equations 1-4, Table 1, embedded
-        300 DPI Figures 1-7, and 48 APA 7th References)
+        300 DPI Figures 1-7, and 49 APA 7th References)
    - Cover Letter (addressed to Editor-in-Chief Dr. Andreas Keil, with 5 suggested reviewers):
        cover_letter_psychophysiology.docx (or copy cover_letter_psychophysiology.txt)
-   - Impact Statement (standalone form box, {imp_words} words; target 50-75 words):
-       impact_statement.txt
+   - Impact Statement (REQUIRED upload file, {imp_words} words; target 50-75 words):
+       impact_statement_psychophysiology.docx (and plain text: impact_statement.txt)
    - Abstract (standalone form box):
        abstract_plain_text.txt
    - Standalone High-Resolution Figures (backups / separate upload if requested):
@@ -1153,7 +1175,7 @@ def build_cover_letter_and_guide(abs_words: int):
      Editor-in-Chief and has been removed from the reviewer list.)
 
 3. Recommended Suggested Reviewers (5 independent authorities from our reference list):
-   1) Thomas Donoghue, PhD (Columbia University)
+   1) Thomas Donoghue, PhD (University of Manchester)
       Expertise: Spectral parameterization (specparam/FOOOF), separating periodic
       and aperiodic 1/f EEG activity (Donoghue et al., 2020, 2022).
    2) Robert M. Hardwick, PhD (UCLouvain)
@@ -1165,7 +1187,7 @@ def build_cover_letter_and_guide(abs_words: int):
    4) Olaf Hauk, PhD (MRC Cognition and Brain Sciences Unit, University of Cambridge)
       Expertise: EEG/MEG source-imaging resolution and cross-talk function (CTF)
       spatial leakage analysis (Hauk et al., 2022).
-   5) Hohyun Cho, PhD (Gwangju Institute of Science and Technology / Washington Univ.)
+   5) Hohyun Cho, PhD (University of Alabama at Birmingham)
       Expertise: Simultaneous EEG-EMG motor execution vs. imagery datasets and
       sensorimotor rhythm physiology (Cho et al., 2017).
 
