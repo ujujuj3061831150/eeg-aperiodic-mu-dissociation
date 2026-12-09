@@ -149,6 +149,10 @@ where $W_{\text{ROI}} \in \mathbb{R}^{12 \times N_{\text{ch}}}$ is the linear in
 \section{Results}
 \label{sec:results}
 
+\subsection{Sensor-Space Crossover and EMG Specificity}
+\label{sec:res_csd}
+At the scalp, motor execution produced a steeper contralateral $1/f$ exponent than imagery over sensorimotor regions ($+0.717$ vs.\ $+0.610$, $p_t < 0.001$) and greater $1/f$ lateralization ($+0.049$ vs.\ $+0.019$, $p_t = 0.042$). By contrast, imagery showed stronger periodic mu lateralization ($-0.046$ vs.\ $-0.018$, $p_t < 0.001$; $N = 137$; Figure~\ref{fig:double_dissociation}A--C; Supplementary Note).
+
 \begin{figure*}[t!]
 \centering
 \includegraphics[width=0.90\textwidth]{figures/fig1_double_dissociation.pdf}
@@ -162,10 +166,6 @@ Standardized Task $\times$ Metric crossover interactions in S1 and M1 replicated
 \label{fig:double_dissociation}
 \end{figure*}
 
-\subsection{Sensor-Space Crossover and EMG Specificity}
-\label{sec:res_csd}
-At the scalp, motor execution produced a steeper contralateral $1/f$ exponent than imagery over sensorimotor regions ($+0.717$ vs.\ $+0.610$, $p_t < 0.001$) and greater $1/f$ lateralization ($+0.049$ vs.\ $+0.019$, $p_t = 0.042$). By contrast, imagery showed stronger periodic mu lateralization ($-0.046$ vs.\ $-0.018$, $p_t < 0.001$; $N = 137$; Figure~\ref{fig:double_dissociation}A--C; Supplementary Note).
-
 Within each primary cohort, the two scalp measures separated selectively: in EEGBCI, the motor-ROI mu contrast reached nominal significance while the $1/f$ contrast did not, whereas Chang2025 showed the reverse pattern. When both spectral layers were evaluated jointly in cortical source space, however, the Task $\times$ Metric interaction was significant in S1 and M1 in both cohorts (Section~\ref{sec:res_src}; Supplementary Note).
 
 Broadband muscle artifact flattens the high-frequency spectrum, opposite in sign to the steepening observed over contralateral sensorimotor electrodes during execution. This execution-related steepening held across wider fitting ranges and, in EEGBCI, persisted after adjusting for task differences in 40--55~Hz motor power and the temporal-electrode exponent (adjusted ME-minus-MI intercept $+0.076$, $p < 0.001$; Figure~\ref{fig:double_dissociation}F; Supplementary Note).
@@ -178,6 +178,10 @@ Comparing task epochs against rest in EEGBCI ($n = 109$) explained why imagery p
 
 Over the same rest-to-task transition, overt execution steepened $1/f$ exponents bilaterally across S1, M1, and SMA/SFG, with the largest contralateral shift in S1 ($+0.173$). Imagery instead flattened SMA/SFG exponents in both hemispheres, so its small positive SMA/SFG lateralization reflected stronger ipsilateral flattening rather than contralateral steepening (Figure~\ref{fig:double_dissociation}F; Supplementary Note).
 
+Execution-related $1/f$ lateralization peaked in S1 and M1 while remaining near zero in the lateral occipital control, and S1 and M1 estimates covaried across EEGBCI participants ($r = +0.455$, $p < 0.001$). Imagery showed a smaller pooled S1 asymmetry alongside weak evidence of M1 asymmetry across tests, leaving the paired ME--MI contrast significant after six-ROI correction in both S1 ($p_{\text{FDR}} < 0.001$) and M1 ($p_{\text{FDR}} = 0.003$; Figure~\ref{fig:source_network}A; Table~\ref{tab:core_summary}; Supplementary Note and Table~S1).
+
+In the periodic mu band, mean lateralization was greater during imagery in S1, M1, and SMA/SFG, though only the SMA/SFG single-metric contrast survived six-ROI FDR correction ($p_{\text{FDR}} = 0.045$, compared with $0.057$ in M1 and $0.098$ in S1). Periodic beta lateralization showed no significant task difference across source or sensor measures (Figure~\ref{fig:source_network}B; Table~\ref{tab:core_summary}; Supplementary Table~S1).
+
 \begin{figure*}[t!]
 \centering
 \includegraphics[width=0.96\textwidth]{figures/fig2_source_network.pdf}
@@ -188,10 +192,6 @@ Execution-over-imagery $1/f$ lateralization peaked in S1 and M1, whereas the pai
 \textbf{D,} Association between the MI-minus-ME change in S1--M1 mu coupling and M1 mu lateralization during MI ($n=109$, Pearson $r=-0.339$, $p=3.17\times10^{-4}$). The line and band show the fitted regression and 95\% confidence band. In \textbf{A--C}, stars denote Benjamini--Hochberg FDR-corrected two-sided paired $t$-tests ($^{\ast}p_{\text{FDR}}<0.05$, $^{\ast\ast}p_{\text{FDR}}<0.01$, $^{\ast\ast\ast\ast}p_{\text{FDR}}<10^{-4}$; 6-ROI family in \textbf{A,B}, 12-edge family in \textbf{C}), and $\dagger$ marks uncorrected $p_t<0.05$ ($p_{\text{FDR}}\ge 0.05$); exact values are reported in the text and Supplementary Table~S1.}
 \label{fig:source_network}
 \end{figure*}
-
-Execution-related $1/f$ lateralization peaked in S1 and M1 while remaining near zero in the lateral occipital control, and S1 and M1 estimates covaried across EEGBCI participants ($r = +0.455$, $p < 0.001$). Imagery showed a smaller pooled S1 asymmetry alongside weak evidence of M1 asymmetry across tests, leaving the paired ME--MI contrast significant after six-ROI correction in both S1 ($p_{\text{FDR}} < 0.001$) and M1 ($p_{\text{FDR}} = 0.003$; Figure~\ref{fig:source_network}A; Table~\ref{tab:core_summary}; Supplementary Note and Table~S1).
-
-In the periodic mu band, mean lateralization was greater during imagery in S1, M1, and SMA/SFG, though only the SMA/SFG single-metric contrast survived six-ROI FDR correction ($p_{\text{FDR}} = 0.045$, compared with $0.057$ in M1 and $0.098$ in S1). Periodic beta lateralization showed no significant task difference across source or sensor measures (Figure~\ref{fig:source_network}B; Table~\ref{tab:core_summary}; Supplementary Table~S1).
 
 \begin{table*}[t!]
 \centering
@@ -246,6 +246,10 @@ During MI, contralateral S1--M1 and SMA/SFG--M1 mu coupling increased in Chang20
 
 Across EEGBCI participants, however, larger MI-over-ME increases in contralateral S1--M1 mu coupling were associated with stronger M1 mu lateralization during imagery ($r = -0.339$, $p < 0.001$; Figure~\ref{fig:source_network}D), an association that held after adjusting for mu power (partial $r = -0.285$ to $-0.208$). SMA/SFG--M1 beta coupling also covaried with imagery lateralization in EEGBCI, whereas neither absolute nor MI-minus-ME coupling associations reached significance in Chang2025 (Supplementary Note).
 
+\subsection{Glove-Driven Robotic Assistance Shows S1 Aperiodic Lateralization}
+\label{sec:res_modal}
+During glove-driven robotic assistance (Aux), contralateral S1 $1/f$ exponents were steeper than ipsilateral exponents ($+0.065$, $p_{\text{FDR}} = 0.041$), while M1 mu lateralization matched overt execution in magnitude ($-0.031$ in each condition). Across the six Chang2025 paradigms ($n = 28$), overt execution produced the largest sustained $1/f$ asymmetry in both S1 and M1. In full-epoch paired comparisons, S1 asymmetry during glove-driven assistance exceeded that during active-to-assisted mirror-glove movement (Image), whereas comparisons with MI and VR did not reach significance (Figure~\ref{fig:modality_temporal}A--B; Supplementary Note).
+
 \begin{figure*}[t!]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_modality_temporal.pdf}
@@ -257,10 +261,6 @@ Glove-driven assistance showed its largest S1 exponent lateralization after task
 \label{fig:modality_temporal}
 \end{figure*}
 
-\subsection{Glove-Driven Robotic Assistance Shows S1 Aperiodic Lateralization}
-\label{sec:res_modal}
-During glove-driven robotic assistance (Aux), contralateral S1 $1/f$ exponents were steeper than ipsilateral exponents ($+0.065$, $p_{\text{FDR}} = 0.041$), while M1 mu lateralization matched overt execution in magnitude ($-0.031$ in each condition). Across the six Chang2025 paradigms ($n = 28$), overt execution produced the largest sustained $1/f$ asymmetry in both S1 and M1. In full-epoch paired comparisons, S1 asymmetry during glove-driven assistance exceeded that during active-to-assisted mirror-glove movement (Image), whereas comparisons with MI and VR did not reach significance (Figure~\ref{fig:modality_temporal}A--B; Supplementary Note).
-
 During mirror therapy, M1 mu lateralization tracked the physically moving hand; aligning trials instead to the reflected visual target shifted $1/f$ lateralization to lateral occipital cortex ($+0.105$, $p < 0.001$; Supplementary Note).
 
 \subsection{Time Course of Aperiodic and Mu Lateralization}
@@ -268,6 +268,10 @@ During mirror therapy, M1 mu lateralization tracked the physically moving hand; 
 In Chang2025 ($n = 28$), execution-related $1/f$ lateralization persisted in S1 and M1 from the Early (0.2--1.2~s) through the Late (1.5--3.8~s) window before S1 reversed after task offset (4.0--5.2~s). During MI, early S1 and M1 asymmetries weakened by the Late window (Early-to-Late S1 Wilcoxon $p_w = 0.043$, paired $p_t = 0.058$) and M1 reversed post-task, even as M1 mu lateralization persisted into late imagery. Glove-driven assistance showed its largest S1 $1/f$ asymmetry after task offset ($+0.091$), exceeding ME, MI, and VR in exploratory unadjusted comparisons (Figure~\ref{fig:modality_temporal}C; Supplementary Note).
 
 In EEGBCI ($n = 109$), MI $1/f$ lateralization declined from Early to Late in SMA/SFG ($+0.071$ to $+0.018$, paired $p_t = 0.017$), whereas S1 and M1 showed early mu lateralization without a significant Early-to-Late decline in $1/f$ lateralization. Overt execution sustained S1 and M1 $1/f$ lateralization across both windows (Figure~\ref{fig:modality_temporal}D), so ME exceeded MI during the Late window in both regions and both primary cohorts (four-test FDR-adjusted $p = 0.022$--$0.046$; Supplementary Note).
+
+\subsection{Trait Resting Mu Dominance vs.\ Trial-to-Trial Pre-Cue State}
+\label{sec:res_trait}
+In EEGBCI ($n = 109$), higher M1 mu power during interleaved rest was associated with stronger MI M1 mu lateralization ($r = -0.546$, $p < 0.001$), whereas resting M1 $1/f$ exponents showed little association with ME M1 $1/f$ lateralization ($r = +0.077$), even after excluding negative resting exponents. Because M1 mu power differed slightly between ME and MI rest epochs, we also paired resting mu from ME runs with lateralization from MI runs. That cross-run association held in source space ($r = -0.396$, $p < 0.001$), at C3/C4, in a hemisphere-level mixed-effects model, and when lateralization was expressed as a linear power ratio, whereas normalizing by positive resting mu residuals in the restricted subset attenuated the rank association (Figure~\ref{fig:trait_vs_state}A--B; Supplementary Note).
 
 \begin{figure*}[t!]
 \centering
@@ -279,10 +283,6 @@ Higher resting M1 mu power was associated with stronger imagery-related mu later
 \label{fig:trait_vs_state}
 \end{figure*}
 
-\subsection{Trait Resting Mu Dominance vs.\ Trial-to-Trial Pre-Cue State}
-\label{sec:res_trait}
-In EEGBCI ($n = 109$), higher M1 mu power during interleaved rest was associated with stronger MI M1 mu lateralization ($r = -0.546$, $p < 0.001$), whereas resting M1 $1/f$ exponents showed little association with ME M1 $1/f$ lateralization ($r = +0.077$), even after excluding negative resting exponents. Because M1 mu power differed slightly between ME and MI rest epochs, we also paired resting mu from ME runs with lateralization from MI runs. That cross-run association held in source space ($r = -0.396$, $p < 0.001$), at C3/C4, in a hemisphere-level mixed-effects model, and when lateralization was expressed as a linear power ratio, whereas normalizing by positive resting mu residuals in the restricted subset attenuated the rank association (Figure~\ref{fig:trait_vs_state}A--B; Supplementary Note).
-
 Standalone eyes-open resting M1 mu power showed the same relationship with MI M1 mu lateralization in both EEGBCI ($n = 109$, $r = -0.579$, 95\% CI $[-0.691,\ -0.438]$, $p < 0.001$) and Cho2017 ($N = 52$, $r = -0.573$, 95\% CI $[-0.732,\ -0.356]$, $p < 0.001$; Supplementary Figure~S2B), and the Cho2017 estimate remained virtually unchanged after EMG screening and trial matching ($n = 50$, $r = -0.571$). By contrast, standalone resting M1 $1/f$ exponents were unrelated to ME M1 $1/f$ lateralization in EEGBCI ($r = +0.003$, 95\% CI $[-0.186,\ +0.191]$). Rank correlations, mixed-effects estimates, and comparisons with interleaved resting mu appear in the Supplementary Note.
 
 Within EEGBCI participants, trials above each individual's median pre-cue M1 mu power showed higher subsequent M1 mu power in both hemispheres during ME and MI (Figure~\ref{fig:trait_vs_state}C--D). Because both hemispheres shifted together, the difference in MI M1 mu lateralization was small and its confidence interval included zero (high minus low, $-0.011$, 95\% CI $[-0.025,\ +0.002]$, $p_t = 0.095$), and ME $1/f$ lateralization likewise differed little between high- and low-mu trials. Grouping trials by pre-cue $1/f$ exponent yielded no significant lateralization differences in either task (Supplementary Note).
@@ -290,6 +290,10 @@ Within EEGBCI participants, trials above each individual's median pre-cue M1 mu 
 Odd--even split-half reliability was high for standalone resting M1 mu in EEGBCI and Cho2017 ($r_{\text{SB}} = 0.963$--$0.974$), and ranged from $0.720$ to $0.924$ across cohorts for imagery M1 mu lateralization, peaking in the strictly screened Cho2017 sample. Reliability confidence intervals and attenuation-corrected resting-mu correlations appear in Supplementary Table~S5 and the Supplementary Note.
 
 Resting M1 $1/f$ exponents and unilateral ME S1/M1 exponents were also highly reliable on their own, but contralateral and ipsilateral ME S1 exponents covaried tightly ($r = 0.941$--$0.975$), leaving their lateralization difference unstable across split halves. Thus, although the group-level crossover replicated across all three cohorts, individual crossover scores showed variable stability across regions and cohorts, with the lowest estimate in Chang2025 S1 (Supplementary Table~S5).
+
+\subsection{Spatial Resolution, Specparam Trade-Off, Induced-Activity, and Quality-Control Sensitivity Checks}
+\label{sec:res_ctrl}
+Four methodological controls in the primary cohorts ($N = 137$) indicate that the S1/M1 crossover is not explained solely by template spatial leakage, oscillatory fitting bias, phase-locked evoked transients, or automated spectral fit outliers (Figure~\ref{fig:specificity_controls}).
 
 \begin{figure*}[t!]
 \centering
@@ -301,10 +305,6 @@ The ME--MI difference in S1 $1/f$ lateralization persisted after evoked-response
 \textbf{C,} Kernel densities of the paired ME-minus-MI contrast in S1 exponent lateralization ($N=137$), before controls, after evoked-response subtraction, and after additional zero-lag orthogonalization to M1. Horizontal bars below the baseline show group means and 95\% $t$ intervals ($0.072$ [$0.041$, $0.104$], $0.064$ [$0.032$, $0.096$], and $0.044$ [$0.013$, $0.075$], respectively; corresponding two-sided paired $t$-tests $p=1.32\times10^{-5}$, $1.37\times10^{-4}$, and $0.0053$). The display window ($[-0.45, +0.65]$) focuses on the central distribution, whereas all densities and mean intervals are computed across the full $N=137$ sample.}
 \label{fig:specificity_controls}
 \end{figure*}
-
-\subsection{Spatial Resolution, Specparam Trade-Off, Induced-Activity, and Quality-Control Sensitivity Checks}
-\label{sec:res_ctrl}
-Four methodological controls in the primary cohorts ($N = 137$) indicate that the S1/M1 crossover is not explained solely by template spatial leakage, oscillatory fitting bias, phase-locked evoked transients, or automated spectral fit outliers (Figure~\ref{fig:specificity_controls}).
 
 \textbf{Spatial cross-talk control.} The linear cross-talk matrix (Eq.~\ref{eq:ctf}) showed negligible leakage to the occipital control, moderate SMA/SFG--M1 coupling, and substantial reciprocal leakage between S1 and M1. In forward simulations, however, steepening confined strictly to M1 produced S1/M1 ratios of $0.736$ in EEGBCI and $0.684$ in Chang2025; only the S1-source simulation yielded ratios above one, matching the gradients observed during pooled ME, EEGBCI ME, and Chang2025 glove-driven assistance. The Chang2025 ME ratio fell below one ($0.88$) while remaining above the corresponding pure-M1 ceiling ($0.684$; Figure~\ref{fig:specificity_controls}A; Supplementary Note).
 
@@ -319,6 +319,8 @@ Removing instantaneous same-hemisphere M1 variance from S1 likewise preserved th
 \section{Discussion}
 \label{sec:discussion}
 
+The Task $\times$ Metric interaction replicated in S1 and M1 across all three cohorts (Figure~\ref{fig:conceptual_model}). In the pooled primary sample, mean broadband $1/f$ lateralization was greater during ME whereas mean periodic mu lateralization was greater during MI, although the individual mu contrasts in pooled S1 and M1 did not survive six-region correction. In EEGBCI, this stronger imagery mu lateralization reflected ipsilateral mu staying closer to rest, a hemispheric pattern echoed by the higher ipsilateral mu during MI than ME in Cho2017.
+
 \begin{figure*}[t!]
 \centering
 \includegraphics[width=\textwidth]{figures/fig6_mechanism_editable.pdf}
@@ -327,8 +329,6 @@ Removing instantaneous same-hemisphere M1 variance from S1 likewise preserved th
 \textbf{Right,} Covert motor imagery (MI) attenuates contralateral mu modestly while preserving ipsilateral mu closer to rest in EEGBCI (8--13~Hz inset); this produces stronger mu lateralization that scales with resting M1 mu power in EEGBCI and Cho2017 (bottom bar). Spectra are schematic; see Figures~\ref{fig:double_dissociation}--\ref{fig:specificity_controls} for the data.}
 \label{fig:conceptual_model}
 \end{figure*}
-
-The Task $\times$ Metric interaction replicated in S1 and M1 across all three cohorts (Figure~\ref{fig:conceptual_model}). In the pooled primary sample, mean broadband $1/f$ lateralization was greater during ME whereas mean periodic mu lateralization was greater during MI, although the individual mu contrasts in pooled S1 and M1 did not survive six-region correction. In EEGBCI, this stronger imagery mu lateralization reflected ipsilateral mu staying closer to rest, a hemispheric pattern echoed by the higher ipsilateral mu during MI than ME in Cho2017.
 
 \subsection{Unilateral Mu Gating, Ipsilateral Preservation, and Resting-Trait Reliability}
 In EEGBCI, overt ME suppressed M1 mu oscillations bilaterally relative to rest, whereas pure MI attenuated contralateral M1 mu more modestly while sparing ipsilateral idling. That hemispheric asymmetry accounts for why imagery yielded stronger mu lateralization despite weaker contralateral desynchronization.

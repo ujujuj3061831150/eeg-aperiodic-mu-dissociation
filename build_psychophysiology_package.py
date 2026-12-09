@@ -259,6 +259,8 @@ def resolve_refs_and_cites(text: str, bib: dict, label_map: dict, used_keys: set
     text = text.replace(r"\allowbreak", "").replace(r"\{", "\uE001").replace(r"\}", "\uE002")
     text = text.replace("~", " ").replace(r"\ ", " ").replace(r"\%", "%").replace(r"\&", "&").replace(r"\_", "_")
     text = text.replace("---", "—").replace("--", "–")
+    text = re.sub(r"``([^']*)''", r"“\1”", text)
+    text = re.sub(r"`([^']*)'", r"‘\1’", text)
     text = text.replace(r"\,", " ")
     return text
 
@@ -319,7 +321,8 @@ def tokenize_latex_runs(text: str):
         s = s.replace(r"\qquad", "  ").replace(r"\quad", "  ")
         # Convert unary minus to proper minus when numeric/math
         s = re.sub(r"(?<![A-Za-z0-9])-(?=\d)", "−", s)
-        s = s.replace(" - ", " − ")
+        s = s.replace(" - ", " − ").replace("(-", "(−").replace("Δ k", "Δk")
+        s = re.sub(r"\s*×\s*10", "\u00A0×\u00A010", s)
 
         # Parse ^ and _ tokens sequentially
         i = 0
@@ -793,7 +796,9 @@ def build_main_package():
             p_img = doc.add_paragraph()
             p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p_img.paragraph_format.line_spacing = 1.0
+            p_img.paragraph_format.space_after = Pt(6)
             p_img.paragraph_format.keep_with_next = True
+            p_img._p.get_or_add_pPr().append(OxmlElement("w:suppressLineNumbers"))
             p_img.add_run().add_picture(str(fig_pngs[img_rel]), width=Inches(6.4))
 
             p_cap = doc.add_paragraph()
@@ -825,7 +830,7 @@ def build_main_package():
 
             tbl = doc.add_table(rows=len(parsed_rows), cols=7)
             tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-            col_widths = [Inches(1.85), Inches(0.80), Inches(0.40), Inches(0.65), Inches(1.15), Inches(0.55), Inches(1.10)]
+            col_widths = [Inches(1.68), Inches(0.75), Inches(0.37), Inches(0.62), Inches(1.18), Inches(0.55), Inches(1.35)]
             for r_idx, cols in enumerate(parsed_rows):
                 set_table_row_pagination(tbl.rows[r_idx], header=r_idx == 0)
                 for c_idx, cell_txt in enumerate(cols):
@@ -1035,7 +1040,7 @@ def build_cover_letter_and_guide(abs_words: int):
         ),
         (
             "Across three public human EEG cohorts (\\emph{N} = 189: EEGBCI, \\emph{n} = 109; Chang2025, "
-            "\\emph{n} = 28; Cho2017 EEG–EMG, \\emph{N} = 52), spectral parameterization and cortical "
+            "\\emph{n} = 28; Cho2017 EEG–EMG, \\emph{N}\u00A0=\u00A052), spectral parameterization and cortical "
             "source imaging reveal a replicable 2 × 2 Task × Metric crossover in primary somatosensory (S1) "
             "and primary motor (M1) cortices: pooled means show greater broadband 1/f lateralization during "
             "execution and greater periodic mu lateralization during imagery. Rest-to-task decompositions in "
