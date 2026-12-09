@@ -39,7 +39,8 @@ IMPACT_STATEMENT = (
     "Bilateral comparisons in the largest cohort (n = 109) showed that stronger imagery "
     "mu lateralization reflected relative preservation of ipsilateral mu rather than deeper "
     "contralateral suppression, and resting mu power tracked imagery lateralization in two "
-    "cohorts. Separating spectral layers helps interpret motor EEG signals."
+    "cohorts. Separating rhythmic and broadband layers clarifies how motor EEG distinguishes "
+    "covert imagery from overt movement."
 )
 
 FIG_MAP = {
