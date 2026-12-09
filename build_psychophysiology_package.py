@@ -1004,55 +1004,97 @@ def build_supplementary_docx(bib, label_map):
 
 
 def build_cover_letter_and_guide(abs_words: int):
-    cl_txt = """December 9, 2026
+    # Structured rich paragraphs (LaTeX-style \emph{} / \textbf{} rendered in DOCX, stripped for plain TXT)
+    cl_blocks = [
+        "December 9, 2026",
+        "Andreas Keil, PhD\nEditor-in-Chief, \\emph{Psychophysiology}",
+        "Dear Dr. Keil,",
+        (
+            "Please consider our manuscript, \"Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate "
+            "Motor Execution From Imagery,\" by Hongjie Chen and Fang Duan for publication as an Original "
+            "Article in \\emph{Psychophysiology}. Conventional narrowband EEG analyses often treat covert "
+            "motor imagery as attenuated execution because band-limited power conflates periodic rhythms "
+            "with broadband aperiodic activity."
+        ),
+        (
+            "Across three public human EEG cohorts (\\emph{N} = 189: EEGBCI, \\emph{n} = 109; Chang2025, "
+            "\\emph{n} = 28; Cho2017 EEG–EMG, \\emph{N} = 52), spectral parameterization and cortical "
+            "source imaging reveal a replicable 2 × 2 Task × Metric crossover in primary somatosensory (S1) "
+            "and primary motor (M1) cortices: pooled means show greater broadband 1/f lateralization during "
+            "execution and greater periodic mu lateralization during imagery. Rest-to-task decompositions in "
+            "EEGBCI explain this counterintuitive pattern: execution suppresses M1 mu bilaterally, whereas "
+            "imagery achieves stronger mu lateralization by preserving ipsilateral mu closer to rest rather "
+            "than deepening contralateral suppression. In Chang2025, glove-driven robotic assistance also "
+            "elicits contralateral-over-ipsilateral S1 1/f steepening, linking execution-related broadband "
+            "remodeling to somatosensory input."
+        ),
+        (
+            "Three features make this manuscript well suited for \\emph{Psychophysiology}:\n"
+            "• \\textbf{Muscular and methodological specificity:} The S1/M1 crossover replicates in Cho2017 "
+            "after forearm-EMG screening and trial-count matching (\\emph{n} = 50), and persists in the "
+            "primary cohorts after cross-talk modeling, Monte Carlo spectral simulation, and evoked-response "
+            "orthogonalization.\n"
+            "• \\textbf{Psychometric separation of group and trait readouts:} Standalone eyes-open resting "
+            "M1 mu predicts imagery mu lateralization across EEGBCI (\\emph{r} = −0.579) and Cho2017 "
+            "(\\emph{r} = −0.573), backed by high split-half reliability for resting mu (0.963–0.974) and "
+            "imagery lateralization (0.720–0.924). By contrast, tight interhemispheric 1/f covariance "
+            "(\\emph{r} = 0.941–0.975) shows that execution 1/f lateralization behaves as a group-level "
+            "condition signature rather than a trait-level index.\n"
+            "• \\textbf{Reporting standards and community utility:} Reporting follows the journal's "
+            "frequency-domain guidelines (Keil et al., 2022), provides exact sensitivity power analyses "
+            "for all fixed cohorts, and demonstrates how sequential multiplexed ADC delays in EEGBCI "
+            "inflate phase-lag connectivity prior to Fourier de-skewing."
+        ),
+        (
+            "\\textbf{Suggested Reviewers} (independent experts with no co-authorship or institutional conflict):\n"
+            "1. Thomas Donoghue, PhD (Columbia University) – Spectral parameterization and periodic/aperiodic EEG modeling.\n"
+            "2. Robert M. Hardwick, PhD (UCLouvain) – Motor imagery versus overt motor execution neuroimaging.\n"
+            "3. Moritz Gerster, PhD (Charité – Universitätsmedizin Berlin / MPI CBS) – Separating oscillations from aperiodic 1/f EEG.\n"
+            "4. Olaf Hauk, PhD (MRC CBU, University of Cambridge) – EEG/MEG source-imaging resolution and cross-talk analysis.\n"
+            "5. Hohyun Cho, PhD (GIST / Washington University in St. Louis) – Simultaneous EEG–EMG execution and imagery."
+        ),
+        (
+            "We confirm that this manuscript is original, has not been published previously, is not under "
+            "consideration elsewhere, and has been approved by both authors. The authors declare no competing "
+            "financial or non-financial interests. All datasets are publicly available, de-identified human EEG "
+            "archives collected with institutional ethics approval in the original studies; analysis scripts and "
+            "derived tables are archived at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation."
+        ),
+        "Thank you for your time and consideration.",
+        (
+            "Sincerely,\n"
+            "Fang Duan (Corresponding Author)\n"
+            "College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China\n"
+            "Email: nkfetsh@gmail.com | On behalf of co-author Hongjie Chen (chenhj976@gmail.com)"
+        ),
+    ]
 
-Andreas Keil, PhD
-Editor-in-Chief, Psychophysiology
+    def _strip_markup(s: str) -> str:
+        s = re.sub(r"\\(?:emph|textbf)\{([^}]*)\}", r"\1", s)
+        return s
 
-Dear Dr. Keil,
-
-Please find enclosed our original research manuscript entitled "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery" by Hongjie Chen and Fang Duan, submitted for consideration as an Original Article in Psychophysiology.
-
-Across three independent public human EEG cohorts totaling 189 healthy adults (EEGBCI, n = 109; Chang2025, n = 28; Cho2017 EEG-EMG cohort, N = 52), overt motor execution and covert motor imagery exhibited a replicable 2 × 2 Task × Metric crossover interaction in primary somatosensory (S1) and primary motor (M1) cortices. Across pooled means, execution showed greater 1/f lateralization whereas imagery showed greater periodic mu lateralization. Rest-to-task source decompositions in EEGBCI showed that execution suppressed M1 mu power bilaterally, whereas stronger mu lateralization during imagery reflected relative preservation of ipsilateral mu idling rather than deeper contralateral suppression.
-
-Three psychophysiological and methodological features make this manuscript well suited for Psychophysiology. First, in Cho2017, the S1/M1 crossover persisted after forearm EMG screening and trial-count matching (n = 50; S1 p_FDR = 0.0144, M1 p_FDR = 0.0014, C3/C4 CSD p_FDR = 0.0014). Second, standalone eyes-open resting M1 mu power predicted imagery mu lateralization with nearly identical magnitude in EEGBCI R01 (r = -0.579, p = 4.39 × 10^-11) and Cho2017 (r = -0.573, p = 8.95 × 10^-6). These associations rested on high odd-even split-half reliability for standalone resting M1 mu (r_SB = 0.963-0.974 across the two cohorts with standalone rest) and acceptable-to-high reliability for imagery M1 mu lateralization (r_SB = 0.720-0.924 across all three cohorts, with Cho2017's 0.924 computed across all EMG-passing trials in the n = 50 strict cohort). By contrast, contralateral and ipsilateral execution 1/f exponents covaried tightly (r = 0.941-0.975); execution 1/f lateralization therefore behaves as a group-level condition signature rather than a trait-correlated individual-difference index. Third, reporting follows the journal's EEG/ERP frequency-domain guidelines (Keil et al., 2022): we include exact sensitivity power analyses for all fixed public cohorts, separate spectral resolution from zero-padding bin spacing, show how sequential multiplexed ADC delays in EEGBCI inflate phase-lag connectivity prior to Fourier de-skewing, and evaluate S1 specificity via cross-talk modeling, Monte Carlo spectral simulation, and evoked-response orthogonalization.
-
-Suggested Reviewers (all independent experts with no co-authorship or institutional conflict):
-1. Thomas Donoghue, PhD (Columbia University) - Spectral parameterization (specparam/FOOOF) and periodic vs. aperiodic 1/f EEG analysis.
-2. Robert M. Hardwick, PhD (UCLouvain) - Neural overlap and dissociation between motor imagery and overt movement execution.
-3. Moritz Gerster, PhD (Charité – Universitätsmedizin Berlin / Max Planck Institute for Human Cognitive and Brain Sciences) - Separating cortical oscillations from aperiodic 1/f activity in human EEG.
-4. Olaf Hauk, PhD (MRC Cognition and Brain Sciences Unit, University of Cambridge) - EEG/MEG source-imaging spatial resolution and cross-talk function analysis.
-5. Hohyun Cho, PhD (Gwangju Institute of Science and Technology / Washington University in St. Louis) - Simultaneous EEG-EMG motor execution and imagery physiology.
-
-We confirm that this manuscript is original, has not been published previously, is not under consideration elsewhere, and has been approved by both authors. All three datasets are publicly available, de-identified human EEG archives collected with institutional ethics approval in the original studies, and reproducible analysis code and derived tables are archived publicly on GitHub.
-
-Thank you for your time and consideration.
-
-Sincerely,
-
-Fang Duan (Corresponding Author)
-College of Information Science and Engineering
-Huaqiao University, Xiamen 361021, China
-Email: nkfetsh@gmail.com
-
-On behalf of co-author Hongjie Chen (chenhj976@gmail.com)
-"""
+    cl_txt = "\n\n".join(_strip_markup(b) for b in cl_blocks) + "\n"
     (OUT / "cover_letter_psychophysiology.txt").write_text(cl_txt, encoding="utf-8")
 
     cdoc = Document()
     set_clean_core_properties(cdoc, "Cover Letter: Psychophysiology Submission")
     s = cdoc.sections[0]
-    s.top_margin = s.bottom_margin = s.left_margin = s.right_margin = Inches(1.0)
-    for block in cl_txt.strip().split("\n\n"):
+    s.top_margin = s.bottom_margin = Inches(0.80)
+    s.left_margin = s.right_margin = Inches(1.00)
+    for b_idx, block in enumerate(cl_blocks):
         p = cdoc.add_paragraph()
-        p.paragraph_format.space_after = Pt(8)
-        for j, line in enumerate(block.split("\n")):
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(5.0 if b_idx in (0, 1, 2, 8) else 6.0)
+        p.paragraph_format.line_spacing = 1.12
+        lines = block.split("\n")
+        for j, line in enumerate(lines):
             if j > 0:
                 p.add_run().add_break()
-            r = p.add_run(line)
-            r.font.name = "Times New Roman"
-            r.font.size = Pt(11)
+            add_formatted_runs(p, line, base_size=10.0)
     cdoc.save(str(OUT / "cover_letter_psychophysiology.docx"))
+
+    cl_all_text = "\n".join(p.text for p in cdoc.paragraphs)
+    assert not re.search(r"\\emph|\\textbf|p_FDR|r_SB|10\^-", cl_all_text), "Residual markup or ASCII tokens in cover letter!"
 
     imp_words = len(IMPACT_STATEMENT.split())
     guide = f"""Psychophysiology (Wiley Research Exchange) Submission Guide
