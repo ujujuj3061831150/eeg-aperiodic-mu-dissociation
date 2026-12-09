@@ -58,6 +58,7 @@ FIG_MAP = {
 # 1. LaTeX accent & BibTeX parser -> APA 7th citations & references
 # ---------------------------------------------------------------------------
 LATEX_ACCENTS = {
+    r"{\`e}": "è", r"\`e": "è",
     r"{\'e}": "é", r"{\'a}": "á", r"{\'i}": "í", r"{\'o}": "ó", r"{\'u}": "ú", r"{\'c}": "ć",
     r"{\"u}": "ü", r"{\"a}": "ä", r"{\"o}": "ö", r"{\"O}": "Ö",
     r"{\c{c}}": "ç", r"{\~n}": "ñ", r"{\v{s}}": "š",
@@ -70,7 +71,7 @@ LATEX_ACCENTS = {
 def decode_latex_accents(s: str) -> str:
     for k, v in LATEX_ACCENTS.items():
         s = s.replace(k, v)
-    s = s.replace(r"\&", "&").replace("--", "–")
+    s = s.replace(r"\&", "&").replace("---", "—").replace("--", "–")
     s = re.sub(r"\$([^$]+)\$", r"\1", s)
     s = s.replace("{", "").replace("}", "")
     return re.sub(r"\s+", " ", s).strip()
@@ -166,7 +167,7 @@ def build_apa_reference_runs(entry):
     if entry["type"] == "article":
         journal = decode_latex_accents(f["journal"])
         vol = f.get("volume", "")
-        num = f.get("number", "")
+        num = decode_latex_accents(f.get("number", ""))
         pages = decode_latex_accents(f.get("pages", ""))
         doi = f.get("doi", "")
         runs.append((journal, True))
@@ -471,6 +472,13 @@ def set_cell_borders(cell, top=None, bottom=None):
             el.set(qn("w:val"), "none")
         tcBorders.append(el)
     tcPr.append(tcBorders)
+
+
+def set_table_row_pagination(row, *, header):
+    properties = row._tr.get_or_add_trPr()
+    properties.append(OxmlElement("w:cantSplit"))
+    if header:
+        properties.append(OxmlElement("w:tblHeader"))
 
 
 def add_apa_heading(doc, text, level=1):
@@ -819,6 +827,7 @@ def build_main_package():
             tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
             col_widths = [Inches(1.85), Inches(0.80), Inches(0.40), Inches(0.65), Inches(1.15), Inches(0.55), Inches(1.10)]
             for r_idx, cols in enumerate(parsed_rows):
+                set_table_row_pagination(tbl.rows[r_idx], header=r_idx == 0)
                 for c_idx, cell_txt in enumerate(cols):
                     cell = tbl.rows[r_idx].cells[c_idx]
                     cell.width = col_widths[c_idx]
@@ -829,7 +838,12 @@ def build_main_package():
                     cp.paragraph_format.line_spacing = 1.15
                     cp.alignment = WD_ALIGN_PARAGRAPH.LEFT if c_idx <= 1 else WD_ALIGN_PARAGRAPH.CENTER
                     add_formatted_runs(cp, cell_txt, base_size=9, base_bold=(r_idx == 0))
-            doc.add_paragraph()
+            note_m = re.search(r"\\textit\{Note\.\}\s*(.*?)\s*\\end\{minipage\}", blk, re.S)
+            if note_m:
+                note_res = resolve_refs_and_cites(note_m.group(1).strip(), bib, label_map, used_keys)
+                p_note = doc.add_paragraph()
+                p_note.paragraph_format.line_spacing = 1.5
+                add_formatted_runs(p_note, r"\emph{Note.} " + note_res, base_size=10)
 
         pos = m.end()
 
@@ -914,14 +928,16 @@ def build_supplementary_docx(bib, label_map):
     add_formatted_runs(pc, cap_by_lbl["fig:cho2017_val"], base_size=10)
 
     # Supplementary Note
-    add_apa_heading(sdoc, "Supplementary Note: Additional Sensitivity Checks", level=2)
-    note_m = re.search(r"\\textbf\{Supplementary Note: Additional Sensitivity Checks\.\}(.*?)\\clearpage", supp_tex, re.S).group(1)
+    add_apa_heading(sdoc, "Supplementary Note: Additional Results and Sensitivity Checks", level=2)
+    note_m = re.search(r"\\textbf\{Supplementary Note: Additional Results and Sensitivity Checks\.\}(.*?)\\clearpage", supp_tex, re.S).group(1)
     for para in re.split(r"\n\s*\n", note_m):
         para = para.replace(r"\smallskip", "").replace(r"\noindent", "").strip()
         if not para:
             continue
         p = sdoc.add_paragraph()
         p.paragraph_format.line_spacing = 1.5
+        if re.match(r"\\emph\{\d+\.", para):
+            p.paragraph_format.keep_with_next = True
         add_formatted_runs(p, resolve_refs_and_cites(para, bib, label_map, dummy_keys), base_size=10)
 
     # Parse tabular tables (Table S2, S3, S4, S5) and note S1 CSV
@@ -968,6 +984,7 @@ def build_supplementary_docx(bib, label_map):
             wtbl = sdoc.add_table(rows=len(prows), cols=ncols)
             wtbl.alignment = WD_TABLE_ALIGNMENT.CENTER
             for r_i, cols in enumerate(prows):
+                set_table_row_pagination(wtbl.rows[r_i], header=r_i == 0)
                 if len(cols) == 1 and ncols > 1:
                     c0 = wtbl.rows[r_i].cells[0]
                     c0.merge(wtbl.rows[r_i].cells[-1])
@@ -1116,7 +1133,7 @@ def build_cover_letter_and_guide(abs_words: int):
        Figure_1.png .. Figure_7.png  (300 DPI PNGs)
    - Supporting Information (IMPORTANT: upload CSV files together with the DOCX/PDF!):
        supplementary_materials_psychophysiology.docx (Word version for Wiley production)
-       supplementary_materials_psychophysiology.pdf  (8 pages: Figs S1-S2, Tables S1-S5, Note)
+       supplementary_materials_psychophysiology.pdf  (Figs S1-S2, Tables S1-S5, Note)
        Supplementary_Table_S1.csv                    (REQUIRED alongside DOCX for full 89-row Table S1)
        Supplementary_Table_S5_Split_Half_Reliability.csv
 
