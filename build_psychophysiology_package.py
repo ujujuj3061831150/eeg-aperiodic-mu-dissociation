@@ -19,6 +19,7 @@ Outputs:
 import os
 import re
 import shutil
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 import fitz
@@ -191,7 +192,11 @@ def build_apa_reference_runs(entry):
         else:
             runs.append((how + ".", False))
 
-    sort_key = (authors[0][0].lower(), yr, title.lower())
+    def _ascii_key(s: str) -> str:
+        return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
+
+    second_last = _ascii_key(authors[1][0]) if len(authors) > 1 else ""
+    sort_key = (_ascii_key(authors[0][0]), second_last, yr, _ascii_key(title))
     return runs, sort_key
 
 
@@ -516,14 +521,14 @@ def add_equation_row(doc, eq_text: str, eq_num: str):
     tbl = doc.add_table(rows=1, cols=2)
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     c0, c1 = tbl.rows[0].cells[0], tbl.rows[0].cells[1]
-    c0.width = Inches(5.7)
-    c1.width = Inches(0.8)
+    c0.width = Inches(5.9)
+    c1.width = Inches(0.6)
     for c in (c0, c1):
         set_cell_borders(c)
     p0 = c0.paragraphs[0]
     p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p0.paragraph_format.line_spacing = 1.5
-    add_formatted_runs(p0, f"${eq_text}$", base_size=11)
+    add_formatted_runs(p0, f"${eq_text}$", base_size=10.5 if len(eq_text) > 100 else 11)
     p1 = c1.paragraphs[0]
     p1.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p1.paragraph_format.line_spacing = 1.5
@@ -604,8 +609,8 @@ def build_main_package():
     label_map = {
         "sec:intro": "1",
         "sec:methods": "2",
-        "sec:meth_src": "2.4",
-        "sec:meth_ctrl": "2.6",
+        "sec:meth_src": "2.5",
+        "sec:meth_ctrl": "2.7",
         "sec:results": "3",
         "sec:res_csd": "3.1",
         "sec:res_src": "3.2",
@@ -784,8 +789,8 @@ def build_main_package():
             eq_num = label_map[lbl_m.group(1)] if lbl_m else "3"
             add_equation_row(
                 doc,
-                r"\text{Contra} = \frac{1}{2}(X_{\text{RH},\,\text{L-hand}} + X_{\text{LH},\,\text{R-hand}}),\quad "
-                r"\text{Ipsi} = \frac{1}{2}(X_{\text{LH},\,\text{L-hand}} + X_{\text{RH},\,\text{R-hand}}),\quad "
+                r"\text{Contra} = \frac{1}{2}(X_{\text{RH},\,\text{L-hand}} + X_{\text{LH},\,\text{R-hand}}),\, "
+                r"\text{Ipsi} = \frac{1}{2}(X_{\text{LH},\,\text{L-hand}} + X_{\text{RH},\,\text{R-hand}}),\, "
                 r"\text{Lat} = \text{Contra} - \text{Ipsi}",
                 eq_num,
             )
