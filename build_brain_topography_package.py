@@ -842,7 +842,7 @@ def build_cover_letter_and_guide(abs_words: int):
             "modeling, leakage-ceiling and Monte Carlo spectral-fitting simulations, de-skewed evoked-response "
             "subtraction, zero-lag orthogonalization, and an automated bad-channel interpolation plus "
             "extended-Infomax ICA/ICLabel branch (preserving all nine ME–MI crossover cells under full ICLabel "
-            "FDR and raising 8-cell fit-quality retention to 81.0%) confirm ME–MI robustness; the S1/M1 crossover "
+            "FDR and raising 8-cell fit-quality retention to 81.0%) support ME–MI robustness; the S1/M1 crossover "
             "also replicated in Cho2017 after forearm-EMG screening and trial matching (\\emph{n} = 50).\n"
             "• \\textbf{Hardware de-skewing for EEG connectivity:} We identify sequential multiplexed "
             "ADC sampling skew in EEGBCI (99.30 µs/ch) that inflates phase-lag connectivity (dwPLI) "
