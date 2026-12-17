@@ -13,7 +13,7 @@ Publishing Route: Subscription / Traditional Publishing (Hybrid journal -> ZERO 
        * Back Matter: Acknowledgements, mandatory Springer "Statements and Declarations"
          (Funding, Competing Interests, Author Contributions, Ethics Approval, Consent to
           Participate, Consent for Publication, Data and Code Availability, Use of Generative AI),
-         and 53 Springer Basic (author-date) References (including 4 Brain Topography citations).
+         and 51 Springer Basic (author-date) References (including 6 Brain Topography citations).
    - Cover Letter (1 page, addressed to Drs. Christoph M. Michel & Micah M. Murray):
        cover_letter_brain_topography.docx (or copy cover_letter_brain_topography.txt)
    - Abstract (plain text for portal metadata box, 248 words):
