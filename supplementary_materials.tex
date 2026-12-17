@@ -15,7 +15,7 @@
 {\Large\bfseries Supplementary Material}\\[4pt]
 {\large Periodic Mu Gating and Aperiodic $1/f$ Remodeling Dissociate Motor Execution From Imagery}\\[3pt]
 {\normalsize Hongjie Chen, Fang Duan}\\[3pt]
-{\normalsize Supplementary Figures~S1--S2, Supplementary Tables~S1--S5, and Supplementary Note}
+{\normalsize Supplementary Figures~S1--S2, Supplementary Tables~S1--S6, and Supplementary Note}
 \end{center}
 
 \vspace{6pt}
@@ -223,6 +223,7 @@ Induced ERPsub \& Orth & Combined ($N=137$); Aux ($n=28$) & $[0.5, 3.8]$~s ERP-s
 Fit-quality QC sensitivity & Primary ($n=102/137$); Cho2017 ($35/50$) & Full epoch ($R^2 \ge 0.70$, $\chi>0$) & Standard (all 8 primary cells) & Subset replication + EMG MWU (Tables~S2, S4) \\
 External EEG--EMG validation & Cho2017 ($N=52$; strict $n=50$) & $[0.5, 3.0]$~s / 66.0--66.5~s eyes-open rest & Standard (1--45~Hz eLORETA; 1--55~Hz CSD); 20--200~Hz EMG screen & 3-site BH-FDR + sensitivity grid (Table~S4, Figure~S2) \\
 Odd--even split-half reliability & EEGBCI ($109$); Chang2025 ($28$); Cho2017 ($52$, strict $50$) & Task epochs (odd vs.\ even/hand); non-overlapping 2.0~s rest & Standard 1--45~Hz eLORETA + 2--30~Hz \texttt{specparam} & Spearman--Brown $r_{\text{SB}}$, 95\% CI, $\rho_{\text{SB}}$, disattenuated $r$ (Table~S5) \\
+Automated bad-ch \& ICA/ICLabel & Primary ($N=137$: $109+28$) & $[0.5, 3.8]$~s / T0 \& \texttt{R01} (EEGBCI); Aux (Chang2025) & Per-run bad-ch interp + joint extended-Infomax ICA / ICLabel ($p \ge 0.80$; full \& ocular-only) & 9-test crossover BH-FDR; 6-ROI single-metric; \texttt{R01} \& Aux checks (Table~S6) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -303,6 +304,15 @@ On the aperiodic layer, resting M1 $1/f$ exponents ($r_{\text{SB}} = 0.957$ in E
 Even after regressing out all instantaneous zero-lag same-hemisphere M1 variance (Orth(S1|M1)), induced ME S1 $1/f$ lateralization remained significant ($+0.062, t = +5.573, p_t = 1.30 \times 10^{-7}$) and remained larger than MI ($+0.062$ vs.\ $+0.017, t = +2.836, p_t = 0.005, p_{\text{FDR}} = 0.011$). Orthogonalizing M1 to S1 (Orth(M1|S1)) reduced ME M1 lateralization to $+0.034$ ($p_t = 0.008$ vs.\ $0$; ME vs.\ MI $t = +1.932, p_t = 0.055, p_{\text{FDR}} = 0.074$). In Chang2025 ($n = 28$), ERP-subtracted glove-driven Aux retained M1 mu lateralization ($-0.033, p_t = 0.008$), whereas Aux S1 and M1 $1/f$ contrasts did not reach primary parametric significance after ERP subtraction or zero-lag orthogonalization (see item 3 above).
 
 \textbf{Fit-quality sensitivity subset.} In the quality-control subset meeting $R^2 \ge 0.70$ and $\chi > 0$ across all eight task--region--hemisphere cells ($n = 102/137$: $79/109$ EEGBCI, $23/28$ Chang2025; Section~2), the $2 \times 2$ Task $\times$ Metric crossover interaction under nine-test BH-FDR held in combined ($n = 102$) S1 ($t = +4.234, p_{\text{FDR}} = 1.52 \times 10^{-4}$), M1 ($t = +4.354, p_{\text{FDR}} = 1.45 \times 10^{-4}$), and SMA/SFG ($p_{\text{FDR}} = 0.009$). It also replicated within EEGBCI ($n = 79$, S1/M1 $p_{\text{FDR}} = 0.0043$ and $0.0118$) and Chang2025 ($n = 23$, $p_{\text{FDR}} = 0.0035$ and $4.12 \times 10^{-6}$; Supplementary Table~S2). In single-metric $\text{ME} - \text{MI}$ contrasts ($n = 102$), S1 ($t = +4.467, p_{\text{FDR}} = 1.24 \times 10^{-4}$) and M1 ($t = +3.597, p_{\text{FDR}} = 0.0015$) $1/f$ differences survived six-ROI FDR, whereas periodic mu differences in SMA/SFG ($p_t = 0.032$) and M1 ($p_t = 0.045$) did not survive six-ROI FDR correction ($p_{\text{FDR}} = 0.136$ each). Across both primary cohorts, per-participant eight-cell mean fit quality remained high, with median $R^2 = 0.931$ in EEGBCI and $0.957$ in Chang2025; excluded EEGBCI participants showed elevated resting 40--55~Hz muscular power and flatter temporal-control $1/f$ slopes (Mann--Whitney $p \le 1.15 \times 10^{-5}$; Supplementary Table~S2).
+
+\smallskip
+\noindent\emph{10. Automated Bad-Channel Interpolation and ICA/ICLabel Sensitivity Control (Section~3.8).}
+
+To test whether the main dissociation, bilateral mu mechanism, or resting-mu association depended on uncleaned bad channels or ocular/muscular components in the primary automated pipeline, we ran a reproducible automated cleaning branch across all $N = 137$ primary-cohort participants (EEGBCI $n = 109$, Chang2025 $n = 28$; Table~S6). Per run, 1--45~Hz filtered, spatial-median-referenced EEG was screened for flat electrodes (robust MAD-SD $< 0.1\,\mu\text{V}$ or modified $z(\log_{10}\text{MAD-SD}) < -4.0$), amplitude outliers (modified $z > 4.0$), or spatially decorrelated channels (maximum $|r| < 0.40$ across the four nearest 3D neighbors) and repaired via MNE spherical-spline interpolation prior to common average referencing. Across participants, at least one bad channel was interpolated in $76/109$ EEGBCI participants (mean $1.42$ channels/run, median $0.33$, IQR $0.00$--$1.50$, max $16$) and $19/28$ Chang2025 participants (mean $0.42$ channels/run, median $0.17$, IQR $0.00$--$0.60$, max $5$).
+
+One shared extended-Infomax ICA ($\min(30,\ \text{rank}-1)$ components) was then fitted per participant across concatenated interpolated runs (1--75~Hz in EEGBCI; 1--100~Hz in Chang2025) so ME and MI shared identical unmixing matrices, and components were classified via \texttt{mne-icalabel} (ICLabel neural network). Under full automated artifact rejection (excluding eye blink, muscle artifact, heart beat, line noise, and channel noise components with probability $\ge 0.80$), a mean of $5.72 \pm 2.60$ components were removed in EEGBCI (eye $2.85$, muscle $1.74$, other $1.13$; range $1$--$12$) and $6.86 \pm 4.45$ in Chang2025 (eye $2.11$, muscle $4.04$, other $0.71$; range $2$--$19$). Under ocular-only rejection (eye blink $\ge 0.80$), a mean of $2.85 \pm 1.28$ (EEGBCI) and $2.11 \pm 0.42$ (Chang2025) components were removed. Full cleaning improved eight-cell spectral fit-quality retention ($R^2 \ge 0.70, \chi > 0$) from $102/137$ ($74.5\%$) to $111/137$ ($81.0\%$; EEGBCI $85/109 = 78.0\%$, median eight-cell $R^2 = 0.934$; Chang2025 $26/28 = 92.9\%$, median $R^2 = 0.970$).
+
+Under full ICLabel cleaning, all nine $2 \times 2$ Task $\times$ Metric crossover cells (S1, M1, and SMA/SFG across Combined, EEGBCI, and Chang2025) survived nine-test BH-FDR ($p_{\text{FDR}} \le 0.0154$, all Wilcoxon $p_w \le 0.0424$; Table~S6). Single-metric pooled contrasts ($N = 137$) preserved S1 $1/f$ dominance ($\text{ME} - \text{MI} = +0.058, p_{\text{FDR}} = 2.84 \times 10^{-4}$; M1 $+0.033, p_t = 0.028, p_{\text{FDR}} = 0.056, p_w = 0.012$) and strengthened SMA/SFG mu dominance ($+0.016, p_{\text{FDR}} = 0.0025$; M1 $p_t = 0.022, p_{\text{FDR}} = 0.065$). In EEGBCI ($n = 109$), rest-to-task M1 mu changes reproduced bilateral suppression during ME (Contra $-0.102, p = 1.19 \times 10^{-14}$; Ipsi $-0.079, p = 5.30 \times 10^{-13}$) versus ipsilateral preservation closer to rest during MI (Contra $-0.076, p = 9.22 \times 10^{-11}$; Ipsi $-0.037, p = 4.55 \times 10^{-6}$), and standalone \texttt{R01} resting M1 mu power remained strongly associated with MI M1 mu lateralization ($r = -0.545$, 95\% CI $[-0.665,\ -0.397]$, $p = 9.24 \times 10^{-10}$; Spearman $\rho = -0.524$; resting M1 $1/f$ vs.\ ME M1 $1/f$ lateralization $r = +0.069, p = 0.474$). Ocular-only cleaning yielded matching or stronger S1/M1 crossover effects (all six S1/M1 $p_{\text{FDR}} \le 0.0092$), six-ROI FDR-significant pooled S1 and M1 $1/f$ contrasts ($p_{\text{FDR}} = 0.0025$ and $0.0120$), and an \texttt{R01} resting-mu correlation of $r = -0.589$ ($[-0.700,\ -0.451]$, $p = 1.59 \times 10^{-11}$). In Chang2025 glove-driven Aux ($n = 28$), M1 mu lateralization persisted across both branches ($-0.041, p_t = 3.18 \times 10^{-4}$ full; $-0.031, p_t = 0.0074$ ocular-only); full ICLabel cleaning shifted Aux $1/f$ lateralization from S1 ($+0.027, p_t = 0.259$) to M1 ($+0.063, d_z = +0.548, p_t = 0.0073, p_w = 0.0061$), whereas ocular-only cleaning left both positive but non-significant in this $n = 28$ sample (S1 $+0.035, p_t = 0.232$; M1 $+0.040, p_t = 0.205$).
 
 \clearpage
 \begin{figure}[ht!]
@@ -394,6 +404,46 @@ Cho2017 (Strict) & Standalone rest M1 periodic mu & 50 & $+0.950$ & $+0.974$ [$+
  & MI (EMG $\le 1.5\times$) M1 mu lateralization & 50 & $+0.858$ & $+0.924$ [$+0.865,\ +0.957$] & $+0.865$ \\
  & MI (EMG $\le 1.5\times$) M1 ipsilateral mu & 50 & $+0.987$ & $+0.993$ [$+0.988,\ +0.996$] & $+0.990$ \\
  & $2 \times 2$ Crossover S1 / M1 (EMG $\le 1.5\times$) & 50 & $+0.406$ / $+0.428$ & $+0.577$ / $+0.599$ & $+0.601$ / $+0.618$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[ht!]
+\centering
+\caption{\textbf{Automated bad-channel interpolation and extended-Infomax ICA/ICLabel sensitivity control across both primary cohorts ($N = 137$).} Per-run automated bad-channel detection and spherical-spline interpolation preceded joint participant-level extended-Infomax ICA ($\min(30,\ \text{rank}-1)$ components) and automated \texttt{mne-icalabel} classification. \textbf{Full ICLabel} rejected eye blink, muscle artifact, heart beat, line noise, and channel noise components with probability $\ge 0.80$ (mean $5.96$ ICs/participant; eight-cell QC retention rose from $102/137$ to $111/137$, median $R^2 = 0.942$). \textbf{Ocular-only ICLabel} rejected eye blink components with probability $\ge 0.80$ (mean $2.70$ ICs/participant). Interaction $p_{\text{FDR}}$ uses the nine-test BH-FDR family (Table~1); single-metric $p_{\text{FDR}}$ uses the six-ROI BH-FDR family. Exported participant-level CSVs appear in \texttt{phase5\_ica\_eegbci.csv} and \texttt{phase5\_ica\_chang2025.csv}.}
+\label{tab:ica_sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{\textbf{Full ICLabel (All Artifacts $\ge 0.80$)}} & \multicolumn{2}{c}{\textbf{Ocular-Only ICLabel (Eye $\ge 0.80$)}} \\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Contrast / Metric & Cohort & $n$ & Diff / $r$ [95\% CI] ($d_z$) & $p_t$ ($p_{\text{FDR}}$) / $p_w$ & Diff / $r$ [95\% CI] ($d_z$) & $p_t$ ($p_{\text{FDR}}$) / $p_w$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{$2 \times 2$ Task $\times$ Metric Crossover Interaction ($\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$, 9-test BH-FDR)}} \\
+S1 Crossover ($z$) & Combined & 137 & $+0.640$ [$+0.327,\ +0.953$] ($+0.345$) & $8.93{\times}10^{-5}$ ($8.04{\times}10^{-4}$) / $6.64{\times}10^{-5}$ & $+0.625$ [$+0.324,\ +0.925$] ($+0.351$) & $6.81{\times}10^{-5}$ ($3.06{\times}10^{-4}$) / $2.63{\times}10^{-5}$ \\
+S1 Crossover ($z$) & EEGBCI & 109 & $+0.525$ [$+0.171,\ +0.879$] ($+0.281$) & $0.0040$ ($0.0061$) / $0.0045$ & $+0.511$ [$+0.166,\ +0.856$] ($+0.281$) & $0.0040$ ($0.0073$) / $0.0035$ \\
+S1 Crossover ($z$) & Chang2025 & 28 & $+1.332$ [$+0.666,\ +1.998$] ($+0.776$) & $3.34{\times}10^{-4}$ ($0.0014$) / $7.92{\times}10^{-4}$ & $+1.273$ [$+0.721,\ +1.826$] ($+0.894$) & $6.31{\times}10^{-5}$ ($3.06{\times}10^{-4}$) / $1.06{\times}10^{-4}$ \\
+M1 Crossover ($z$) & Combined & 137 & $+0.548$ [$+0.246,\ +0.851$] ($+0.306$) & $4.73{\times}10^{-4}$ ($0.0014$) / $4.60{\times}10^{-4}$ & $+0.562$ [$+0.279,\ +0.846$] ($+0.335$) & $1.40{\times}10^{-4}$ ($3.95{\times}10^{-4}$) / $3.00{\times}10^{-5}$ \\
+M1 Crossover ($z$) & EEGBCI & 109 & $+0.431$ [$+0.088,\ +0.774$] ($+0.239$) & $0.0143$ ($0.0154$) / $0.0424$ & $+0.464$ [$+0.135,\ +0.794$] ($+0.268$) & $0.0062$ ($0.0092$) / $0.0040$ \\
+M1 Crossover ($z$) & Chang2025 & 28 & $+1.120$ [$+0.471,\ +1.770$] ($+0.669$) & $0.0015$ ($0.0033$) / $1.53{\times}10^{-4}$ & $+1.047$ [$+0.553,\ +1.541$] ($+0.822$) & $1.76{\times}10^{-4}$ ($3.95{\times}10^{-4}$) / $1.20{\times}10^{-4}$ \\
+SMA/SFG Crossover ($z$) & Combined & 137 & $+0.414$ [$+0.151,\ +0.676$] ($+0.266$) & $0.0023$ ($0.0041$) / $0.0014$ & $+0.318$ [$+0.062,\ +0.573$] ($+0.210$) & $0.0154$ ($0.0197$) / $0.0192$ \\
+SMA/SFG Crossover ($z$) & EEGBCI & 109 & $+0.377$ [$+0.073,\ +0.680$] ($+0.236$) & $0.0154$ ($0.0154$) / $0.0122$ & $+0.247$ [$-0.037,\ +0.530$] ($+0.165$) & $0.0873$ ($0.0873$) / $0.0846$ \\
+SMA/SFG Crossover ($z$) & Chang2025 & 28 & $+0.688$ [$+0.192,\ +1.183$] ($+0.538$) & $0.0084$ ($0.0107$) / $0.0146$ & $+0.752$ [$+0.093,\ +1.411$] ($+0.442$) & $0.0269$ ($0.0303$) / $0.0298$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Single-Metric Paired Lateralization Contrasts ($\text{ME} - \text{MI}$, 6-ROI BH-FDR)}} \\
+S1 $1/f$ Lat.\ ($\text{ME} - \text{MI}$) & Combined & 137 & $+0.058$ [$+0.031,\ +0.085$] ($+0.359$) & $4.74{\times}10^{-5}$ ($2.84{\times}10^{-4}$) / $1.12{\times}10^{-5}$ & $+0.061$ [$+0.028,\ +0.095$] ($+0.309$) & $4.17{\times}10^{-4}$ ($0.0025$) / $7.82{\times}10^{-6}$ \\
+M1 $1/f$ Lat.\ ($\text{ME} - \text{MI}$) & Combined & 137 & $+0.033$ [$+0.004,\ +0.063$] ($+0.190$) & $0.0278$ ($0.0556$) / $0.0117$ & $+0.048$ [$+0.015,\ +0.080$] ($+0.250$) & $0.0040$ ($0.0120$) / $6.18{\times}10^{-4}$ \\
+SMA/SFG Mu Lat.\ ($\text{ME} - \text{MI}$) & Combined & 137 & $+0.016$ [$+0.007,\ +0.024$] ($+0.309$) & $4.12{\times}10^{-4}$ ($0.0025$) / $3.94{\times}10^{-4}$ & $+0.012$ [$+0.004,\ +0.020$] ($+0.251$) & $0.0039$ ($0.0234$) / $0.0068$ \\
+M1 Mu Lat.\ ($\text{ME} - \text{MI}$) & Combined & 137 & $+0.017$ [$+0.003,\ +0.031$] ($+0.199$) & $0.0215$ ($0.0646$) / $0.0316$ & $+0.014$ [$-0.000,\ +0.028$] ($+0.164$) & $0.0574$ ($0.1681$) / $0.0765$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{EEGBCI Standalone Rest (\texttt{R01}) Trait Association \& Chang2025 Glove-Driven Aux Checks}} \\
+\texttt{R01} M1 Mu vs.\ MI M1 Mu Lat. & EEGBCI & 109 & $r = -0.545$ [$-0.665,\ -0.397$] & $p = 9.24{\times}10^{-10}$ ($\rho = -0.524$) & $r = -0.589$ [$-0.700,\ -0.451$] & $p = 1.59{\times}10^{-11}$ ($\rho = -0.576$) \\
+\texttt{R01} M1 $1/f$ vs.\ ME M1 $1/f$ Lat. & EEGBCI & 109 & $r = +0.069$ & $p = 0.4743$ & $r = +0.076$ & $p = 0.4309$ \\
+Aux S1 $1/f$ Lat.\ vs.\ 0 & Chang2025 & 28 & $+0.027$ [$-0.021,\ +0.076$] ($+0.218$) & $0.2592$ / $0.1375$ & $+0.035$ [$-0.024,\ +0.095$] ($+0.231$) & $0.2316$ / $0.2016$ \\
+Aux M1 $1/f$ Lat.\ vs.\ 0 & Chang2025 & 28 & $+0.063$ [$+0.018,\ +0.107$] ($+0.548$) & $0.0073$ / $0.0061$ & $+0.040$ [$-0.023,\ +0.103$] ($+0.245$) & $0.2054$ / $0.0774$ \\
+Aux M1 Mu Lat.\ vs.\ 0 & Chang2025 & 28 & $-0.041$ [$-0.061,\ -0.021$] ($-0.779$) & $3.18{\times}10^{-4}$ / $1.53{\times}10^{-4}$ & $-0.031$ [$-0.053,\ -0.009$] ($-0.547$) & $0.0074$ / $0.0071$ \\
 \bottomrule
 \end{tabular}
 \end{table}

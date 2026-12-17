@@ -1,0 +1,30 @@
+December 17, 2026
+
+Christoph M. Michel, PhD, and Micah M. Murray, PhD
+Editors-in-Chief, Brain Topography
+
+Dear Drs. Michel and Murray,
+
+Please consider our manuscript, "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery," by Hongjie Chen and Fang Duan for publication as an Original Paper in Brain Topography. An earlier topographical study in Brain Topography (McFarland et al. 2000) mapped overlapping sensorimotor mu and beta rhythms across overt movement and imagery, while recent work in the journal quantified the reliability of aperiodic EEG components (Li et al. 2024). Here we separate periodic and broadband 1/f layers in cortical source space to test whether execution and imagery diverge qualitatively.
+
+Across three public human EEG cohorts (N = 189: EEGBCI, n = 109; Chang2025, n = 28; Cho2017 EEG–EMG, N = 52), spherical-spline CSD, eLORETA source imaging, and spectral parameterization show a replicable 2 × 2 Task × Metric crossover in S1 and M1. Pooled means show greater contralateral 1/f lateralization during execution and greater periodic mu lateralization during imagery. Rest-to-task decompositions in EEGBCI explain why imagery yields larger mu asymmetry despite weaker contralateral suppression: execution suppresses M1 mu bilaterally, whereas imagery preserves ipsilateral mu closer to rest. Across Chang2025 rehabilitation paradigms, robotic assistance showed higher contralateral than ipsilateral S1 1/f slopes, whereas mirror therapy shifted 1/f asymmetry to lateral occipital cortex relative to the reflected target.
+
+• Spatial, muscular, and ICA controls: Exact cross-talk function (CTF) resolution modeling, leakage-ceiling and Monte Carlo spectral-fitting simulations, evoked-response subtraction, zero-lag orthogonalization, and an automated bad-channel interpolation plus extended-Infomax ICA/ICLabel branch (preserving all nine S1/M1/SMA crossover cells under FDR and raising 8-cell fit-quality retention to 81.0%) confirm robustness; the S1/M1 crossover also replicated in Cho2017 after forearm-EMG screening and trial matching (n = 50).
+• Hardware de-skewing for EEG connectivity: We identify sequential multiplexed ADC sampling skew in EEGBCI (99.30 µs/ch) that inflates phase-lag connectivity (dwPLI) and show that Fourier de-skewing brings EEGBCI dwPLI values into the range of simultaneously sampled Chang2025 recordings.
+• Individual differences and split-half reliability: Standalone eyes-open resting M1 mu power tracked imagery mu lateralization across EEGBCI (r = −0.579) and Cho2017 (r = −0.573), supported by high split-half reliability for resting (0.963–0.974) and imagery mu (0.720–0.924), whereas crossover-score reliability varied across regions and cohorts.
+
+Suggested Reviewers (independent experts with no co-authorship or institutional conflict):
+1. Olaf Hauk, PhD (MRC CBU, University of Cambridge) – EEG/MEG source resolution and CTF spatial leakage.
+2. Thomas Donoghue, PhD (University of Manchester) – Spectral parameterization of periodic and 1/f EEG.
+3. Moritz Gerster, PhD (Charité – Universitätsmedizin Berlin / MPI CBS) – Separating oscillations from 1/f slopes.
+4. Robert M. Hardwick, PhD (UCLouvain) – Neural overlap and dissociation of motor imagery and execution.
+5. Hohyun Cho, PhD (University of Alabama at Birmingham) – Simultaneous EEG–EMG execution and imagery.
+
+We confirm that this manuscript is original, has not been published previously, is not under consideration elsewhere, and has been approved by both authors. We request traditional subscription publishing (non-open access). The authors declare no competing interests; all code and derived tables are archived at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation.
+
+Thank you for your time and consideration.
+
+Sincerely,
+Fang Duan (Corresponding Author; ORCID: 0000-0003-0982-2206)
+College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China
+Email: nkfetsh@gmail.com | On behalf of co-author Hongjie Chen (chenhj976@gmail.com)
