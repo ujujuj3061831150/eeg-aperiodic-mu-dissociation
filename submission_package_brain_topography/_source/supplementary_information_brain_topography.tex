@@ -1,0 +1,452 @@
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{caption}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Supplementary Information}\\[3pt]
+{\normalsize\textit{Brain Topography} (Springer Nature)}\\[3pt]
+{\large Periodic Mu Gating and Aperiodic $1/f$ Remodeling Dissociate Motor Execution From Imagery}\\[3pt]
+{\normalsize Hongjie Chen, Fang Duan --- College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China (Corresponding author: nkfetsh@gmail.com)}\\[3pt]
+{\normalsize Supplementary Figs.~S1--S2, Supplementary Tables~S1--S6, and Supplementary Note}
+\end{center}
+
+\vspace{6pt}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/figS1_adc_validation.pdf}
+\caption{\textbf{Empirical and synthetic validation of frequency-domain hardware ADC de-skewing (Eq.~1).}
+Removing sequential multiplexed sampling delays reduces spurious zero-lag dwPLI in EEGBCI while preserving directional PSI.
+\textbf{A,} Empirical inter-channel cross-spectral phase delay across PhysioNet EEGBCI ($n=109$) plotted against EDF channel-index lag $\Delta k$. Prior to correction, raw EEGBCI recordings exhibit a linear timing skew of $99.30\,\mu\text{s/ch}$ ($R^2 = 0.9953$), matching the theoretical sequential multiplexed ADC sampling delay of $1/(64 \times 160\text{ Hz}) = 97.66\,\mu\text{s/ch}$. Applying Eq.~(1) in native EDF channel order reduces the residual slope to $1.61\,\mu\text{s/ch}$.
+\textbf{B,} Synthetic validation on zero-lag volume-conducted oscillations and symmetric $\pm 15\text{ ms}$ lagged sources passed through the multiplexed ADC delay model. Frequency-domain de-skewing reduces spurious zero-lag dwPLI from $0.981$ to $0.032$ while preserving symmetric directional PSI signs ($+0.363$ vs.\ $-0.369$).}
+\label{fig:adc_validation}
+\end{figure}
+
+\clearpage
+
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{llrcclcr}
+\caption{\textbf{Complete statistical summary across all primary-cohort, per-cohort, interaction, six-paradigm, connectivity, late-window, and control families.} Mean differences (first minus second term, or task minus zero, matching the contrast label; for $2 \times 2$ interactions, each metric is first scaled by its within-sample ME/MI-pooled SD before taking ME-minus-MI differences and comparing across metrics as $\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$), 95\% $t$-confidence intervals, Cohen's $d_z$, two-sided paired or one-sample $t$-statistics, and parametric $p_t$ / Wilcoxon $p_w$ / Benjamini--Hochberg $p_{\text{FDR}}$ are reported for all 89 primary-cohort contrasts (SMA denotes SMA/SFG; exact machine-readable values appear in \texttt{Supplementary\_Table\_S1.csv}; external Cho2017 validation appears in Table~S4).} \\
+\toprule
+Contrast & Cohort & $n$ & Diff & 95\% CI & $d_z$ & $t$ & $p_t$ / $p_w$ / $p_{\text{FDR}}$ \\
+\midrule
+\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable{} -- continued from previous page} \\
+\toprule
+Contrast & Cohort & $n$ & Diff & 95\% CI & $d_z$ & $t$ & $p_t$ / $p_w$ / $p_{\text{FDR}}$ \\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{8}{l}{\textbf{6-ROI ME--MI $1/f$}} \\
+S1 $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0722 & [+0.0406, +0.1038] & 0.386 & 4.522 & $1.32\times 10^{-5}$ / $1.72\times 10^{-6}$ / $7.93\times 10^{-5}$ \\
+M1 $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0554 & [+0.0231, +0.0877] & 0.290 & 3.392 & $9.09\times 10^{-4}$ / $2.48\times 10^{-4}$ / 0.003 \\
+SMA $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0084 & [-0.0326, +0.0495] & 0.035 & 0.406 & 0.685 / 0.403 / 0.685 \\
+PMd $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0386 & [+0.0011, +0.0761] & 0.174 & 2.036 & 0.044 / 0.053 / 0.087 \\
+PPC $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0134 & [-0.0045, +0.0312] & 0.126 & 1.480 & 0.141 / 0.058 / 0.212 \\
+Occ $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0100 & [-0.0079, +0.0278] & 0.094 & 1.105 & 0.271 / 0.419 / 0.325 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{6-ROI ME--MI $1/f$ (EEGBCI)}} \\
+S1 $1/f$ Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0713 & [+0.0335, +0.1091] & 0.358 & 3.737 & $2.99\times 10^{-4}$ / $7.43\times 10^{-5}$ / 0.002 \\
+M1 $1/f$ Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0445 & [+0.0073, +0.0816] & 0.227 & 2.374 & 0.019 / 0.006 / 0.058 \\
+SMA $1/f$ Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0048 & [-0.0426, +0.0523] & 0.019 & 0.202 & 0.841 / 0.433 / 0.841 \\
+PMd $1/f$ Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0411 & [-0.0015, +0.0838] & 0.183 & 1.913 & 0.058 / 0.048 / 0.117 \\
+PPC $1/f$ Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0153 & [-0.0057, +0.0362] & 0.138 & 1.444 & 0.152 / 0.075 / 0.227 \\
+Occ $1/f$ Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0022 & [-0.0160, +0.0204] & 0.023 & 0.241 & 0.810 / 0.845 / 0.841 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{6-ROI ME--MI $1/f$ (Chang2025)}} \\
+S1 $1/f$ Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0761 & [+0.0246, +0.1276] & 0.573 & 3.032 & 0.005 / 0.003 / 0.016 \\
+M1 $1/f$ Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0978 & [+0.0323, +0.1634] & 0.579 & 3.065 & 0.005 / 0.006 / 0.016 \\
+SMA $1/f$ Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0225 & [-0.0622, +0.1072] & 0.103 & 0.545 & 0.590 / 0.728 / 0.708 \\
+PMd $1/f$ Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0287 & [-0.0548, +0.1122] & 0.133 & 0.706 & 0.486 / 0.711 / 0.708 \\
+PPC $1/f$ Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0060 & [-0.0275, +0.0394] & 0.069 & 0.365 & 0.718 / 0.508 / 0.718 \\
+Occ $1/f$ Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0401 & [-0.0122, +0.0924] & 0.298 & 1.575 & 0.127 / 0.178 / 0.254 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{6-ROI ME--MI Mu}} \\
+S1 Mu Lat. (ME $-$ MI) & Combined & 137 & 0.0130 & [+0.0001, +0.0260] & 0.170 & 1.987 & 0.049 / 0.050 / 0.098 \\
+M1 Mu Lat. (ME $-$ MI) & Combined & 137 & 0.0162 & [+0.0027, +0.0298] & 0.203 & 2.375 & 0.019 / 0.008 / 0.057 \\
+SMA Mu Lat. (ME $-$ MI) & Combined & 137 & 0.0145 & [+0.0039, +0.0250] & 0.232 & 2.714 & 0.008 / 0.014 / 0.045 \\
+PMd Mu Lat. (ME $-$ MI) & Combined & 137 & 0.0100 & [-0.0020, +0.0221] & 0.141 & 1.648 & 0.102 / 0.035 / 0.152 \\
+PPC Mu Lat. (ME $-$ MI) & Combined & 137 & 0.0042 & [-0.0064, +0.0148] & 0.067 & 0.780 & 0.437 / 0.400 / 0.437 \\
+Occ Mu Lat. (ME $-$ MI) & Combined & 137 & -0.0072 & [-0.0177, +0.0033] & -0.115 & -1.351 & 0.179 / 0.263 / 0.215 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{6-ROI ME--MI Mu (EEGBCI)}} \\
+S1 Mu Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0114 & [-0.0042, +0.0270] & 0.139 & 1.452 & 0.149 / 0.235 / 0.240 \\
+M1 Mu Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0163 & [+0.0005, +0.0320] & 0.196 & 2.047 & 0.043 / 0.025 / 0.129 \\
+SMA Mu Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0182 & [+0.0059, +0.0305] & 0.281 & 2.937 & 0.004 / 0.008 / 0.024 \\
+PMd Mu Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0101 & [-0.0041, +0.0243] & 0.135 & 1.415 & 0.160 / 0.073 / 0.240 \\
+PPC Mu Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0012 & [-0.0114, +0.0138] & 0.018 & 0.186 & 0.853 / 0.848 / 0.853 \\
+Occ Mu Lat. (ME $-$ MI) & EEGBCI & 109 & -0.0068 & [-0.0190, +0.0055] & -0.105 & -1.094 & 0.277 / 0.346 / 0.332 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{6-ROI ME--MI Mu (Chang2025)}} \\
+S1 Mu Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0194 & [-0.0010, +0.0398] & 0.369 & 1.954 & 0.061 / 0.017 / 0.211 \\
+M1 Mu Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0161 & [-0.0105, +0.0426] & 0.235 & 1.242 & 0.225 / 0.202 / 0.450 \\
+SMA Mu Lat. (ME $-$ MI) & Chang2025 & 28 & -0.0002 & [-0.0196, +0.0192] & -0.004 & -0.023 & 0.982 / 0.991 / 0.982 \\
+PMd Mu Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0098 & [-0.0127, +0.0323] & 0.169 & 0.894 & 0.379 / 0.264 / 0.461 \\
+PPC Mu Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0159 & [-0.0014, +0.0331] & 0.356 & 1.884 & 0.070 / 0.099 / 0.211 \\
+Occ Mu Lat. (ME $-$ MI) & Chang2025 & 28 & -0.0087 & [-0.0289, +0.0115] & -0.167 & -0.884 & 0.384 / 0.567 / 0.461 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{$2\times 2$ Task $\times$ Metric Interaction}} \\
+S1 $\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$ & Combined & 137 & 0.7613 & [+0.4578, +1.0649] & 0.424 & 4.960 & $2.07\times 10^{-6}$ / $8.79\times 10^{-7}$ / $1.86\times 10^{-5}$ \\
+M1 $\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$ & Combined & 137 & 0.6580 & [+0.3646, +0.9515] & 0.379 & 4.434 & $1.89\times 10^{-5}$ / $1.15\times 10^{-5}$ / $8.50\times 10^{-5}$ \\
+SMA $\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$ & Combined & 137 & 0.3315 & [+0.1176, +0.5454] & 0.262 & 3.064 & 0.003 / 0.008 / 0.003 \\
+S1 $\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$ & EEGBCI & 109 & 0.6928 & [+0.3463, +1.0392] & 0.380 & 3.964 & $1.33\times 10^{-4}$ / $1.30\times 10^{-4}$ / $3.99\times 10^{-4}$ \\
+M1 $\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$ & EEGBCI & 109 & 0.5696 & [+0.2233, +0.9160] & 0.312 & 3.260 & $1.49\times 10^{-3}$ / 0.002 / 0.002 \\
+SMA $\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$ & EEGBCI & 109 & 0.3818 & [+0.1392, +0.6244] & 0.299 & 3.119 & 0.002 / 0.007 / 0.003 \\
+S1 $\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$ & Chang2025 & 28 & 1.1506 & [+0.5339, +1.7673] & 0.723 & 3.828 & $6.96\times 10^{-4}$ / $2.18\times 10^{-4}$ / 0.001 \\
+M1 $\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$ & Chang2025 & 28 & 1.0333 & [+0.5423, +1.5243] & 0.816 & 4.318 & $1.90\times 10^{-4}$ / $1.35\times 10^{-4}$ / $4.28\times 10^{-4}$ \\
+SMA $\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$ & Chang2025 & 28 & 0.1333 & [-0.3381, +0.6046] & 0.110 & 0.580 & 0.567 / 0.567 / 0.567 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{6-Modality $\times$ 2 Metrics (Chang2025)}} \\
+MI S1 $1/f$ Lat. vs.\ 0 & Chang2025 & 28 & 0.0322 & [+0.0036, +0.0609] & 0.437 & 2.311 & 0.029 / 0.003 / 0.043 \\
+Image S1 $1/f$ Lat. vs.\ 0 & Chang2025 & 28 & -0.0332 & [-0.0944, +0.0280] & -0.210 & -1.113 & 0.276 / 0.425 / 0.331 \\
+VR S1 $1/f$ Lat. vs.\ 0 & Chang2025 & 28 & 0.0446 & [-0.0178, +0.1070] & 0.277 & 1.466 & 0.154 / 0.023 / 0.206 \\
+MirrorActive S1 $1/f$ Lat. vs.\ 0 & Chang2025 & 28 & -0.0314 & [-0.0982, +0.0353] & -0.183 & -0.966 & 0.342 / 0.522 / 0.374 \\
+Aux S1 $1/f$ Lat. vs.\ 0 & Chang2025 & 28 & 0.0646 & [+0.0093, +0.1198] & 0.453 & 2.398 & 0.024 / 0.017 / 0.041 \\
+ME S1 $1/f$ Lat. vs.\ 0 & Chang2025 & 28 & 0.1083 & [+0.0619, +0.1547] & 0.906 & 4.792 & $5.33\times 10^{-5}$ / $2.76\times 10^{-6}$ / $3.20\times 10^{-4}$ \\
+MI M1 Mu Lat. vs.\ 0 & Chang2025 & 28 & -0.0470 & [-0.0658, -0.0282] & -0.970 & -5.135 & $2.12\times 10^{-5}$ / $9.40\times 10^{-6}$ / $2.54\times 10^{-4}$ \\
+Image M1 Mu Lat. vs.\ 0 & Chang2025 & 28 & 0.0001 & [-0.0184, +0.0186] & 0.002 & 0.013 & 0.990 / 0.386 / 0.990 \\
+VR M1 Mu Lat. vs.\ 0 & Chang2025 & 28 & -0.0470 & [-0.0774, -0.0165] & -0.599 & -3.168 & 0.004 / 0.003 / 0.009 \\
+MirrorActive M1 Mu Lat. vs.\ 0 & Chang2025 & 28 & -0.0399 & [-0.0623, -0.0175] & -0.690 & -3.652 & 0.001 / $9.66\times 10^{-4}$ / 0.004 \\
+Aux M1 Mu Lat. vs.\ 0 & Chang2025 & 28 & -0.0305 & [-0.0549, -0.0061] & -0.484 & -2.561 & 0.016 / 0.053 / 0.033 \\
+ME M1 Mu Lat. vs.\ 0 & Chang2025 & 28 & -0.0310 & [-0.0509, -0.0110] & -0.603 & -3.189 & 0.004 / 0.002 / 0.009 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{12-Edge dwPLI (EEGBCI)}} \\
+S1--M1 Mu dwPLI (MI $-$ ME) & EEGBCI & 109 & 0.0300 & [+0.0030, +0.0570] & 0.211 & 2.201 & 0.030 / 0.042 / 0.179 \\
+SMA--M1 Mu dwPLI (MI $-$ ME) & EEGBCI & 109 & -0.0050 & [-0.0285, +0.0186] & -0.040 & -0.418 & 0.677 / 0.197 / 0.787 \\
+PMd--M1 Mu dwPLI (MI $-$ ME) & EEGBCI & 109 & 0.0175 & [-0.0034, +0.0385] & 0.159 & 1.657 & 0.100 / 0.083 / 0.241 \\
+PPC--M1 Mu dwPLI (MI $-$ ME) & EEGBCI & 109 & 0.0006 & [-0.0198, +0.0210] & 0.006 & 0.059 & 0.953 / 0.996 / 0.953 \\
+Occ--M1 Mu dwPLI (MI $-$ ME) & EEGBCI & 109 & 0.0165 & [-0.0005, +0.0336] & 0.184 & 1.926 & 0.057 / 0.018 / 0.227 \\
+M1 Interhem. Mu dwPLI (MI $-$ ME) & EEGBCI & 109 & -0.0118 & [-0.0327, +0.0090] & -0.108 & -1.124 & 0.264 / 0.298 / 0.352 \\
+S1--M1 Beta dwPLI (MI $-$ ME) & EEGBCI & 109 & -0.0119 & [-0.0252, +0.0013] & -0.171 & -1.783 & 0.077 / 0.056 / 0.232 \\
+SMA--M1 Beta dwPLI (MI $-$ ME) & EEGBCI & 109 & 0.0151 & [+0.0038, +0.0264] & 0.253 & 2.645 & 0.009 / 0.004 / 0.113 \\
+PMd--M1 Beta dwPLI (MI $-$ ME) & EEGBCI & 109 & -0.0096 & [-0.0220, +0.0029] & -0.146 & -1.526 & 0.130 / 0.194 / 0.260 \\
+PPC--M1 Beta dwPLI (MI $-$ ME) & EEGBCI & 109 & 0.0021 & [-0.0096, +0.0138] & 0.034 & 0.358 & 0.721 / 0.711 / 0.787 \\
+Occ--M1 Beta dwPLI (MI $-$ ME) & EEGBCI & 109 & 0.0050 & [-0.0028, +0.0129] & 0.123 & 1.280 & 0.203 / 0.151 / 0.305 \\
+M1 Interhem. Beta dwPLI (MI $-$ ME) & EEGBCI & 109 & 0.0061 & [-0.0028, +0.0149] & 0.131 & 1.364 & 0.175 / 0.245 / 0.301 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{12-Edge dwPLI (Chang2025)}} \\
+S1--M1 Mu dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0937 & [+0.0517, +0.1358] & 0.865 & 4.575 & $9.53\times 10^{-5}$ / $3.18\times 10^{-5}$ / 0.001 \\
+SMA--M1 Mu dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0575 & [+0.0207, +0.0944] & 0.606 & 3.204 & 0.003 / 0.001 / 0.021 \\
+PMd--M1 Mu dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0540 & [+0.0124, +0.0955] & 0.504 & 2.667 & 0.013 / 0.019 / 0.051 \\
+PPC--M1 Mu dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0283 & [-0.0001, +0.0567] & 0.387 & 2.047 & 0.050 / 0.063 / 0.121 \\
+Occ--M1 Mu dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0166 & [-0.0154, +0.0485] & 0.201 & 1.065 & 0.296 / 0.493 / 0.356 \\
+M1 Interhem. Mu dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0228 & [+0.0001, +0.0454] & 0.389 & 2.060 & 0.049 / 0.081 / 0.121 \\
+S1--M1 Beta dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0316 & [-0.0360, +0.0991] & 0.181 & 0.959 & 0.346 / 0.374 / 0.377 \\
+SMA--M1 Beta dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0352 & [-0.0124, +0.0829] & 0.287 & 1.519 & 0.140 / 0.104 / 0.241 \\
+PMd--M1 Beta dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0261 & [-0.0224, +0.0747] & 0.209 & 1.104 & 0.279 / 0.218 / 0.356 \\
+PPC--M1 Beta dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0144 & [-0.0099, +0.0386] & 0.230 & 1.215 & 0.235 / 0.227 / 0.352 \\
+Occ--M1 Beta dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0138 & [-0.0332, +0.0609] & 0.114 & 0.603 & 0.552 / 0.695 / 0.552 \\
+M1 Interhem. Beta dwPLI (MI $-$ ME) & Chang2025 & 28 & 0.0153 & [-0.0025, +0.0331] & 0.334 & 1.767 & 0.089 / 0.032 / 0.177 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{4-Window Late ME--MI}} \\
+Late S1 $1/f$ Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0457 & [+0.0076, +0.0838] & 0.228 & 2.377 & 0.019 / 0.004 / 0.026 \\
+Late S1 $1/f$ Lat. (ME $-$ MI) & Chang2025 & 28 & 0.0845 & [+0.0208, +0.1481] & 0.515 & 2.723 & 0.011 / 0.010 / 0.022 \\
+Late M1 $1/f$ Lat. (ME $-$ MI) & EEGBCI & 109 & 0.0384 & [+0.0007, +0.0761] & 0.194 & 2.021 & 0.046 / 0.031 / 0.046 \\
+Late M1 $1/f$ Lat. (ME $-$ MI) & Chang2025 & 28 & 0.1114 & [+0.0286, +0.1942] & 0.522 & 2.761 & 0.010 / 0.007 / 0.022 \\
+\addlinespace[4pt]
+\multicolumn{8}{l}{\textbf{Induced \& Orth Controls}} \\
+ERPsub S1 $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0637 & [+0.0316, +0.0959] & 0.335 & 3.925 & $1.37\times 10^{-4}$ / $5.59\times 10^{-7}$ / $5.49\times 10^{-4}$ \\
+ERPsub M1 $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0332 & [-0.0058, +0.0723] & 0.144 & 1.686 & 0.094 / 0.010 / 0.094 \\
+Orth(S1|M1) S1 $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0445 & [+0.0135, +0.0754] & 0.242 & 2.836 & 0.005 / 0.001 / 0.011 \\
+Orth(M1|S1) M1 $1/f$ Lat. (ME $-$ MI) & Combined & 137 & 0.0358 & [-0.0009, +0.0724] & 0.165 & 1.932 & 0.055 / 0.091 / 0.074 \\
+\end{longtable}
+
+\clearpage
+\normalsize
+\begin{table}[ht!]
+\centering
+\caption{\textbf{Eight-cell conjunctive spectral fit-quality (QC) breakdown and $2 \times 2$ interaction replication.} Participants were retained in the QC subset ($n = 102/137$) only if all eight primary source cells (ME/MI $\times$ S1/M1 $\times$ Contra/Ipsi) satisfied both $R^2 \ge 0.70$ and $\chi > 0$. \textbf{Top:} Participant retention and full-cohort eight-cell mean $R^2$ medians; in EEGBCI, excluded participants ($n = 30$) showed higher resting 40--55~Hz broadband EMG log-power at temporal electrodes (median $-5.155$ vs.\ $-5.641$, Mann--Whitney $p = 1.12 \times 10^{-5}$) and flatter resting temporal $1/f$ exponents (median $0.586$ vs.\ $1.160$, $p = 1.15 \times 10^{-5}$) than retained participants ($n = 79$). \textbf{Bottom:} Replication of the $2 \times 2$ Task $\times$ Metric crossover interaction ($\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$) in the QC subset under the same within-sample ME/MI-pooled standardization and nine-test BH-FDR family as Table~1.}
+\label{tab:qc_breakdown}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Cohort & Total $n$ & Retained ($\%$) & Excluded ($\%$) & $R^2 < 0.70$ only & $\chi \le 0$ only & Both & Median 8-Cell Mean $R^2$ (IQR) \\
+\midrule
+EEGBCI & 109 & 79 (72.5\%) & 30 (27.5\%) & 17 & 3 & 10 & 0.931 (0.820--0.963) \\
+Chang2025 & 28 & 23 (82.1\%) & 5 (17.9\%) & 3 & 0 & 2 & 0.957 (0.882--0.976) \\
+\midrule
+Combined & 137 & 102 (74.5\%) & 35 (25.5\%) & 20 & 3 & 12 & 0.934 (0.829--0.965) \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{llccccr}
+\toprule
+QC $2 \times 2$ Interaction & Cohort & $n$ & Mean Diff ($z$) & 95\% CI & $d_z$ & $t$ ($p_t$ / $p_{\text{FDR}}$) \\
+\midrule
+S1 Task $\times$ Metric & Combined & 102 & $+0.723$ & $[+0.384,\ +1.062]$ & $+0.419$ & $+4.234$ ($5.08 \times 10^{-5}$ / $1.52 \times 10^{-4}$) \\
+ & EEGBCI & 79 & $+0.617$ & $[+0.225,\ +1.009]$ & $+0.353$ & $+3.137$ ($0.002$ / $0.004$) \\
+ & Chang2025 & 23 & $+1.177$ & $[+0.500,\ +1.854]$ & $+0.752$ & $+3.607$ ($0.002$ / $0.004$) \\
+\addlinespace[2pt]
+M1 Task $\times$ Metric & Combined & 102 & $+0.752$ & $[+0.409,\ +1.094]$ & $+0.431$ & $+4.354$ ($3.21 \times 10^{-5}$ / $1.45 \times 10^{-4}$) \\
+ & EEGBCI & 79 & $+0.542$ & $[+0.132,\ +0.952]$ & $+0.296$ & $+2.633$ ($0.010$ / $0.012$) \\
+ & Chang2025 & 23 & $+1.476$ & $[+1.041,\ +1.910]$ & $+1.468$ & $+7.042$ ($4.58 \times 10^{-7}$ / $4.12 \times 10^{-6}$) \\
+\addlinespace[2pt]
+SMA/SFG Task $\times$ Metric & Combined & 102 & $+0.413$ & $[+0.122,\ +0.703]$ & $+0.279$ & $+2.820$ ($0.006$ / $0.009$) \\
+ & EEGBCI & 79 & $+0.471$ & $[+0.114,\ +0.829]$ & $+0.295$ & $+2.623$ ($0.010$ / $0.012$) \\
+ & Chang2025 & 23 & $+0.249$ & $[-0.246,\ +0.744]$ & $+0.217$ & $+1.042$ ($0.309$ / $0.309$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[ht!]
+\centering
+\caption{\textbf{Mapping of analytical questions, cohorts, analysis windows, preprocessing branches, and multiple-comparison families.}}
+\label{tab:analysis_map}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}p{4.0cm}p{4.1cm}p{5.6cm}p{5.0cm}p{5.7cm}@{}}
+\toprule
+Analysis Question & Cohort ($n$) & Window / Baseline & Preprocessing Branch & Correction Family \\
+\midrule
+Sensor CSD \& EMG controls & Combined ($N=137$: $109+28$) & $[0.5, 3.8]$~s / T0 ($n=109$) & Standard (1--55~Hz CSD + OLS EMG) & Paired tests; 2--40 / 3--35~Hz checks \\
+Full-epoch 6-ROI sources & Combined ($N=137$: $109+28$) & $[0.5, 3.8]$~s / T0 ($n=109$) & Standard (1--45~Hz eLORETA) & 6-ROI BH-FDR; 9-test Task $\times$ Metric \\
+Source coupling (dwPLI, PSI) & EEGBCI ($109$); Chang2025 ($28$) & $[0.5, 3.8]$~s full epoch & ADC de-skewed (EEGBCI) / Std & 12-edge BH-FDR per cohort \\
+Rehabilitation modalities & Chang2025 ($n=28$, 6 tasks) & $[0.5, 3.8]$~s vs.\ zero & Standard (1--45~Hz eLORETA) & 12-test (6 modalities $\times$ 2 metrics) \\
+Temporal dynamics & EEGBCI ($109$); Chang2025 ($28$) & Early $[0.2,1.2]$, Late $[1.5,3.8]$, Post $[4.0,5.2]$~s (Post: Chang2025 only) & ADC de-skewed (EEGBCI) / Std & 4 late-window contrasts (2 ROIs $\times$ 2 cohorts) BH-FDR \\
+Trait vs.\ pre-trial state & EEGBCI ($n=109$); Cho2017 ($N=52$) & Paired T0 $[0.5, 3.8]$~s \& standalone \texttt{R01} (60.0--61.0~s, EEGBCI); 66.0--66.5~s rest (Cho2017) & Standard source + LME (trait); ADC de-skewed (state) & Cross-run, ratio, \texttt{R01} rest, and Cho2017 (Fig.~S2B) \\
+Induced ERPsub \& Orth & Combined ($N=137$); Aux ($n=28$) & $[0.5, 3.8]$~s ERP-subtracted & ADC de-skewed (EEGBCI) / Std & 4-test control BH-FDR (Combined); unadjusted (Aux) \\
+Fit-quality QC sensitivity & Primary ($n=102/137$); Cho2017 ($35/50$) & Full epoch ($R^2 \ge 0.70$, $\chi>0$) & Standard (all 8 primary cells) & Subset replication + EMG MWU (Tables~S2, S4) \\
+External EEG--EMG validation & Cho2017 ($N=52$; strict $n=50$) & $[0.5, 3.0]$~s / 66.0--66.5~s eyes-open rest & Standard (1--45~Hz eLORETA; 1--55~Hz CSD); 20--200~Hz EMG screen & 3-site BH-FDR + sensitivity grid (Table~S4, Fig.~S2) \\
+Odd--even split-half reliability & EEGBCI ($109$); Chang2025 ($28$); Cho2017 ($52$, strict $50$) & Task epochs (odd vs.\ even/hand); non-overlapping 2.0~s rest & Standard 1--45~Hz eLORETA + 2--30~Hz \texttt{specparam} & Spearman--Brown $r_{\text{SB}}$, 95\% CI, $\rho_{\text{SB}}$, disattenuated $r$ (Table~S5) \\
+Automated bad-ch \& ICA/ICLabel & Primary ($N=137$: $109+28$) & $[0.5, 3.8]$~s / T0 \& \texttt{R01} (EEGBCI); Aux (Chang2025) & Per-run bad-ch interp + joint extended-Infomax ICA / ICLabel ($p \ge 0.80$; full \& ocular-only) & 9-test crossover BH-FDR; 6-ROI single-metric; \texttt{R01} \& Aux checks (Table~S6) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{8pt}
+\noindent\textbf{Supplementary Note: Additional Results and Sensitivity Checks.}
+
+\smallskip
+\noindent\emph{1. Directional Phase-Slope Index Check (Section~3.4).}
+In ADC de-skewed EEGBCI source signals ($n = 109$), no directional PSI contrast survived 12-edge BH-FDR correction; the only uncorrected $p_t < 0.05$ comparison was interhemispheric M1 beta PSI (ME $-0.006$ vs.\ MI $+0.004, p_t = 0.026, p_{\text{FDR}} = 0.316$).
+
+\smallskip
+\noindent\emph{2. Resting-Mu Normalization Sensitivity (Section~3.7).}
+In EEGBCI ($n = 109$), expressing MI M1 mu lateralization as a full-sample linear power ratio, $(10^{\text{Contra}} - 10^{\text{Ipsi}}) / 10^{\text{Rest}}$, preserved the negative correlation with resting M1 mu power ($r = -0.470, p = 2.53 \times 10^{-7}$; cross-run from ME-run T0 rest: $r = -0.279, p = 0.003$). Dividing $\log_{10}$ lateralization by positive resting mu residuals ($> 0.05$; restricting the sample to $n = 65$ within-run and $n = 66$ cross-run participants) instead attenuated the rank correlation (Spearman $\rho = -0.091, p = 0.474$; cross-run $\rho = -0.037, p = 0.770$). This attenuation reflects both proportional scaling of idling mu and range restriction from excluding low-mu participants (approximately 40\%).
+
+\smallskip
+\noindent\emph{3. Induced-Activity and Orthogonalization Checks for Chang2025 Aux (Section~3.8).}
+In Chang2025 ($n = 28$), ERP-subtracted glove-driven Aux retained M1 mu lateralization ($-0.033, p_t = 0.008$) and non-parametric S1 $1/f$ lateralization ($+0.050, p_w = 0.034$, primary $p_t = 0.059$). Under within-hemisphere zero-lag orthogonalization in Chang2025 ($n = 28$), neither Aux S1 nor M1 $1/f$ lateralization reached statistical significance (Orth(S1|M1): $+0.075, t = +1.775, p_t = 0.087, p_w = 0.066$; Orth(M1|S1): $+0.056, p_t = 0.136$).
+
+\noindent\emph{4. Sensor-Level Contrasts and Muscle-Artifact Controls (Section~3.1).}
+
+In sensor-space CSD spectra across all 137 primary-cohort participants, overt ME steepened the contralateral sensorimotor $1/f$ exponent and increased its interhemispheric lateralization (Eq.~3), while pure MI produced stronger periodic mu lateralization (Fig.~2A--C). Over contralateral sensorimotor electrodes (FC3/C3/CP3 and FC4/C4/CP4), ME produced a steeper $1/f$ exponent than MI ($+0.717$ vs.\ $+0.610$, $\text{ME} - \text{MI}$ $t = +5.851, p_t = 3.47 \times 10^{-8}$) and greater contralateral-minus-ipsilateral $1/f$ lateralization ($+0.049$ vs.\ $+0.019$, $\text{ME} - \text{MI}$ $t = +2.054, p_t = 0.042$). In the periodic band, MI produced stronger mu lateralization than ME ($-0.046$ vs.\ $-0.018$, $\text{ME} - \text{MI}$ $t = +4.128, p_t = 6.35 \times 10^{-5}$; Fig.~2C).
+
+Within individual primary cohorts, single-metric sensor contrasts separated selectively across sites. In EEGBCI ($n = 109$), ME elevated the contralateral C3/C4 $1/f$ exponent relative to ipsilateral ($+0.505$ vs.\ $+0.450$, $\text{Contra} - \text{Ipsi}$ $t = +3.692, p_t = 3.51 \times 10^{-4}$) and relative to T0 rest over the motor ROI ($+0.655$ vs.\ $+0.558$, $p_t = 5.92 \times 10^{-8}$). MI showed no C3/C4 $1/f$ lateralization ($+0.401$ vs.\ $+0.392$, $\text{Contra} - \text{Ipsi}$ $t = +0.760, p_t = 0.449$) and produced stronger motor-ROI periodic mu lateralization than ME ($-0.046$ vs.\ $-0.016$, $\text{ME} - \text{MI}$ $t = +4.000, p_t = 1.16 \times 10^{-4}$; Fig.~2C). The EEGBCI motor-ROI $1/f$ lateralization contrast did not reach significance (ME $+0.049$ vs.\ MI $+0.026$, $p_t = 0.193$). In Chang2025 ($n = 28$), ME produced greater motor-ROI $1/f$ lateralization than MI ($+0.049$ vs.\ $-0.009$; $\text{ME} - \text{MI}$ $t = +2.651, p_t = 0.013$), whereas the single-metric mu contrast did not reach significance (MI $-0.045$ vs.\ ME $-0.030$, $p_t = 0.254$; Fig.~2B--C). In source space, the Task $\times$ Metric interaction was significant in S1 and M1 in both primary cohorts (Section~3.2).
+
+Contralateral sensorimotor $1/f$ steepening during ME ran opposite in sign to muscular noise and persisted across spectral-range and temporal-EMG controls. Broadband EMG artifact flattens high-frequency spectra and lowers the $1/f$ exponent, opposite to the steepening observed during ME. The ME--MI motor $1/f$ contrast held across wider fitting ranges (2--40~Hz in both cohorts, all $p_t \le 0.031$; and within-task 3--35~Hz C3/C4 lateralization in Chang2025: ME $+0.054, p = 0.007$; Aux $+0.103, p = 0.041$; MI $+0.020, p = 0.305$). At temporal EMG-control electrodes (T7/T8/FT7/FT8), ME left the $1/f$ exponent unchanged relative to rest ($-0.003, p = 0.921$), while MI flattened temporal exponents ($-0.120, p = 1.80 \times 10^{-4}$; Fig.~2F). Because task epochs still showed a raw temporal $\text{ME} - \text{MI}$ difference ($+0.169, p = 1.18 \times 10^{-6}$), we controlled simultaneously for $(\text{ME} - \text{MI})$ 40--55~Hz motor power and temporal-control $1/f$ exponent in an OLS model ($n = 109$). The adjusted contralateral motor $\text{ME} - \text{MI}$ intercept remained positive and significant ($+0.076$, $t = +4.047, p = 9.87 \times 10^{-5}$).
+
+\noindent\emph{5. Source-Level and Rest-to-Task Contrasts (Section~3.2).}
+
+In cortical source space ($N = 137$), overt execution and covert imagery exhibited a formal crossover dissociation between aperiodic $1/f$ and periodic mu lateralization (Fig.~2D; Table~1). Within-subject 2 (Task: ME vs.\ MI) $\times$ 2 (Metric: standardized $1/f$ vs.\ sign-inverted mu lateralization) interactions were significant in S1 ($t = +4.960, d_z = +0.424, p = 2.07 \times 10^{-6}$), M1 ($t = +4.434, d_z = +0.379, p = 1.89 \times 10^{-5}$), and SMA/SFG ($t = +3.064, d_z = +0.262, p = 0.003$). This crossover in S1 and M1 replicated independently in both EEGBCI ($p \le 0.002$) and Chang2025 ($p \le 6.96 \times 10^{-4}$; Table~1 and Supplementary Table~S1). The same S1 and M1 crossover also replicated in the independent EEG--EMG validation cohort after forearm-EMG screening and trial-count matching (Cho2017, strict $n = 50$; Section~3.3).
+
+Decomposing bilateral responses relative to resting baseline (T0) in EEGBCI ($n = 109$) showed that ipsilateral mu stayed closer to rest during MI than ME (Fig.~2E). Overt ME suppressed M1 mu power strongly across both hemispheres, lowering power from $0.158$ at rest to $0.065$ contralaterally ($p = 1.40 \times 10^{-12}$) and $0.087$ ipsilaterally ($p = 2.90 \times 10^{-11}$). Pure MI attenuated contralateral M1 mu more modestly, from $0.186$ to $0.115$ ($p = 8.68 \times 10^{-10}$), while leaving ipsilateral M1 mu closer to rest at $0.153$ ($p = 3.99 \times 10^{-5}$). This relative preservation of ipsilateral mu produced greater interhemispheric mu lateralization during MI than ME.
+
+Over the same rest-to-task transition, aperiodic $1/f$ exponents diverged across motor hierarchies (Fig.~2F). Overt ME steepened $1/f$ exponents bilaterally in S1, rising from $0.669$ to $0.842$ contralaterally ($p = 1.49 \times 10^{-22}$) and $0.739$ ipsilaterally ($p = 7.05 \times 10^{-6}$). Similar bilateral steepening occurred in M1, from $0.761$ to $0.926$ contralaterally ($p = 1.05 \times 10^{-18}$) and $0.866$ ipsilaterally ($p = 5.39 \times 10^{-10}$), and in SMA/SFG, from $1.111$ to $1.193$ contralaterally ($p = 5.44 \times 10^{-4}$) and $1.157$ ipsilaterally ($p = 0.038$). During MI, however, SMA/SFG $1/f$ exponents flattened bilaterally from $1.110$ to $1.044$ contralaterally ($p = 0.018$) and $1.013$ ipsilaterally ($p = 6.70 \times 10^{-5}$), so its small positive SMA/SFG $\text{Contra} - \text{Ipsi}$ asymmetry ($+0.032$ combined, $p_t = 0.044$) reflected slightly greater ipsilateral flattening rather than contralateral steepening.
+
+Across all six cortical ROIs ($N = 137$), contralateral aperiodic $1/f$ lateralization during ME was strongest in S1 ($+0.104 \pm 0.119$, $t = +10.214, p_t = 1.58 \times 10^{-18}$) and M1 ($+0.073 \pm 0.137$, $t = +6.213, p_t = 5.93 \times 10^{-9}$), and was weak or absent in SMA/SFG, PPC, and lateral occipital cortex (Occ, $+0.002, p_t = 0.758$; Fig.~3A). Among EEGBCI participants, S1 and M1 $1/f$ lateralization covaried during ME ($r = +0.455, p = 6.80 \times 10^{-7}$). Pure MI showed smaller S1 $1/f$ lateralization ($+0.032 \pm 0.135$, $p_t = 0.007$) and non-significant M1 $1/f$ lateralization on the primary paired $t$-test ($+0.017 \pm 0.135$, $p_t = 0.134$; $p_w = 0.026$). Across the six-ROI family, ME produced greater $1/f$ lateralization than MI in S1 ($p_{\text{FDR}} = 7.93 \times 10^{-5}$) and M1 ($p_{\text{FDR}} = 0.003$; Table~1 and Supplementary Table~S1 for all secondary ROIs).
+
+In the periodic mu band, MI produced stronger lateralization than ME in SMA/SFG ($-0.022$ vs.\ $-0.007$, $p_t = 0.008, p_{\text{FDR}} = 0.045$; driven by EEGBCI). Single-metric mu contrasts in M1 ($p_t = 0.019, p_{\text{FDR}} = 0.057$) and S1 ($p_t = 0.049, p_{\text{FDR}} = 0.098$) did not survive six-ROI FDR correction (Fig.~3B; Table~1). Periodic beta (13--30~Hz) lateralization did not differ between ME and MI across any source ROI or sensor CSD measure in the pooled sample (minimum $p_t = 0.163$).
+
+\noindent\emph{6. Phase Coupling and Rehabilitation Contrasts (Sections~3.4 and 3.5).}
+
+In EEGBCI ($n = 109$), ADC de-skewing reduced the estimated inter-channel delay slope from $99.30\,\mu\text{s/ch}$ (pre-correction $R^2 = 0.9953$) to $1.61\,\mu\text{s/ch}$ (Supplementary Fig.~S1A). Source phase coupling (dwPLI) then decreased from artifactually inflated levels ($0.23$--$0.45$) to $0.02$--$0.16$, within the $0.01$--$0.19$ range observed in simultaneously sampled Chang2025 recordings (Fig.~3C). Once sequential sampling skew was removed, the apparent pre-correction PPC--M1 beta dwPLI elevation during MI ($0.381$ vs.\ $0.448$) vanished ($0.054$ vs.\ $0.056$, $p_t = 0.721$, matching Chang2025 $0.028$ vs.\ $0.042, p = 0.235$).
+
+Group-level MI-over-ME increases in phase coupling survived 12-edge FDR correction in Chang2025 ($n = 28$) but not in EEGBCI ($n = 109$; Fig.~3C; Supplementary Table~S1). In Chang2025, MI increased contralateral S1--M1 mu dwPLI from $0.097$ to $0.191$ ($p_{\text{FDR}} = 0.001$; power-adjusted intercept $+0.058, p = 0.030$) and SMA/SFG--M1 mu dwPLI from $0.051$ to $0.108$ ($p_{\text{FDR}} = 0.021$). In EEGBCI, no dwPLI or PSI contrast survived 12-edge FDR correction. The two plotted EEGBCI edges with uncorrected $p_t < 0.05$ were S1--M1 mu, rising from $0.127$ to $0.157$ ($p_t = 0.030, p_{\text{FDR}} = 0.179$), and SMA/SFG--M1 beta, rising from $0.051$ to $0.066$ ($p_t = 0.009, p_{\text{FDR}} = 0.113$); directional PSI checks appear in item 1 above. In EEGBCI, the group-mean S1--M1 mu dwPLI difference also disappeared once contralateral mu-power SNR differences were regressed out ($+0.008, p = 0.631$).
+
+Across-participant variation in EEGBCI ($n = 109$) showed a clear coupling--gating link. Larger MI-over-ME increments in contralateral S1--M1 mu dwPLI ($r = -0.339, p = 3.17 \times 10^{-4}$; Fig.~3D) and SMA/SFG--M1 beta dwPLI ($r = -0.259, p = 0.007$) were associated with stronger M1 mu lateralization during MI. This S1--M1 coupling--gating correlation persisted after partialing out contralateral M1 and S1, bilateral mean M1, or resting M1 mu power (partial $r = -0.285$ to $-0.208$, all $p \le 0.030$). Pairing the de-skewed dwPLI increments with within-pipeline de-skewed, ERP-subtracted MI M1 mu lateralization gave a similar correlation ($r = -0.367, p = 8.51 \times 10^{-5}$). In Chang2025 ($n = 28$), absolute MI S1--M1 mu dwPLI showed a similar correlation magnitude ($r = -0.337, p = 0.079$), while the $\text{MI} - \text{ME}$ increment was non-significant ($r = -0.136, p = 0.491$).
+
+Among six upper-limb rehabilitation paradigms in Chang2025 ($n = 28$), glove-driven robotic assistance (Aux) produced steeper contralateral than ipsilateral S1 $1/f$ exponents and M1 mu lateralization, while pure imagery, VR, and active-to-assisted mirror-glove paradigms (MI, VR, Image) did not drive sustained M1 $1/f$ asymmetry (Fig.~4A--B). During Aux, the S1 $1/f$ exponent was steeper contralaterally than ipsilaterally ($+0.065$, $p_t = 0.024, p_{\text{FDR}} = 0.041$; M1 $+0.033, p_t = 0.196$) alongside M1 mu lateralization ($-0.031$, $p_t = 0.016, p_{\text{FDR}} = 0.033$) matching active ME ($-0.031$). Aux S1 and M1 $1/f$ lateralization also covaried across participants ($r = +0.560, p = 0.002$). In MI, Image, and VR, M1 $1/f$ asymmetry was non-significant (MI $+0.026, p = 0.314$; Image $+0.027, p = 0.508$; VR $+0.060, p = 0.107$), and S1 $1/f$ asymmetry was weaker or null (MI $+0.032, p_t = 0.029, p_{\text{FDR}} = 0.043$; Image $-0.033, p_t = 0.276$; VR $+0.045, p_t = 0.154$). In full-epoch paired contrasts, Aux was larger than Image ($p_t = 0.024$) but did not differ significantly from MI ($p_t = 0.287$) or VR ($p_t = 0.577$). Only overt active ME maximized $1/f$ lateralization simultaneously in both S1 ($+0.108, p = 5.33 \times 10^{-5}$) and M1 ($+0.124, p = 1.52 \times 10^{-5}$).
+
+During Mirror therapy, periodic M1 mu lateralization tracked the physically moving hand, whereas aperiodic $1/f$ lateralization shifted to lateral occipital cortex (Occ) relative to the reflected visual target as an internal sensory-modality control. Aligning trials to the physically moving hand (MirrorActive) produced full-epoch contralateral M1 mu lateralization ($-0.040, p_t = 0.001$; Early $-0.072, p = 3.65 \times 10^{-4}$; Late $-0.042, p = 0.002$) matching active ME. Aligning to the mirrored visual target hemisphere instead showed full-epoch Occ $1/f$ lateralization ($+0.105, p = 6.92 \times 10^{-5}$).
+
+\noindent\emph{7. Additional Temporal-Window Contrasts (Section~3.6).}
+
+Across matched Early (0.2--1.2~s), Late (1.5--3.8~s), and Post (4.0--5.2~s) windows in Chang2025 ($n = 28$), contralateral S1/M1 $1/f$ lateralization subsided during sustained MI and persisted during overt ME (Fig.~4C). Pure MI showed Early $1/f$ lateralization (S1 $p = 0.007$; M1 $+0.066, p = 0.017$) that faded by Late imagery (S1 $p = 0.783$; Early vs.\ Late $p_w = 0.043, p_t = 0.058$; M1 $+0.034, p = 0.075$) and inverted post-task (M1 $-0.064, p = 0.024$), whereas M1 mu lateralization persisted across Early ($-0.052, p = 0.002$) and Late ($-0.039, p = 8.79 \times 10^{-5}$) windows. Mean S1 exponent lateralization during glove-driven assistance was greatest in the post-task window ($+0.091, p = 0.018$; Early $p = 0.165$, Late $p = 0.050$). Within this post-task window, exploratory unadjusted paired comparisons showed greater S1 $1/f$ lateralization during Aux than during ME ($p_t = 2.14 \times 10^{-4}$), MI ($p_t = 0.014$), and VR ($p_t = 0.018$). Overt ME sustained both S1 (Early $p = 3.24 \times 10^{-4}$; Late $p = 0.005$) and M1 (Early $+0.150, p = 2.68 \times 10^{-5}$; Late $+0.146, p = 5.91 \times 10^{-5}$) $1/f$ lateralization before a post-task S1 rebound reversal ($-0.050, p = 0.046$).
+
+In EEGBCI ($n = 109$), MI $1/f$ lateralization peaked transiently in Early SMA/SFG and decayed by Late imagery while M1/S1 mu lateralization emerged immediately, whereas overt ME sustained S1 and M1 $1/f$ lateralization across both windows (Fig.~4D). Unlike Chang2025, EEGBCI MI showed no Early-to-Late decay in S1 ($+0.019$ to $+0.045, p_t = 0.201$) or M1 ($+0.018$ to $+0.027, p_t = 0.645$). Instead, SMA/SFG $1/f$ lateralization peaked in the Early window ($+0.071, p = 1.11 \times 10^{-4}$) and decayed by the Late window ($+0.018, p = 0.248$; Early-to-Late $p_t = 0.017$), alongside immediate Early mu lateralization in M1 ($-0.050, p = 4.73 \times 10^{-7}$) and S1 ($-0.052, p = 3.68 \times 10^{-7}$). During ME, both S1 ($+0.084, p = 2.85 \times 10^{-6}$ in Early; $+0.091, p = 1.86 \times 10^{-9}$ in Late; Early vs.\ Late $p_t = 0.744$) and M1 ($+0.051, p = 0.003$ in Early; $+0.065, p = 3.41 \times 10^{-6}$ in Late; $p_t = 0.519$) sustained $1/f$ lateralization across windows. Under 4-test FDR control across both primary cohorts and regions, Late $1/f$ lateralization was greater during ME than MI in S1 ($p_t = 0.019, p_{\text{FDR}} = 0.026$ in EEGBCI; $p_t = 0.011, p_{\text{FDR}} = 0.022$ in Chang2025) and in M1 ($p_t = 0.046, p_{\text{FDR}} = 0.046$ in EEGBCI; $p_t = 0.010, p_{\text{FDR}} = 0.022$ in Chang2025).
+
+\noindent\emph{8. Additional Resting and Pre-Cue Estimates (Section~3.7).}
+
+In EEGBCI ($n = 109$), higher trait resting (T0) M1 mu power was associated with stronger MI M1 mu lateralization ($r = -0.546, p = 8.24 \times 10^{-10}$). Resting M1 $1/f$ exponents, however, showed no association with ME M1 $1/f$ lateralization ($r = +0.077, p = 0.428$; excluding $n = 8$ negative resting exponents, $r = +0.023, p = 0.823$; Fig.~5A--B). Because T0 M1 mu differed slightly between ME and MI runs ($0.158$ vs.\ $0.186$, $p_t = 0.008$), we tested the cross-run association with ME-run T0 resting mu. Cross-run resting mu was still associated with MI-run M1 mu lateralization in source space ($r = -0.396, p = 2.03 \times 10^{-5}$), sensorimotor C3/C4 CSD ($r = -0.484, p = 9.64 \times 10^{-8}$), and a hemisphere-level linear mixed-effects model (Hemisphere $\times$ Rest $\beta = -0.132, z = -4.460, p = 8.21 \times 10^{-6}$). Expressing MI lateralization as a full-sample linear power ratio preserved this association ($r = -0.470, p = 2.53 \times 10^{-7}$; cross-run $r = -0.279, p = 0.003$), while normalizing $\log_{10}$ lateralization by positive resting mu residuals in the restricted subset attenuated the rank association (see item 2 above).
+
+This resting-mu association held on standalone eyes-open resting recordings in both EEGBCI (\texttt{R01}, $n = 109$, 60.0--61.0~s, median M1 $R^2 = 0.959$) and Cho2017 ($N = 52$). In EEGBCI, standalone \texttt{R01} M1 mu power tracked interleaved T0 resting mu closely ($r = +0.905$ for MI runs; $r = +0.797$ for ME runs). It was also associated with MI M1 mu lateralization ($r = -0.579$, 95\% CI $[-0.691,\ -0.438]$, $p = 4.39 \times 10^{-11}$; Spearman $\rho = -0.535, p = 2.02 \times 10^{-9}$; hemisphere-level LME Hemisphere $\times$ Rest $\beta = -0.204, z = -7.339, p = 2.15 \times 10^{-13}$). Standalone \texttt{R01} M1 $1/f$ exponents showed no association with ME M1 $1/f$ lateralization ($r = +0.003$, 95\% CI $[-0.186,\ +0.191]$, $p = 0.979$). In Cho2017 ($N = 52$), standalone eyes-open resting M1 mu power replicated this relationship at nearly identical magnitude ($r = -0.573$, 95\% CI $[-0.732,\ -0.356]$, $p = 8.95 \times 10^{-6}$; Spearman $\rho = -0.541, p = 3.53 \times 10^{-5}$; Supplementary Fig.~S2B). The association held in the strict EMG-screened, trial-matched cohort ($n = 50$: $r = -0.571$, 95\% CI $[-0.733,\ -0.348]$, $p = 1.50 \times 10^{-5}$).
+
+Within EEGBCI participants, we grouped trials by the median M1 mu power in the immediately preceding T0 epoch (PreMuHi vs.\ PreMuLo; Fig.~5C--D). High-mu trials showed higher subsequent M1 mu power in both hemispheres during MI (Contra $+0.037, p = 1.84 \times 10^{-5}$; Ipsi $+0.048, p = 2.77 \times 10^{-7}$) and ME (Contra $+0.039, p = 9.91 \times 10^{-8}$; Ipsi $+0.038, p = 1.18 \times 10^{-6}$). The estimated difference in MI M1 mu lateralization between high- and low-mu trials was small ($-0.046$ vs.\ $-0.035$ for PreMuHi vs.\ PreMuLo; diff $-0.011$, 95\% CI $[-0.025,\ +0.002]$, $p_t = 0.095, p_w = 0.055$), and ME $1/f$ lateralization differed little between groups (M1 difference $-0.013$, $p_t = 0.553$; S1 $p_t = 0.703$). For the pre-trial $1/f$ slope groupings (PreExpHi vs.\ PreExpLo), we found no significant differences in lateralization during MI or ME (all $p > 0.09$). Across participants, resting mu power strongly tracked imagery lateralization. Within participants, higher pre-cue mu was associated with higher bilateral task mu power and a small, non-significant difference in lateralization. We found little evidence that ME $1/f$ lateralization was associated with resting or pre-cue measures.
+
+Odd--even split-half reliability showed high internal consistency for standalone resting M1 periodic mu across the two cohorts with standalone rest recordings and acceptable-to-high internal consistency for MI M1 periodic mu lateralization across all three cohorts (Supplementary Table~S5). Standalone eyes-open resting M1 periodic mu power reached $r_{\text{SB}} = 0.963$ (95\% CI $[0.946,\ 0.975]$) in EEGBCI \texttt{R01} ($n = 109$; interleaved MI-run T0 rest $r_{\text{SB}} = 0.981$) and $r_{\text{SB}} = 0.974$ ($[0.955,\ 0.985]$) in Cho2017 ($N = 52$). Task-level MI M1 periodic mu lateralization reached $r_{\text{SB}} = 0.721$ ($[0.591,\ 0.809]$) in EEGBCI, $0.720$ ($[0.386,\ 0.872]$) in Chang2025 ($n = 28$), and $0.904$ ($[0.833,\ 0.945]$) across all $N = 52$ Cho2017 participants; in the $n = 50$ Cho2017 participants meeting the $\ge 20$ clean trials/hand criterion, splitting all EMG-passing ($\le 1.5\times$) MI trials gave $r_{\text{SB}} = 0.924$ ($[0.865,\ 0.957]$; unilateral M1 mu $r_{\text{SB}} = 0.973\text{--}0.993$). These reliabilities corresponded to attenuation factors of $0.833$ in EEGBCI (disattenuated $r_{\text{disatt}} = -0.694$) and $0.939$ in Cho2017 ($r_{\text{disatt}} = -0.611$).
+
+On the aperiodic layer, resting M1 $1/f$ exponents ($r_{\text{SB}} = 0.957$ in EEGBCI \texttt{R01}; $r_{\text{SB}} = 0.822, \rho_{\text{SB}} = 0.924$ in Cho2017) and unilateral ME S1/M1 exponents ($r_{\text{SB}} = 0.908\text{--}0.978$) were also highly reliable. However, contralateral and ipsilateral ME S1 exponents covaried strongly across participants ($r = 0.941\text{--}0.975$), which yielded low between-subject split-half stability for the ME $1/f$ lateralization difference score ($r_{\text{half}} = -0.139$ to $+0.154$). For the four-term $2 \times 2$ crossover score, split-half reliability was moderate in EEGBCI (S1 $r_{\text{SB}} = 0.530$, M1 $0.463$), Cho2017 (all $N = 52$: S1 $0.587$, M1 $0.580$; strict $n = 50$: S1 $0.577$, M1 $0.599$), and Chang2025 M1 ($0.702$), whereas Chang2025 S1 showed low individual-level stability ($r_{\text{half}} = -0.096$, $r_{\text{SB}} = -0.212$; Supplementary Table~S5). Thus, although the group-level crossover replicated across all three cohorts, individual-score stability of the composite crossover varied across regions and cohorts.
+
+\noindent\emph{9. Additional Specificity-Control Estimates (Section~3.8).}
+
+\textbf{Spatial cross-talk control.} The exact linear CTF matrix (Eq.~4) showed negligible cross-talk between sensorimotor ROIs and the occipital control (M1$\to$Occ: $0.016$ in EEGBCI, $0.024$ in Chang2025; S1$\to$Occ: $0.022$--$0.031$), moderate coupling between SMA/SFG and M1 ($0.369$--$0.436$), and substantial reciprocal leakage across the central sulcus (M1$\to$S1 amplitude ratio $0.945$--$0.951$; S1$\to$M1 $0.797$). Dynamic forward simulation showed, however, that unilateral steepening confined strictly to M1 ($\chi = 1.15$ vs.\ $0.80$) consistently produced larger reconstructed asymmetry in M1 than S1 (S1/M1 ratio $= 0.736$ in EEGBCI, $0.684$ in Chang2025; Fig.~6A). Only when the source resided in S1 did S1/M1 rise above $1.0$ ($1.290$ and $1.362$), matching our pooled ME ($+0.104 / {+0.073} = 1.43$), EEGBCI ME ($+0.103 / {+0.060} = 1.72$), and Chang2025 glove-driven Aux ($+0.065 / {+0.033} = 1.96$) gradients. In Chang2025 ME alone, the ratio was below unity ($+0.108 / {+0.124} = 0.88$) while remaining above the 59-channel pure-M1 ceiling ($0.684$).
+
+\textbf{Spectral-fitting trade-off simulation.} Monte Carlo simulation of colored-noise time series with constant ground-truth exponents ($\chi_{\text{true}} \in \{0.75, 1.00\}$) showed that suppressing mu/beta peaks to Strong ERD levels produced near-zero fitting bias across both full-epoch ($\text{bias} = -0.002$ at $\chi = 0.75$; $+0.002$ at $\chi = 1.00$) and late-window ($+0.008$ and $+0.011$) fits (Fig.~6B). Introducing large periodic peaks lowered the estimated exponent slightly (Moderate Mu: $-0.009$ to $-0.022$; High Idling: $-0.027$ to $-0.042$), implying a bias of approximately $0.02\text{--}0.03$ between strong ERD and moderate idling (and $0.03\text{--}0.05$ relative to high idling). In the empirical data, MI exhibited \emph{larger} periodic mu lateralization than ME (Section~3.2) without sustained M1 $1/f$ lateralization, while ME S1 lateralization ($+0.104$) and Rest-to-ME steepening ($+0.173$) were 4- to 8-fold larger than simulated trade-offs.
+
+\textbf{Evoked-response subtraction and orthogonalization.} On ADC de-skewed full-epoch source time series ($N = 137$), subtracting condition-specific trial-averaged ERPs before spectral estimation preserved ME S1 $1/f$ lateralization (Ipsi $+0.844$ vs.\ Contra $+0.949$, $\text{diff} = +0.105, t = +10.710, p_t = 8.68 \times 10^{-20}$) and ME $>$ MI S1 $1/f$ dominance ($+0.105$ vs.\ $+0.041, t = +3.925, p_t = 1.37 \times 10^{-4}, p_{\text{FDR}} = 5.49 \times 10^{-4}$; Fig.~6C). These de-skewed ERP-subtracted controls also preserved stronger MI periodic mu lateralization in SMA/SFG ($p_t = 0.007$) and M1 ($p_t = 0.026$), left Occ null ($p_t > 0.14$), and attenuated the parametric ME--MI $1/f$ contrast specifically in M1 ($p_t = 0.094, p_{\text{FDR}} = 0.094, p_w = 0.010$).
+
+Even after regressing out all instantaneous zero-lag same-hemisphere M1 variance (Orth(S1|M1)), induced ME S1 $1/f$ lateralization remained significant ($+0.062, t = +5.573, p_t = 1.30 \times 10^{-7}$) and remained larger than MI ($+0.062$ vs.\ $+0.017, t = +2.836, p_t = 0.005, p_{\text{FDR}} = 0.011$). Orthogonalizing M1 to S1 (Orth(M1|S1)) reduced ME M1 lateralization to $+0.034$ ($p_t = 0.008$ vs.\ $0$; ME vs.\ MI $t = +1.932, p_t = 0.055, p_{\text{FDR}} = 0.074$). In Chang2025 ($n = 28$), ERP-subtracted glove-driven Aux retained M1 mu lateralization ($-0.033, p_t = 0.008$), whereas Aux S1 and M1 $1/f$ contrasts did not reach primary parametric significance after ERP subtraction or zero-lag orthogonalization (see item 3 above).
+
+\textbf{Fit-quality sensitivity subset.} In the quality-control subset meeting $R^2 \ge 0.70$ and $\chi > 0$ across all eight task--region--hemisphere cells ($n = 102/137$: $79/109$ EEGBCI, $23/28$ Chang2025; Section~2), the $2 \times 2$ Task $\times$ Metric crossover interaction under nine-test BH-FDR held in combined ($n = 102$) S1 ($t = +4.234, p_{\text{FDR}} = 1.52 \times 10^{-4}$), M1 ($t = +4.354, p_{\text{FDR}} = 1.45 \times 10^{-4}$), and SMA/SFG ($p_{\text{FDR}} = 0.009$). It also replicated within EEGBCI ($n = 79$, S1/M1 $p_{\text{FDR}} = 0.0043$ and $0.0118$) and Chang2025 ($n = 23$, $p_{\text{FDR}} = 0.0035$ and $4.12 \times 10^{-6}$; Supplementary Table~S2). In single-metric $\text{ME} - \text{MI}$ contrasts ($n = 102$), S1 ($t = +4.467, p_{\text{FDR}} = 1.24 \times 10^{-4}$) and M1 ($t = +3.597, p_{\text{FDR}} = 0.0015$) $1/f$ differences survived six-ROI FDR, whereas periodic mu differences in SMA/SFG ($p_t = 0.032$) and M1 ($p_t = 0.045$) did not survive six-ROI FDR correction ($p_{\text{FDR}} = 0.136$ each). Across both primary cohorts, per-participant eight-cell mean fit quality remained high, with median $R^2 = 0.931$ in EEGBCI and $0.957$ in Chang2025; excluded EEGBCI participants showed elevated resting 40--55~Hz muscular power and flatter temporal-control $1/f$ slopes (Mann--Whitney $p \le 1.15 \times 10^{-5}$; Supplementary Table~S2).
+
+\smallskip
+\noindent\emph{10. Automated Bad-Channel Interpolation and ICA/ICLabel Sensitivity Control (Section~3.8).}
+
+To test whether the main dissociation, bilateral mu mechanism, or resting-mu association depended on uncleaned bad channels or ocular/muscular components in the primary automated pipeline, we ran a reproducible automated cleaning branch across all $N = 137$ primary-cohort participants (EEGBCI $n = 109$, Chang2025 $n = 28$; Table~S6). Per run, 1--45~Hz filtered, spatial-median-referenced EEG was screened for flat electrodes (robust MAD-SD $< 0.1\,\mu\text{V}$ or modified $z(\log_{10}\text{MAD-SD}) < -4.0$), amplitude outliers (modified $z > 4.0$), or spatially decorrelated channels (maximum $|r| < 0.40$ across the four nearest 3D neighbors) and repaired via MNE spherical-spline interpolation prior to common average referencing. Across participants, at least one bad channel was interpolated in $76/109$ EEGBCI participants (mean $1.42$ channels/run, median $0.33$, IQR $0.00$--$1.50$, max $16$) and $19/28$ Chang2025 participants (mean $0.42$ channels/run, median $0.17$, IQR $0.00$--$0.60$, max $5$).
+
+One shared extended-Infomax ICA ($\min(30,\ \text{rank}-1)$ components) was then fitted per participant across concatenated interpolated runs (ME and MI at 1--75~Hz in EEGBCI; ME, MI, and Aux jointly at 1--100~Hz in Chang2025) so conditions shared identical unmixing matrices, and components were classified via \texttt{mne-icalabel} (ICLabel neural network). Under full automated artifact rejection (excluding eye blink, muscle artifact, heart beat, line noise, and channel noise components with probability $\ge 0.80$), a mean of $5.72 \pm 2.60$ components were removed in EEGBCI (eye $2.85$, muscle $1.74$, other $1.13$; range $1$--$12$) and $6.86 \pm 4.45$ in Chang2025 (eye $2.11$, muscle $4.04$, other $0.71$; range $2$--$19$). Under ocular-only rejection (eye blink $\ge 0.80$), a mean of $2.85 \pm 1.28$ (EEGBCI) and $2.11 \pm 0.42$ (Chang2025) components were removed. Full cleaning improved eight-cell spectral fit-quality retention ($R^2 \ge 0.70, \chi > 0$) from $102/137$ ($74.5\%$) to $111/137$ ($81.0\%$; EEGBCI $85/109 = 78.0\%$, median eight-cell $R^2 = 0.934$; Chang2025 $26/28 = 92.9\%$, median $R^2 = 0.970$).
+
+Under full ICLabel cleaning, all nine $2 \times 2$ Task $\times$ Metric crossover cells (S1, M1, and SMA/SFG across Combined, EEGBCI, and Chang2025) survived nine-test BH-FDR ($p_{\text{FDR}} \le 0.0154$, all Wilcoxon $p_w \le 0.0424$; Table~S6), including newly significant SMA/SFG crossover in Chang2025 consistent with removing frontal ocular contamination from the superior-frontal parcel. Excluding extreme-tail participants with $> 6$ interpolated channels in any run or $> 12$ rejected ICs (retaining $n = 123/137$: $98/109$ EEGBCI and $25/28$ Chang2025) strengthened or preserved all S1 and M1 crossover effects (Combined S1 $d_z = +0.405, p = 1.63 \times 10^{-5}$; M1 $d_z = +0.315, p = 6.57 \times 10^{-4}$; EEGBCI S1 $p = 0.0013$, M1 $p = 0.017$; Chang2025 S1 $d_z = +0.872, p = 2.12 \times 10^{-4}$, M1 $d_z = +0.657, p = 0.0031$). Single-metric pooled contrasts ($N = 137$) preserved S1 $1/f$ dominance ($\text{ME} - \text{MI} = +0.058, p_{\text{FDR}} = 2.84 \times 10^{-4}$; M1 $+0.033, p_t = 0.028, p_{\text{FDR}} = 0.056, p_w = 0.012$) and strengthened SMA/SFG mu dominance ($+0.016, p_{\text{FDR}} = 0.0025$; M1 $p_t = 0.022, p_{\text{FDR}} = 0.065$). In EEGBCI ($n = 109$), rest-to-task M1 mu changes reproduced bilateral suppression during ME (Contra $-0.102, p = 1.19 \times 10^{-14}$; Ipsi $-0.079, p = 5.30 \times 10^{-13}$) versus ipsilateral preservation closer to rest during MI (Contra $-0.076, p = 9.22 \times 10^{-11}$; Ipsi $-0.037, p = 4.55 \times 10^{-6}$), and standalone \texttt{R01} resting M1 mu power remained strongly associated with MI M1 mu lateralization ($r = -0.545$, 95\% CI $[-0.665,\ -0.397]$, $p = 9.24 \times 10^{-10}$; Spearman $\rho = -0.524$; resting M1 $1/f$ vs.\ ME M1 $1/f$ lateralization $r = +0.069, p = 0.474$). Ocular-only cleaning yielded matching or stronger S1/M1 crossover effects (all six S1/M1 $p_{\text{FDR}} \le 0.0092$), six-ROI FDR-significant pooled S1 and M1 $1/f$ contrasts ($p_{\text{FDR}} = 0.0025$ and $0.0120$), and an \texttt{R01} resting-mu correlation of $r = -0.589$ ($[-0.700,\ -0.451]$, $p = 1.59 \times 10^{-11}$). In Chang2025 glove-driven Aux ($n = 28$), M1 mu lateralization persisted across both branches ($-0.041, p_t = 3.18 \times 10^{-4}$ full; $-0.031, p_t = 0.0074$ ocular-only); full ICLabel cleaning shifted Aux $1/f$ lateralization from S1 ($+0.027, p_t = 0.259$) to M1 ($+0.063, d_z = +0.548, p_t = 0.0073, p_w = 0.0061$), whereas ocular-only cleaning left both positive but non-significant in this $n = 28$ sample (S1 $+0.035, p_t = 0.232$; M1 $+0.040, p_t = 0.205$).
+
+\clearpage
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/figS2_cho2017_validation.pdf}
+\caption{\textbf{External EEG--EMG validation of the ME--MI crossover dissociation and resting-mu association in Cho2017 ($N = 52$).}
+\textbf{A,} Standardized $2 \times 2$ Task $\times$ Metric crossover scores ($\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$, with each metric scaled by its within-sample ME/MI-pooled SD as in Table~1) in primary somatosensory cortex (S1), primary motor cortex (M1), and sensor-level C3/C4 CSD after excluding MI trials with forearm EMG $> 1.5\times$ pre-cue baseline and strictly matching 20 clean MI trials per hand to the 20 ME trials per hand ($n = 50$, excluding \texttt{S29} and \texttt{S34}; three-test BH-FDR $p_{\text{FDR}} = 0.0144, 0.0014, 0.0014$). Dots show participants; bars and error bars show group means and 95\% $t$ confidence intervals.
+\textbf{B,} External validation of trait resting M1 periodic mu power (standalone eyes-open rest) predicting MI M1 periodic mu lateralization across all $N = 52$ participants ($r = -0.573$, 95\% CI $[-0.732,\ -0.356]$, $p = 8.95 \times 10^{-6}$; strict EMG-screened, matched $n = 50$: $r = -0.571, p = 1.50 \times 10^{-5}$). Shaded band denotes the 95\% OLS confidence interval.}
+\label{fig:cho2017_val}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\caption{\textbf{External validation sensitivity analyses and decompositions in Cho2017 ($N = 52$, simultaneous 64-channel EEG and 4-channel forearm EMG).} Top block: standardized $2 \times 2$ Task $\times$ Metric crossover scores ($\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$, where each metric is first scaled by its within-sample ME/MI-pooled SD before taking ME-minus-MI differences and comparing across metrics) with 95\% $t$ confidence intervals, Cohen's $d_z$, two-sided paired $t$-test ($p_t$), three-site BH-FDR ($p_{\text{FDR}}$), and Wilcoxon signed-rank ($p_w$) across S1, M1, and C3/C4 CSD. Bottom blocks: paired $\text{ME} - \text{MI}$ unilateral and single-metric lateralization decompositions in the primary strict cohort ($n = 50$). Active-arm EMG increased $2.73\times$ over pre-cue baseline during ME (inactive arm $1.00\times$) vs.\ $1.02\times$ during MI (mean per-participant pass rate $95.0\%$ at EMG $\le 1.5\times$); across all 52 participants, $\log_{10}(\text{ME EMG ratio})$ did not significantly correlate with ME S1 $1/f$ lateralization ($r = +0.163, p = 0.248$). Eight-cell QC subsets applied the same fixed all-trial participant mask as Table~S2 ($R^2 \ge 0.70$ and $\chi > 0$ across all eight all-trial ME and MI bilateral S1/M1 cells, avoiding draw-dependent subset changes; $37/52$ overall, $35/50$ in the strict 20-trial/hand EMG-screened cohort).}
+\label{tab:cho2017_val}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Sensitivity Analysis / Contrast & $n$ & Site & Mean Diff & 95\% CI & $d_z$ & $t$ ($p_t$ / $p_{\text{FDR}}$) & $p_w$ \\
+\midrule
+\textbf{Primary: Strict 20/hand, EMG $\le 1.5\times$} & 50 & S1 & $+0.718$ & $[+0.150,\ +1.286]$ & $+0.359$ & $+2.538$ ($0.0144$ / $0.0144$) & $0.0345$ \\
+\quad (excludes \texttt{S29}, \texttt{S34}) & 50 & M1 & $+1.000$ & $[+0.436,\ +1.565]$ & $+0.504$ & $+3.561$ ($8.33 \times 10^{-4}$ / $0.0014$) & $0.0020$ \\
+ & 50 & C3/C4 CSD & $+0.860$ & $[+0.369,\ +1.350]$ & $+0.498$ & $+3.523$ ($9.35 \times 10^{-4}$ / $0.0014$) & $0.0011$ \\
+\addlinespace[1.5pt]
+Up-to-20/hand, EMG $\le 1.5\times$ (\texttt{S34}: 55 L / 6 R) & 51 & S1 / M1 / C3--C4 & $+0.767 / +1.014 / +0.789$ & -- & $+0.386 / +0.519 / +0.458$ & $p_{\text{FDR}} = 0.0082 / 0.0016 / 0.0029$ & $0.0216 / 0.0015 / 0.0038$ \\
+All trials (unscreened) & 52 & S1 / M1 / C3--C4 & $+0.655 / +0.951 / +0.844$ & -- & $+0.332 / +0.533 / +0.441$ & $p_{\text{FDR}} = 0.0204 / 0.0010 / 0.0038$ & $0.0502 / 8.04{\times}10^{-4} / 0.0074$ \\
+Trial-matched 20/hand (unscreened) & 52 & S1 / M1 / C3--C4 & $+0.735 / +0.939 / +0.732$ & -- & $+0.358 / +0.460 / +0.405$ & $p_{\text{FDR}} = 0.0127 / 0.0051 / 0.0078$ & $0.0323 / 0.0042 / 0.0076$ \\
+EMG $\le 1.5\times$ (all clean MI trials) & 51 & S1 / M1 / C3--C4 & $+0.706 / +0.980 / +0.880$ & -- & $+0.365 / +0.566 / +0.457$ & $p_{\text{FDR}} = 0.0121 / 5.52{\times}10^{-4} / 0.0030$ & $0.0233 / 4.89{\times}10^{-4} / 0.0048$ \\
+Strict EMG $\le 1.2\times$ (all clean MI) & 50 & S1 / M1 / C3--C4 & $+0.773 / +0.878 / +0.958$ & -- & $+0.407 / +0.449 / +0.520$ & $p_{\text{FDR}} = 0.0059 / 0.0039 / 0.0017$ & $0.0103 / 0.0048 / 6.98{\times}10^{-4}$ \\
+Drop top 25\% EMG MI trials/hand & 52 & S1 / M1 / C3--C4 & $+0.721 / +0.911 / +0.767$ & -- & $+0.374 / +0.484 / +0.409$ & $p_{\text{FDR}} = 0.0094 / 0.0030 / 0.0072$ & $0.0143 / 0.0027 / 0.0114$ \\
+8-cell QC $\cap$ strict 20/hand EMG $\le 1.5\times$ & 35 & S1 / M1 / C3--C4 & $+0.827 / +1.416 / +0.692$ & -- & $+0.409 / +0.742 / +0.488$ & $p_{\text{FDR}} = 0.0210 / 3.11{\times}10^{-4} / 0.0101$ & $0.0515 / 2.08{\times}10^{-4} / 0.0174$ \\
+8-cell QC $\cap$ up-to-20 EMG $\le 1.5\times$ & 36 & S1 / M1 / C3--C4 & $+0.886 / +1.410 / +0.603$ & -- & $+0.442 / +0.762 / +0.416$ & $p_{\text{FDR}} = 0.0175 / 1.74{\times}10^{-4} / 0.0175$ & $0.0283 / 1.17{\times}10^{-4} / 0.0442$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Strict Cohort Unilateral Decomposition ($\text{ME} - \text{MI}$, $n = 50$)}} \\
+Contralateral $1/f$ exponent & 50 & S1 & $+0.158$ & $[+0.093,\ +0.223]$ & $+0.687$ & $+4.857$ ($1.26 \times 10^{-5}$) & $1.88 \times 10^{-5}$ \\
+Contralateral $1/f$ exponent & 50 & M1 & $+0.144$ & $[+0.083,\ +0.204]$ & $+0.679$ & $+4.801$ ($1.53 \times 10^{-5}$) & $1.23 \times 10^{-5}$ \\
+Ipsilateral periodic mu ($\log_{10}$) & 50 & S1 & $-0.065$ & $[-0.105,\ -0.025]$ & $-0.462$ & $-3.265$ ($0.0020$) & $3.67 \times 10^{-4}$ \\
+Ipsilateral periodic mu ($\log_{10}$) & 50 & M1 & $-0.080$ & $[-0.116,\ -0.044]$ & $-0.633$ & $-4.476$ ($4.55 \times 10^{-5}$) & $2.56 \times 10^{-5}$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Strict Cohort Single-Metric Lateralization ($\text{ME} - \text{MI}$, $n = 50$)}} \\
+$1/f$ lateralization ($\text{Contra} - \text{Ipsi}$) & 50 & S1 & $+0.042$ & $[-0.007,\ +0.091]$ & $+0.243$ & $+1.719$ ($0.0919$) & $0.1011$ \\
+$1/f$ lateralization ($\text{Contra} - \text{Ipsi}$) & 50 & M1 & $+0.042$ & $[-0.003,\ +0.088]$ & $+0.263$ & $+1.860$ ($0.0689$) & $0.0693$ \\
+$1/f$ lateralization ($\text{Contra} - \text{Ipsi}$) & 50 & C3/C4 CSD & $+0.047$ & $[+0.010,\ +0.083]$ & $+0.366$ & $+2.587$ ($0.0127$) & $0.0255$ \\
+Periodic mu lateralization ($\log_{10}$) & 50 & S1 & $+0.021$ & $[+0.001,\ +0.041]$ & $+0.295$ & $+2.087$ ($0.0422$) & $0.0530$ \\
+Periodic mu lateralization ($\log_{10}$) & 50 & M1 & $+0.037$ & $[+0.015,\ +0.060]$ & $+0.464$ & $+3.283$ ($0.0019$) & $0.0024$ \\
+Periodic mu lateralization ($\log_{10}$) & 50 & C3/C4 CSD & $+0.028$ & $[+0.006,\ +0.051]$ & $+0.355$ & $+2.510$ ($0.0154$) & $0.0166$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[ht!]
+\centering
+\caption{\textbf{Odd--even split-half internal reliability across all three cohorts.} Task trials were split into alternating odd and even epochs within each hand; in Cho2017 (Strict, $n = 50$ participants meeting the $\ge 20$ clean MI trials/hand criterion), imagery split-half metrics used all EMG-passing ($\le 1.5\times$) MI trials per participant. Standalone eyes-open resting recordings (\texttt{R01} in EEGBCI; standalone rest in Cho2017) were segmented into non-overlapping 2.0~s windows before odd--even splitting. Pearson half correlations ($r_{\text{half}}$), Spearman--Brown-corrected reliability ($r_{\text{SB}}$) with Fisher-$z$-transformed 95\% confidence intervals, and Spearman rank reliability ($\rho_{\text{SB}}$) are reported; where $r_{\text{half}}$ was near zero or negative, reliability confidence intervals are omitted as `--'. Across cohorts, unilateral ME S1 $1/f$ exponents were highly reliable ($r_{\text{SB}} = 0.908\text{--}0.978$), while contralateral and ipsilateral S1 exponents covaried tightly ($r = 0.975$ in EEGBCI, $0.958$ in Chang2025, $0.941$ in Cho2017), explaining the low between-subject rank stability of the $\text{Contra} - \text{Ipsi}$ $1/f$ difference score. Attenuation factors and disattenuated trait correlations for standalone resting M1 mu predicting MI M1 mu lateralization were $0.833$ and $r_{\text{disatt}} = -0.694$ in EEGBCI, and $0.939$ and $r_{\text{disatt}} = -0.611$ in Cho2017.}
+\label{tab:split_half}
+\scriptsize
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Cohort & Measure & $n$ & $r_{\text{half}}$ & $r_{\text{SB}}$ [95\% CI] & $\rho_{\text{SB}}$ \\
+\midrule
+EEGBCI & \texttt{R01} standalone rest M1 periodic mu & 109 & $+0.929$ & $+0.963$ [$+0.946,\ +0.975$] & $+0.959$ \\
+ & \texttt{R01} standalone rest M1 $1/f$ exponent & 109 & $+0.918$ & $+0.957$ [$+0.938,\ +0.971$] & $+0.948$ \\
+ & Interleaved MI-run T0 rest M1 periodic mu & 109 & $+0.964$ & $+0.981$ [$+0.973,\ +0.987$] & $+0.970$ \\
+ & MI M1 periodic mu lateralization & 109 & $+0.563$ & $+0.721$ [$+0.591,\ +0.809$] & $+0.647$ \\
+ & MI M1 ipsilateral / contralateral mu & 109 & $+0.950$ / $+0.948$ & $+0.974$ / $+0.973$ & $+0.965$ / $+0.966$ \\
+ & MI SMA/SFG periodic mu lateralization & 109 & $+0.176$ & $+0.299$ [$-0.025,\ +0.521$] & $+0.122$ \\
+ & ME M1 periodic mu lateralization & 109 & $+0.316$ & $+0.480$ [$+0.240,\ +0.645$] & $+0.311$ \\
+ & ME S1 / M1 $1/f$ lateralization & 109 & $+0.043$ / $-0.139$ & $+0.083$ / $-0.324$ (--) & $+0.149$ / $-0.264$ \\
+ & ME S1 contralateral / ipsilateral $1/f$ & 109 & $+0.948$ / $+0.934$ & $+0.974$ / $+0.966$ & $+0.968$ / $+0.959$ \\
+ & $2 \times 2$ Crossover S1 / M1 & 109 & $+0.360$ / $+0.301$ & $+0.530$ / $+0.463$ & $+0.391$ / $+0.357$ \\
+\addlinespace[2pt]
+Chang2025 & MI M1 periodic mu lateralization & 28 & $+0.562$ & $+0.720$ [$+0.386,\ +0.872$] & $+0.641$ \\
+ & MI SMA/SFG periodic mu lateralization & 28 & $+0.213$ & $+0.351$ [$-0.421,\ +0.704$] & $+0.279$ \\
+ & ME S1 / M1 $1/f$ lateralization & 28 & $-0.091$ / $+0.006$ & $-0.201$ / $+0.012$ (--) & $-0.394$ / $-0.339$ \\
+ & ME S1 contralateral / ipsilateral $1/f$ & 28 & $+0.831$ / $+0.956$ & $+0.908$ / $+0.978$ & $+0.895$ / $+0.966$ \\
+ & $2 \times 2$ Crossover S1 / M1 & 28 & $-0.096$ / $+0.541$ & $-0.212$ / $+0.702$ & $-0.001$ / $+0.586$ \\
+\addlinespace[2pt]
+Cho2017 (All) & Standalone rest M1 periodic mu & 52 & $+0.950$ & $+0.974$ [$+0.955,\ +0.985$] & $+0.954$ \\
+ & Standalone rest M1 $1/f$ exponent & 52 & $+0.697$ & $+0.822$ [$+0.688,\ +0.898$] & $+0.924$ \\
+ & MI M1 periodic mu lateralization & 52 & $+0.826$ & $+0.904$ [$+0.833,\ +0.945$] & $+0.838$ \\
+ & MI M1 ipsilateral periodic mu & 52 & $+0.981$ & $+0.990$ [$+0.983,\ +0.994$] & $+0.983$ \\
+ & ME S1 / M1 $1/f$ lateralization & 52 & $+0.053$ / $+0.154$ & $+0.101$ / $+0.267$ (--) & $-0.058$ / $+0.221$ \\
+ & ME S1 contralateral / ipsilateral $1/f$ & 52 & $+0.890$ / $+0.881$ & $+0.942$ / $+0.937$ & $+0.939$ / $+0.933$ \\
+ & $2 \times 2$ Crossover S1 / M1 & 52 & $+0.415$ / $+0.408$ & $+0.587$ / $+0.580$ & $+0.593$ / $+0.588$ \\
+\addlinespace[2pt]
+Cho2017 (Strict) & Standalone rest M1 periodic mu & 50 & $+0.950$ & $+0.974$ [$+0.954,\ +0.985$] & $+0.956$ \\
+ & MI (EMG $\le 1.5\times$) M1 mu lateralization & 50 & $+0.858$ & $+0.924$ [$+0.865,\ +0.957$] & $+0.865$ \\
+ & MI (EMG $\le 1.5\times$) M1 ipsilateral mu & 50 & $+0.987$ & $+0.993$ [$+0.988,\ +0.996$] & $+0.990$ \\
+ & $2 \times 2$ Crossover S1 / M1 (EMG $\le 1.5\times$) & 50 & $+0.406$ / $+0.428$ & $+0.577$ / $+0.599$ & $+0.601$ / $+0.618$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[ht!]
+\centering
+\caption{\textbf{Automated bad-channel interpolation and extended-Infomax ICA/ICLabel sensitivity control across both primary cohorts ($N = 137$).} Per-run automated bad-channel detection and spherical-spline interpolation preceded joint participant-level extended-Infomax ICA ($\min(30,\ \text{rank}-1)$ components) and automated \texttt{mne-icalabel} classification. \textbf{Full ICLabel} rejected eye blink, muscle artifact, heart beat, line noise, and channel noise components with probability $\ge 0.80$ (mean $5.96$ ICs/participant; eight-cell QC retention rose from $102/137$ to $111/137$, median $R^2 = 0.942$). \textbf{Ocular-only ICLabel} rejected eye blink components with probability $\ge 0.80$ (mean $2.70$ ICs/participant). Interaction $p_{\text{FDR}}$ uses the nine-test BH-FDR family (Table~1); single-metric $p_{\text{FDR}}$ uses the six-ROI BH-FDR family. Exported participant-level CSVs appear in \texttt{phase5\_ica\_eegbci.csv} and \texttt{phase5\_ica\_chang2025.csv}.}
+\label{tab:ica_sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{\textbf{Full ICLabel (All Artifacts $\ge 0.80$)}} & \multicolumn{2}{c}{\textbf{Ocular-Only ICLabel (Eye $\ge 0.80$)}} \\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Contrast / Metric & Cohort & $n$ & Diff / $r$ [95\% CI] ($d_z$) & $p_t$ ($p_{\text{FDR}}$) / $p_w$ & Diff / $r$ [95\% CI] ($d_z$) & $p_t$ ($p_{\text{FDR}}$) / $p_w$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{$2 \times 2$ Task $\times$ Metric Crossover Interaction ($\Delta z(\text{Lat}_{\chi}) - \Delta z(-\text{Lat}_{\mu})$, 9-test BH-FDR)}} \\
+S1 Crossover ($z$) & Combined & 137 & $+0.640$ [$+0.327,\ +0.953$] ($+0.345$) & $8.93{\times}10^{-5}$ ($8.04{\times}10^{-4}$) / $6.64{\times}10^{-5}$ & $+0.625$ [$+0.324,\ +0.925$] ($+0.351$) & $6.81{\times}10^{-5}$ ($3.06{\times}10^{-4}$) / $2.63{\times}10^{-5}$ \\
+S1 Crossover ($z$) & EEGBCI & 109 & $+0.525$ [$+0.171,\ +0.879$] ($+0.281$) & $0.0040$ ($0.0061$) / $0.0045$ & $+0.511$ [$+0.166,\ +0.856$] ($+0.281$) & $0.0040$ ($0.0073$) / $0.0035$ \\
+S1 Crossover ($z$) & Chang2025 & 28 & $+1.332$ [$+0.666,\ +1.998$] ($+0.776$) & $3.34{\times}10^{-4}$ ($0.0014$) / $7.92{\times}10^{-4}$ & $+1.273$ [$+0.721,\ +1.826$] ($+0.894$) & $6.31{\times}10^{-5}$ ($3.06{\times}10^{-4}$) / $1.06{\times}10^{-4}$ \\
+M1 Crossover ($z$) & Combined & 137 & $+0.548$ [$+0.246,\ +0.851$] ($+0.306$) & $4.73{\times}10^{-4}$ ($0.0014$) / $4.60{\times}10^{-4}$ & $+0.562$ [$+0.279,\ +0.846$] ($+0.335$) & $1.40{\times}10^{-4}$ ($3.95{\times}10^{-4}$) / $3.00{\times}10^{-5}$ \\
+M1 Crossover ($z$) & EEGBCI & 109 & $+0.431$ [$+0.088,\ +0.774$] ($+0.239$) & $0.0143$ ($0.0154$) / $0.0424$ & $+0.464$ [$+0.135,\ +0.794$] ($+0.268$) & $0.0062$ ($0.0092$) / $0.0040$ \\
+M1 Crossover ($z$) & Chang2025 & 28 & $+1.120$ [$+0.471,\ +1.770$] ($+0.669$) & $0.0015$ ($0.0033$) / $1.53{\times}10^{-4}$ & $+1.047$ [$+0.553,\ +1.541$] ($+0.822$) & $1.76{\times}10^{-4}$ ($3.95{\times}10^{-4}$) / $1.20{\times}10^{-4}$ \\
+SMA/SFG Crossover ($z$) & Combined & 137 & $+0.414$ [$+0.151,\ +0.676$] ($+0.266$) & $0.0023$ ($0.0041$) / $0.0014$ & $+0.318$ [$+0.062,\ +0.573$] ($+0.210$) & $0.0154$ ($0.0197$) / $0.0192$ \\
+SMA/SFG Crossover ($z$) & EEGBCI & 109 & $+0.377$ [$+0.073,\ +0.680$] ($+0.236$) & $0.0154$ ($0.0154$) / $0.0122$ & $+0.247$ [$-0.037,\ +0.530$] ($+0.165$) & $0.0873$ ($0.0873$) / $0.0846$ \\
+SMA/SFG Crossover ($z$) & Chang2025 & 28 & $+0.688$ [$+0.192,\ +1.183$] ($+0.538$) & $0.0084$ ($0.0107$) / $0.0146$ & $+0.752$ [$+0.093,\ +1.411$] ($+0.442$) & $0.0269$ ($0.0303$) / $0.0298$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Single-Metric Paired Lateralization Contrasts ($\text{ME} - \text{MI}$, 6-ROI BH-FDR)}} \\
+S1 $1/f$ Lat.\ ($\text{ME} - \text{MI}$) & Combined & 137 & $+0.058$ [$+0.031,\ +0.085$] ($+0.359$) & $4.74{\times}10^{-5}$ ($2.84{\times}10^{-4}$) / $1.12{\times}10^{-5}$ & $+0.061$ [$+0.028,\ +0.095$] ($+0.309$) & $4.17{\times}10^{-4}$ ($0.0025$) / $7.82{\times}10^{-6}$ \\
+M1 $1/f$ Lat.\ ($\text{ME} - \text{MI}$) & Combined & 137 & $+0.033$ [$+0.004,\ +0.063$] ($+0.190$) & $0.0278$ ($0.0556$) / $0.0117$ & $+0.048$ [$+0.015,\ +0.080$] ($+0.250$) & $0.0040$ ($0.0120$) / $6.18{\times}10^{-4}$ \\
+SMA/SFG Mu Lat.\ ($\text{ME} - \text{MI}$) & Combined & 137 & $+0.016$ [$+0.007,\ +0.024$] ($+0.309$) & $4.12{\times}10^{-4}$ ($0.0025$) / $3.94{\times}10^{-4}$ & $+0.012$ [$+0.004,\ +0.020$] ($+0.251$) & $0.0039$ ($0.0234$) / $0.0068$ \\
+M1 Mu Lat.\ ($\text{ME} - \text{MI}$) & Combined & 137 & $+0.017$ [$+0.003,\ +0.031$] ($+0.199$) & $0.0215$ ($0.0646$) / $0.0316$ & $+0.014$ [$-0.000,\ +0.028$] ($+0.164$) & $0.0574$ ($0.1681$) / $0.0765$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{EEGBCI Standalone Rest (\texttt{R01}) Trait Association \& Chang2025 Glove-Driven Aux Checks}} \\
+\texttt{R01} M1 Mu vs.\ MI M1 Mu Lat. & EEGBCI & 109 & $r = -0.545$ [$-0.665,\ -0.397$] & $p = 9.24{\times}10^{-10}$ ($\rho = -0.524$) & $r = -0.589$ [$-0.700,\ -0.451$] & $p = 1.59{\times}10^{-11}$ ($\rho = -0.576$) \\
+\texttt{R01} M1 $1/f$ vs.\ ME M1 $1/f$ Lat. & EEGBCI & 109 & $r = +0.069$ & $p = 0.4743$ & $r = +0.076$ & $p = 0.4309$ \\
+Aux S1 $1/f$ Lat.\ vs.\ 0 & Chang2025 & 28 & $+0.027$ [$-0.021,\ +0.076$] ($+0.218$) & $0.2592$ / $0.1375$ & $+0.035$ [$-0.024,\ +0.095$] ($+0.231$) & $0.2316$ / $0.2016$ \\
+Aux M1 $1/f$ Lat.\ vs.\ 0 & Chang2025 & 28 & $+0.063$ [$+0.018,\ +0.107$] ($+0.548$) & $0.0073$ / $0.0061$ & $+0.040$ [$-0.023,\ +0.103$] ($+0.245$) & $0.2054$ / $0.0774$ \\
+Aux M1 Mu Lat.\ vs.\ 0 & Chang2025 & 28 & $-0.041$ [$-0.061,\ -0.021$] ($-0.779$) & $3.18{\times}10^{-4}$ / $1.53{\times}10^{-4}$ & $-0.031$ [$-0.053,\ -0.009$] ($-0.547$) & $0.0074$ / $0.0071$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

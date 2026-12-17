@@ -1,6 +1,6 @@
 Brain Topography (Springer Nature, Journal ID 10548) Submission Guide
 =====================================================================
-Portal: https://link.springer.com/journal/10548 (Submit manuscript -> SNAPP / Editorial Manager)
+Portal: https://www.editorialmanager.com/btop/ (via https://link.springer.com/journal/10548)
 Publishing Route: Subscription / Traditional Publishing (Hybrid journal -> ZERO APC / Non-OA)
   * IMPORTANT: During the publishing-model step, select Subscription (Traditional) — do NOT select Open Choice / Open Access.
 
@@ -8,15 +8,15 @@ Publishing Route: Subscription / Traditional Publishing (Hybrid journal -> ZERO 
    - Main Manuscript (MS Word, Springer Basic author-date references, double-spaced, continuous line numbers):
        manuscript_brain_topography.docx
        * Page 1: Title Page (Original Paper, ORCID 0000-0003-0982-2206, Affiliation, Running Title)
-       * Page 2: 243-word Abstract (strictly within 150-250 words) + 6 Keywords
+       * Page 2: 248-word Abstract (strictly within 150-250 words) + 6 Keywords
        * Pages 3+: Sections 1-5, Equations 1-4, Table 1, embedded 300 DPI Figures 1-7
        * Back Matter: Acknowledgements, mandatory Springer "Statements and Declarations"
          (Funding, Competing Interests, Author Contributions, Ethics Approval, Consent to
           Participate, Consent for Publication, Data and Code Availability, Use of Generative AI),
-         and 51 Springer Basic (author-date) References.
+         and 53 Springer Basic (author-date) References (including 4 Brain Topography citations).
    - Cover Letter (1 page, addressed to Drs. Christoph M. Michel & Micah M. Murray):
        cover_letter_brain_topography.docx (or copy cover_letter_brain_topography.txt)
-   - Abstract (plain text for portal metadata box, 243 words):
+   - Abstract (plain text for portal metadata box, 248 words):
        abstract_plain_text.txt
    - Standalone High-Resolution Figures (upload as "Figure" if portal requests separate figure files):
        Figure_1.pdf .. Figure_7.pdf  (vector PDFs — preferred by Springer production)

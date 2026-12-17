@@ -21,6 +21,7 @@ Brain Topography are applied cleanly during generation:
 
 import re
 import shutil
+import subprocess
 import unicodedata
 from pathlib import Path
 
@@ -299,9 +300,20 @@ def build_main_package():
         pm.paragraph_format.space_after = Pt(4)
         base.add_formatted_runs(pm, ml, base_size=11)
 
+    p_ack_tp = doc.add_paragraph()
+    p_ack_tp.paragraph_format.line_spacing = 1.3
+    p_ack_tp.paragraph_format.space_before = Pt(14)
+    base.add_formatted_runs(
+        p_ack_tp,
+        r"\textbf{Acknowledgements:} We thank the contributors of the PhysioNet EEG Motor Movement/Imagery Dataset "
+        r"(NIH/NIBIB grants EB006356, EB00856), the Chang2025 Multi-Paradigm Rehabilitation EEG Dataset, and the "
+        r"Cho2017 EEG–EMG Motor Imagery Dataset for making these recordings publicly available.",
+        base_size=10.5,
+    )
+
     p_tp_decl = doc.add_paragraph()
     p_tp_decl.paragraph_format.line_spacing = 1.3
-    p_tp_decl.paragraph_format.space_before = Pt(16)
+    p_tp_decl.paragraph_format.space_before = Pt(10)
     base.add_formatted_runs(
         p_tp_decl,
         r"\textbf{Declarations Summary:} \textbf{Funding:} No funding was received for conducting this study. "
@@ -472,18 +484,6 @@ def build_main_package():
     if pos < len(body):
         emit_prose_chunk(body[pos:])
 
-    # ---- ACKNOWLEDGEMENTS ----
-    base.add_apa_heading(doc, "Acknowledgements", level=1)
-    p_ack = doc.add_paragraph()
-    p_ack.paragraph_format.line_spacing = 1.5
-    base.add_formatted_runs(
-        p_ack,
-        "We thank the contributors of the PhysioNet EEG Motor Movement/Imagery Dataset (NIH/NIBIB grants EB006356, EB00856), "
-        "the Chang2025 Multi-Paradigm Rehabilitation EEG Dataset, and the Cho2017 EEG–EMG Motor Imagery Dataset for making "
-        "these recordings publicly available.",
-        base_size=11.5,
-    )
-
     # ---- MANDATORY SPRINGER STATEMENTS AND DECLARATIONS ----
     base.add_apa_heading(doc, "Statements and Declarations", level=1)
     declarations = [
@@ -526,12 +526,13 @@ def build_main_package():
         ),
         (
             "Use of Generative AI and AI-Assisted Technologies",
-            "As disclosed in Section 2.7, Google Gemini and OpenAI ChatGPT were used for English language editing, "
-            "formatting, code verification assistance, and initial schematic layout composition for Figs. 1 and 7. "
-            "All empirical analyses were executed and verified locally by the authors, and all empirical data figures "
-            "(Figs. 2–6 and Supplementary Figs. S1–S2) were generated programmatically from EEG analysis scripts "
-            "without AI image generation. The authors reviewed and edited all assisted outputs and take full "
-            "responsibility for the integrity and content of the manuscript.",
+            "Google Gemini and OpenAI ChatGPT were used solely for English language editing, formatting, "
+            "code verification assistance, and initial conceptual layout planning. All empirical analyses "
+            "were executed and verified locally by the authors, all empirical data figures (Figs. 2–6 and "
+            "Supplementary Figs. S1–S2) were generated programmatically from EEG analysis scripts, and "
+            "both schematic figures (Figs. 1 and 7) were manually constructed by the authors as editable "
+            "PowerPoint vector graphics with no generative AI pixel imagery. The authors reviewed and "
+            "edited all assisted text and take full responsibility for the integrity and content of the manuscript.",
         ),
     ]
     for d_head, d_body in declarations:
@@ -606,10 +607,11 @@ def build_supplementary_package(bib, label_map):
     p_t = sdoc.add_paragraph()
     p_t.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_t.add_run(
-        "Journal: Brain Topography (Springer)\n"
+        "Journal: Brain Topography (Springer Nature)\n"
         "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery\n"
-        "Hongjie Chen, Fang Duan (Corresponding author: nkfetsh@gmail.com)\n"
-        "Supplementary Figures S1–S2, Supplementary Tables S1–S6, and Supplementary Note"
+        "Hongjie Chen, Fang Duan | College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China\n"
+        "Corresponding author: Fang Duan (nkfetsh@gmail.com)\n"
+        "Supplementary Figs. S1–S2, Supplementary Tables S1–S6, and Supplementary Note"
     ).font.size = Pt(10.5)
 
     fig_s1_png = OUT / "_tmp_figS1.png"
@@ -749,7 +751,41 @@ def build_supplementary_package(bib, label_map):
     sdoc.save(str(supp_docx))
     fig_s1_png.unlink(missing_ok=True)
     fig_s2_png.unlink(missing_ok=True)
-    shutil.copy2(ROOT / "supplementary_materials.pdf", OUT / "supplementary_information_brain_topography.pdf")
+
+    # Compile Springer-aligned Supplementary Information PDF
+    bt_supp_tex = supp_tex
+    bt_supp_tex = bt_supp_tex.replace(
+        r"{\Large\bfseries Supplementary Material}\\[4pt]",
+        r"{\Large\bfseries Supplementary Information}\\[3pt]"
+        + "\n"
+        + r"{\normalsize\textit{Brain Topography} (Springer Nature)}\\[3pt]",
+    )
+    bt_supp_tex = bt_supp_tex.replace(
+        r"{\normalsize Hongjie Chen, Fang Duan}\\[3pt]",
+        r"{\normalsize Hongjie Chen, Fang Duan --- College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China (Corresponding author: nkfetsh@gmail.com)}\\[3pt]",
+    )
+    bt_supp_tex = bt_supp_tex.replace("Supplementary Figures~S1--S2", "Supplementary Figs.~S1--S2")
+    bt_supp_tex = bt_supp_tex.replace("Supplementary Figure~", "Supplementary Fig.~")
+    bt_supp_tex = bt_supp_tex.replace("Figure~", "Fig.~")
+    bt_supp_tex = bt_supp_tex.replace("Figures~", "Figs.~")
+    bt_supp_tex_path = OUT / "_source" / "supplementary_information_brain_topography.tex"
+    bt_supp_tex_path.write_text(bt_supp_tex, encoding="utf-8")
+    tmp_tex = ROOT / "_tmp_bt_supp.tex"
+    tmp_tex.write_text(bt_supp_tex, encoding="utf-8")
+    try:
+        for _ in range(2):
+            subprocess.run(
+                ["pdflatex", "-interaction=nonstopmode", tmp_tex.name],
+                cwd=str(ROOT),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=True,
+            )
+        shutil.copy2(ROOT / "_tmp_bt_supp.pdf", OUT / "supplementary_information_brain_topography.pdf")
+    finally:
+        for ext in (".tex", ".pdf", ".aux", ".log", ".out"):
+            (ROOT / f"_tmp_bt_supp{ext}").unlink(missing_ok=True)
+
     shutil.copy2(ROOT / "supplementary_table_s1.csv", OUT / "Supplementary_Table_S1.csv")
     shutil.copy2(
         ROOT / "phase5_split_half_reliability.csv",
@@ -795,16 +831,17 @@ def build_cover_letter_and_guide(abs_words: int):
             "execution and greater periodic mu lateralization during imagery. Rest-to-task decompositions "
             "in EEGBCI explain why imagery yields larger mu asymmetry despite weaker contralateral "
             "suppression: execution suppresses M1 mu bilaterally, whereas imagery preserves ipsilateral "
-            "mu closer to rest. Across Chang2025 rehabilitation paradigms, robotic assistance showed "
-            "higher contralateral than ipsilateral S1 1/f slopes, whereas mirror therapy shifted 1/f "
-            "asymmetry to lateral occipital cortex relative to the reflected target."
+            "mu closer to rest. Across Chang2025 rehabilitation paradigms, robotic assistance showed steeper "
+            "contralateral than ipsilateral S1 1/f slopes in the primary branch (sensitive to artifact controls "
+            "in \\emph{n} = 28), whereas mirror therapy shifted 1/f asymmetry to lateral occipital cortex "
+            "relative to the reflected target."
         ),
         (
             "• \\textbf{Spatial, muscular, and ICA controls:} Exact cross-talk function (CTF) resolution "
-            "modeling, leakage-ceiling and Monte Carlo spectral-fitting simulations, evoked-response "
+            "modeling, leakage-ceiling and Monte Carlo spectral-fitting simulations, de-skewed evoked-response "
             "subtraction, zero-lag orthogonalization, and an automated bad-channel interpolation plus "
-            "extended-Infomax ICA/ICLabel branch (preserving all nine S1/M1/SMA crossover cells under FDR "
-            "and raising 8-cell fit-quality retention to 81.0%) confirm robustness; the S1/M1 crossover "
+            "extended-Infomax ICA/ICLabel branch (preserving all nine ME–MI crossover cells under FDR "
+            "and raising 8-cell fit-quality retention to 81.0%) confirm ME–MI robustness; the S1/M1 crossover "
             "also replicated in Cho2017 after forearm-EMG screening and trial matching (\\emph{n} = 50).\n"
             "• \\textbf{Hardware de-skewing for EEG connectivity:} We identify sequential multiplexed "
             "ADC sampling skew in EEGBCI (99.30 µs/ch) that inflates phase-lag connectivity (dwPLI) "
@@ -866,7 +903,7 @@ def build_cover_letter_and_guide(abs_words: int):
 
     guide = f"""Brain Topography (Springer Nature, Journal ID 10548) Submission Guide
 =====================================================================
-Portal: https://link.springer.com/journal/10548 (Submit manuscript -> SNAPP / Editorial Manager)
+Portal: https://www.editorialmanager.com/btop/ (via https://link.springer.com/journal/10548)
 Publishing Route: Subscription / Traditional Publishing (Hybrid journal -> ZERO APC / Non-OA)
   * IMPORTANT: During the publishing-model step, select Subscription (Traditional) — do NOT select Open Choice / Open Access.
 
@@ -879,7 +916,7 @@ Publishing Route: Subscription / Traditional Publishing (Hybrid journal -> ZERO 
        * Back Matter: Acknowledgements, mandatory Springer "Statements and Declarations"
          (Funding, Competing Interests, Author Contributions, Ethics Approval, Consent to
           Participate, Consent for Publication, Data and Code Availability, Use of Generative AI),
-         and 51 Springer Basic (author-date) References.
+         and 53 Springer Basic (author-date) References (including 4 Brain Topography citations).
    - Cover Letter (1 page, addressed to Drs. Christoph M. Michel & Micah M. Murray):
        cover_letter_brain_topography.docx (or copy cover_letter_brain_topography.txt)
    - Abstract (plain text for portal metadata box, {abs_words} words):
