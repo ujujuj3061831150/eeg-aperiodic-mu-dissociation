@@ -887,10 +887,9 @@ def build_cover_letter_and_guide(abs_words: int):
             "Motor Execution From Imagery,\" by Hongjie Chen and Fang Duan for publication in \\emph{Brain Topography}. "
             "Building on \\emph{Brain Topography} studies mapping overlapping motor mu/beta topographies "
             "(McFarland et al. 2000), M1–SMA imagery–execution divergence (Kim et al. 2023), and EEG aperiodic "
-            "reliability (Li et al. 2024), this study tests a purely neurophysiological hypothesis (with no "
-            "single-trial decoding or classifier comparisons): whether overt execution and covert imagery "
-            "dissociate qualitatively once periodic oscillations are separated from broadband 1/f activity in "
-            "cortical source space."
+            "reliability (Li et al. 2024), this study tests a neurophysiological hypothesis: whether overt "
+            "execution and covert imagery dissociate qualitatively once periodic oscillations are separated "
+            "from broadband 1/f activity in cortical source space."
         ),
         (
             "Across three independent human EEG cohorts (\\emph{N} = 189: EEGBCI, \\emph{n} = 109; Chang2025, "
@@ -902,8 +901,7 @@ def build_cover_letter_and_guide(abs_words: int):
             "imagery keeps ipsilateral mu closer to rest. Together, these cohorts separate two cortical operating "
             "regimes: trait-dependent rhythmic mu gating versus baseline-independent, modality-specific broadband "
             "1/f topography. In Chang2025, mirror therapy shifted 1/f asymmetry to lateral occipital cortex, "
-            "whereas robotic assistance showed exploratory S1 1/f steepening sensitive to ICA/ERP "
-            "controls (\\emph{n} = 28)."
+            "whereas robotic assistance showed exploratory S1 1/f steepening (\\emph{n} = 28)."
         ),
         (
             "• \\textbf{Interhemispheric gating and trait stability:} Standalone eyes-open resting M1 mu power "
