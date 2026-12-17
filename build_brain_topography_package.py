@@ -345,7 +345,8 @@ def build_main_package():
     abs_plain = re.sub(r"\s+", " ", abs_plain).strip()
     abs_words = len(abs_plain.split())
     assert 150 <= abs_words <= 250, f"Brain Topography requires 150-250 abstract words, got {abs_words}"
-    (OUT / "abstract_plain_text.txt").write_text(abs_plain + "\n", encoding="utf-8")
+    abs_portal = abs_plain.replace("10−5", "10^-5").replace("pFDR", "p_FDR")
+    (OUT / "abstract_plain_text.txt").write_text(abs_portal + "\n", encoding="utf-8")
 
     # ---- PAGE 3+: MAIN BODY ----
     body_start = tex.index(r"\section{Introduction}")
@@ -840,8 +841,8 @@ def build_cover_letter_and_guide(abs_words: int):
             "• \\textbf{Spatial, muscular, and ICA controls:} Exact cross-talk function (CTF) resolution "
             "modeling, leakage-ceiling and Monte Carlo spectral-fitting simulations, de-skewed evoked-response "
             "subtraction, zero-lag orthogonalization, and an automated bad-channel interpolation plus "
-            "extended-Infomax ICA/ICLabel branch (preserving all nine ME–MI crossover cells under FDR "
-            "and raising 8-cell fit-quality retention to 81.0%) confirm ME–MI robustness; the S1/M1 crossover "
+            "extended-Infomax ICA/ICLabel branch (preserving all nine ME–MI crossover cells under full ICLabel "
+            "FDR and raising 8-cell fit-quality retention to 81.0%) confirm ME–MI robustness; the S1/M1 crossover "
             "also replicated in Cho2017 after forearm-EMG screening and trial matching (\\emph{n} = 50).\n"
             "• \\textbf{Hardware de-skewing for EEG connectivity:} We identify sequential multiplexed "
             "ADC sampling skew in EEGBCI (99.30 µs/ch) that inflates phase-lag connectivity (dwPLI) "
@@ -910,10 +911,10 @@ Publishing Route: Subscription / Traditional Publishing (Hybrid journal -> ZERO 
 1. Files in submission_package_brain_topography/:
    - Main Manuscript (MS Word, Springer Basic author-date references, double-spaced, continuous line numbers):
        manuscript_brain_topography.docx
-       * Page 1: Title Page (Original Paper, ORCID 0000-0003-0982-2206, Affiliation, Running Title)
+       * Page 1: Title Page (Original Paper, ORCID 0000-0003-0982-2206, Affiliation, Running Title, Acknowledgements)
        * Page 2: {abs_words}-word Abstract (strictly within 150-250 words) + 6 Keywords
        * Pages 3+: Sections 1-5, Equations 1-4, Table 1, embedded 300 DPI Figures 1-7
-       * Back Matter: Acknowledgements, mandatory Springer "Statements and Declarations"
+       * Back Matter: mandatory Springer "Statements and Declarations"
          (Funding, Competing Interests, Author Contributions, Ethics Approval, Consent to
           Participate, Consent for Publication, Data and Code Availability, Use of Generative AI),
          and 51 Springer Basic (author-date) References (including 6 Brain Topography citations).
@@ -925,12 +926,13 @@ Publishing Route: Subscription / Traditional Publishing (Hybrid journal -> ZERO 
        Figure_1.pdf .. Figure_7.pdf  (vector PDFs — preferred by Springer production)
        Figure_1.png .. Figure_7.png  (300 DPI PNG backups)
    - Supplementary Information (upload under "Supplementary Information" / ESM):
-       supplementary_information_brain_topography.docx (Word version with Figs S1-S2, Note 1-10, Tables S2-S6)
-       supplementary_information_brain_topography.pdf  (Full 14-page PDF including 89-row Table S1 & ICA Table S6)
+       supplementary_information_brain_topography.pdf  (UPLOAD THIS: complete 14-page SI PDF with Figs S1-S2, Note 1-10, and Tables S1-S6)
        Supplementary_Table_S1.csv                      (Machine-readable full 89-row Table S1)
        Supplementary_Table_S5_Split_Half_Reliability.csv
        phase5_ica_eegbci.csv                           (Automated bad-ch + ICLabel ICA EEGBCI sensitivity CSV)
        phase5_ica_chang2025.csv                        (Automated bad-ch + ICLabel ICA Chang2025 sensitivity CSV)
+       * Local backup only (DO NOT upload alongside the PDF to avoid duplicate/mismatched SI files):
+         supplementary_information_brain_topography.docx
 
    - NOTE: Do NOT upload the `_source/` subfolder; it holds the local editable LaTeX source
      (`manuscript_brain_topography.tex`) used to generate the Word submission files cleanly.
