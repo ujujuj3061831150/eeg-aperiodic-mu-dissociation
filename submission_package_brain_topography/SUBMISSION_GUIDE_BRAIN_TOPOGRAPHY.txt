@@ -5,16 +5,16 @@ Publishing Route: Subscription / Traditional Publishing (Hybrid journal -> ZERO 
   * IMPORTANT: During the publishing-model step, select Subscription (Traditional) — do NOT select Open Choice / Open Access.
 
 1. Files in submission_package_brain_topography/:
-   - Main Manuscript (MS Word, Springer Basic author-date references, double-spaced, continuous line numbers):
+   - Main Manuscript (Native Springer Word, plain Times New Roman 11 pt, 1.5 spacing, bottom page numbers, continuous line numbers, NO APA running head):
        manuscript_brain_topography.docx
-       * Page 1: Title Page (Original Paper, ORCID 0000-0003-0982-2206, Affiliation, Running Title, Acknowledgements)
+       * Page 1: Title Page (Original Article, Authors, Affiliation, ORCID 0000-0003-0982-2206, Acknowledgments)
        * Page 2: 247-word Abstract (strictly within 150-250 words) + 6 Keywords
-       * Pages 3+: Sections 1-5, Equations 1-4, Table 1, embedded 300 DPI Figures 1-7
+       * Pages 3+: Sections 1-5 (with Methods 2.7 LLM note), Equations 1-4, Table 1, embedded 300 DPI Figs. 1-7
        * Back Matter: mandatory Springer "Statements and Declarations"
          (Funding, Competing Interests, Author Contributions, Ethics Approval, Consent to
-          Participate, Consent for Publication, Data and Code Availability, Use of Generative AI),
+          Participate, Consent for Publication, Data and Code Availability),
          and 51 Springer Basic (author-date) References (including 6 Brain Topography citations).
-   - Cover Letter (1 page, addressed to Drs. Christoph M. Michel & Micah M. Murray):
+   - Cover Letter (1 page, addressed solely to Micah M. Murray, PhD under Cognitive Neuroscience track):
        cover_letter_brain_topography.docx (or copy cover_letter_brain_topography.txt)
    - Abstract (plain text for portal metadata box, 247 words):
        abstract_plain_text.txt

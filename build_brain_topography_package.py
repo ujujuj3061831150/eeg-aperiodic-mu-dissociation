@@ -29,13 +29,93 @@ from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
-from docx.shared import Inches, Pt
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt, RGBColor
 
 import build_psychophysiology_package as base
 
 ROOT = Path(r"e:\mi方向的")
 OUT = ROOT / "submission_package_brain_topography"
 OUT.mkdir(exist_ok=True)
+
+
+# ---------------------------------------------------------------------------
+# 0. Native Springer Nature / Brain Topography Word Styling (Zero APA leftovers)
+# ---------------------------------------------------------------------------
+def configure_springer_doc(doc: Document, line_numbers: bool = False):
+    """Pure Springer Nature Word layout: plain Times New Roman, 1.5 spacing, bottom page numbers, NO APA running head."""
+    sec = doc.sections[0]
+    sec.page_width = Inches(8.27)   # A4 width (210 mm)
+    sec.page_height = Inches(11.69)  # A4 height (297 mm)
+    sec.top_margin = Inches(1.0)
+    sec.bottom_margin = Inches(1.0)
+    sec.left_margin = Inches(1.0)
+    sec.right_margin = Inches(1.0)
+    sec.different_first_page_header_footer = False
+
+    if line_numbers:
+        ln = OxmlElement("w:lnNumType")
+        ln.set(qn("w:countBy"), "1")
+        ln.set(qn("w:start"), "1")
+        ln.set(qn("w:restart"), "continuous")
+        sec._sectPr.append(ln)
+
+    # Normal style: plain Times New Roman 11 pt, 1.5 line spacing (clean Springer manuscript style)
+    normal = doc.styles["Normal"]
+    normal.font.name = "Times New Roman"
+    normal.font.size = Pt(11)
+    normal.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+    normal.paragraph_format.line_spacing = 1.5
+    normal.paragraph_format.space_before = Pt(0)
+    normal.paragraph_format.space_after = Pt(4)
+
+    # Clear header completely (no APA running head)
+    hdr = sec.header
+    hdr.is_linked_to_previous = False
+    hdr.paragraphs[0].text = ""
+
+    # Simple automatic centered page number in footer
+    ftr = sec.footer
+    ftr.is_linked_to_previous = False
+    fp = ftr.paragraphs[0]
+    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    fp.paragraph_format.space_after = Pt(0)
+    r_fld = fp.add_run()
+    r_fld.font.name = "Times New Roman"
+    r_fld.font.size = Pt(10)
+    for tag, txt in [("begin", None), (None, " PAGE "), ("separate", None), ("end", None)]:
+        if tag:
+            el = OxmlElement("w:fldChar")
+            el.set(qn("w:fldCharType"), tag)
+            r_fld._r.append(el)
+        else:
+            el = OxmlElement("w:instrText")
+            el.set(qn("xml:space"), "preserve")
+            el.text = txt
+            r_fld._r.append(el)
+
+
+def add_springer_heading(doc: Document, text: str, level: int = 1):
+    """Left-aligned Springer Nature numbered section/subsection heading."""
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p.paragraph_format.keep_with_next = True
+    p.paragraph_format.first_line_indent = Inches(0)
+    p.paragraph_format.line_spacing = 1.25
+    if level == 1:
+        p.paragraph_format.space_before = Pt(14)
+        p.paragraph_format.space_after = Pt(6)
+        size = 13
+    else:
+        p.paragraph_format.space_before = Pt(10)
+        p.paragraph_format.space_after = Pt(4)
+        size = 11.5
+    r = p.add_run(text)
+    r.bold = True
+    r.font.name = "Times New Roman"
+    r.font.size = Pt(size)
+    r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+    return p
 
 
 # ---------------------------------------------------------------------------
@@ -244,20 +324,20 @@ def build_main_package():
         doc,
         "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery",
     )
-    base.configure_apa_doc(doc, "SPECTRAL DISSOCIATION OF EXECUTION AND IMAGERY", line_numbers=True)
+    configure_springer_doc(doc, line_numbers=True)
 
-    # ---- PAGE 1: SPRINGER BRAIN TOPOGRAPHY TITLE PAGE ----
+    # ---- PAGE 1: NATIVE SPRINGER BRAIN TOPOGRAPHY TITLE PAGE ----
     p_type = doc.add_paragraph()
     p_type.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p_type.paragraph_format.line_spacing = 1.2
-    p_type.paragraph_format.space_after = Pt(12)
-    base.add_formatted_runs(p_type, r"\textbf{Article Type:} Original Paper", base_size=11)
+    p_type.paragraph_format.space_after = Pt(14)
+    base.add_formatted_runs(p_type, r"\textbf{Article Type:} Original Article", base_size=10.5)
 
     p_title = doc.add_paragraph()
-    p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_title.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p_title.paragraph_format.line_spacing = 1.25
-    p_title.paragraph_format.space_before = Pt(18)
-    p_title.paragraph_format.space_after = Pt(12)
+    p_title.paragraph_format.space_before = Pt(6)
+    p_title.paragraph_format.space_after = Pt(14)
     r = p_title.add_run(
         "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery"
     )
@@ -266,79 +346,70 @@ def build_main_package():
     r.font.size = Pt(15)
 
     p_auth = doc.add_paragraph()
-    p_auth.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_auth.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p_auth.paragraph_format.line_spacing = 1.25
     p_auth.paragraph_format.space_after = Pt(6)
-    p_auth.add_run("Hongjie Chen").font.size = Pt(12)
+    r_a1 = p_auth.add_run("Hongjie Chen")
+    r_a1.font.size = Pt(11.5)
     r_s1 = p_auth.add_run("1")
     r_s1.font.superscript = True
-    p_auth.add_run(", Fang Duan").font.size = Pt(12)
+    r_a2 = p_auth.add_run(", Fang Duan")
+    r_a2.font.size = Pt(11.5)
     r_s2 = p_auth.add_run("1*")
     r_s2.font.superscript = True
 
     p_aff = doc.add_paragraph()
-    p_aff.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_aff.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p_aff.paragraph_format.line_spacing = 1.25
-    p_aff.paragraph_format.space_after = Pt(18)
+    p_aff.paragraph_format.space_after = Pt(14)
     r_sup = p_aff.add_run("1")
     r_sup.font.superscript = True
-    p_aff.add_run(
+    r_af = p_aff.add_run(
         "College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China"
     )
+    r_af.font.size = Pt(10.5)
 
     meta_lines = [
         r"\textbf{*Corresponding author:} Fang Duan (ORCID: 0000-0003-0982-2206)",
         r"College of Information Science and Engineering, Huaqiao University, No. 668 Jimei Avenue, Xiamen 361021, Fujian, China",
         r"Email: nkfetsh@gmail.com",
         r"\textbf{Co-author:} Hongjie Chen (Email: chenhj976@gmail.com)",
-        r"\textbf{Running Title:} Spectral Dissociation of Execution and Imagery",
     ]
     for ml in meta_lines:
         pm = doc.add_paragraph()
         pm.alignment = WD_ALIGN_PARAGRAPH.LEFT
-        pm.paragraph_format.line_spacing = 1.35
-        pm.paragraph_format.space_after = Pt(4)
-        base.add_formatted_runs(pm, ml, base_size=11)
+        pm.paragraph_format.line_spacing = 1.3
+        pm.paragraph_format.space_after = Pt(3)
+        base.add_formatted_runs(pm, ml, base_size=10.5)
 
     p_ack_tp = doc.add_paragraph()
-    p_ack_tp.paragraph_format.line_spacing = 1.3
+    p_ack_tp.paragraph_format.line_spacing = 1.35
     p_ack_tp.paragraph_format.space_before = Pt(14)
     base.add_formatted_runs(
         p_ack_tp,
-        r"\textbf{Acknowledgements:} We thank the contributors of the PhysioNet EEG Motor Movement/Imagery Dataset "
-        r"(NIH/NIBIB grants EB006356, EB00856), the Chang2025 Multi-Paradigm Rehabilitation EEG Dataset, and the "
-        r"Cho2017 EEG–EMG Motor Imagery Dataset for making these recordings publicly available.",
-        base_size=10.5,
-    )
-
-    p_tp_decl = doc.add_paragraph()
-    p_tp_decl.paragraph_format.line_spacing = 1.3
-    p_tp_decl.paragraph_format.space_before = Pt(10)
-    base.add_formatted_runs(
-        p_tp_decl,
-        r"\textbf{Declarations Summary:} \textbf{Funding:} No funding was received for conducting this study. "
-        r"\textbf{Competing Interests:} The authors have no relevant financial or non-financial interests to disclose. "
-        r"\textbf{Data and Code Availability:} All analyzed EEG cohorts are publicly archived (PhysioNet EEGBCI, Chang2025, Cho2017); "
-        r"reproducible analysis code and derived participant-level tables are available at "
-        r"https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation. Full Statements and Declarations appear prior to References.",
+        r"\textbf{Acknowledgments:} We thank the contributors of the PhysioNet EEG Motor Movement/Imagery Dataset "
+        r"(National Institutes of Health / National Institute of Biomedical Imaging and Bioengineering grants EB006356 "
+        r"and EB00856), the Chang2025 Multi-Paradigm Rehabilitation EEG Dataset, and the Cho2017 EEG–EMG Motor Imagery "
+        r"Dataset for making these recordings publicly available.",
         base_size=10.5,
     )
 
     # ---- PAGE 2: ABSTRACT (150-250 WORDS) + 6 KEYWORDS ----
-    p_abs_h = base.add_apa_heading(doc, "Abstract", level=1)
+    p_abs_h = add_springer_heading(doc, "Abstract", level=1)
     p_abs_h.paragraph_format.page_break_before = True
     abs_raw = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, re.S).group(1).strip()
     abs_clean = resolve_refs_and_cites_springer(abs_raw, bib, label_map, used_keys)
     p_abs = doc.add_paragraph()
-    base.add_formatted_runs(p_abs, abs_clean, base_size=12)
+    p_abs.paragraph_format.line_spacing = 1.5
+    base.add_formatted_runs(p_abs, abs_clean, base_size=11)
 
     p_kw = doc.add_paragraph()
     p_kw.paragraph_format.line_spacing = 1.5
-    p_kw.paragraph_format.space_before = Pt(12)
+    p_kw.paragraph_format.space_before = Pt(10)
     base.add_formatted_runs(
         p_kw,
         r"\textbf{Keywords:} EEG source imaging; Spectral parameterization; Sensorimotor topography; Motor imagery; Motor execution; Aperiodic 1/f activity",
-        base_size=11.5,
+        base_size=10.5,
     )
 
     abs_plain = "".join(t for t, *_ in base.tokenize_latex_runs(abs_clean))
@@ -378,8 +449,9 @@ def build_main_package():
                 continue
             para_res = resolve_refs_and_cites_springer(para, bib, label_map, used_keys)
             p = doc.add_paragraph()
-            p.paragraph_format.first_line_indent = Inches(0.3)
-            base.add_formatted_runs(p, para_res, base_size=12)
+            p.paragraph_format.line_spacing = 1.5
+            p.paragraph_format.space_after = Pt(5)
+            base.add_formatted_runs(p, para_res, base_size=11)
 
     for m in token_re.finditer(body):
         if m.start() > pos:
@@ -390,14 +462,14 @@ def build_main_package():
             sub_num = 0
             title = re.match(r"\\section\{(.+)\}", blk).group(1)
             title = resolve_refs_and_cites_springer(title, bib, label_map, used_keys)
-            h_sec = base.add_apa_heading(doc, f"{sec_num}. {title}", level=1)
+            h_sec = add_springer_heading(doc, f"{sec_num} {title}", level=1)
             if sec_num == 1:
                 h_sec.paragraph_format.page_break_before = True
         elif blk.startswith(r"\subsection{"):
             sub_num += 1
             title = re.match(r"\\subsection\{(.+)\}", blk).group(1)
             title = resolve_refs_and_cites_springer(title, bib, label_map, used_keys)
-            base.add_apa_heading(doc, f"{sec_num}.{sub_num} {title}", level=2)
+            add_springer_heading(doc, f"{sec_num}.{sub_num} {title}", level=2)
         elif blk.startswith(r"\begin{equation}"):
             lbl_m = re.search(r"\\label\{([^}]+)\}", blk)
             eq_num = label_map[lbl_m.group(1)] if lbl_m else "?"
@@ -486,7 +558,7 @@ def build_main_package():
         emit_prose_chunk(body[pos:])
 
     # ---- MANDATORY SPRINGER STATEMENTS AND DECLARATIONS ----
-    base.add_apa_heading(doc, "Statements and Declarations", level=1)
+    add_springer_heading(doc, "Statements and Declarations", level=1)
     declarations = [
         (
             "Funding",
@@ -525,25 +597,15 @@ def build_main_package():
             "statistics, tables, and figures are publicly archived at "
             "https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation.",
         ),
-        (
-            "Use of Generative AI and AI-Assisted Technologies",
-            "Google Gemini and OpenAI ChatGPT were used solely for English language editing, formatting, "
-            "code verification assistance, and initial conceptual layout planning. All empirical analyses "
-            "were executed and verified locally by the authors, all empirical data figures (Figs. 2–6 and "
-            "Supplementary Figs. S1–S2) were generated programmatically from EEG analysis scripts, and "
-            "both schematic figures (Figs. 1 and 7) were manually constructed by the authors as editable "
-            "PowerPoint vector graphics with no generative AI pixel imagery. The authors reviewed and "
-            "edited all assisted text and take full responsibility for the integrity and content of the manuscript.",
-        ),
     ]
     for d_head, d_body in declarations:
         pd = doc.add_paragraph()
-        pd.paragraph_format.line_spacing = 1.5
+        pd.paragraph_format.line_spacing = 1.4
         pd.paragraph_format.space_after = Pt(4)
-        base.add_formatted_runs(pd, f"\\textbf{{{d_head}:}} {d_body}", base_size=11)
+        base.add_formatted_runs(pd, f"\\textbf{{{d_head}:}} {d_body}", base_size=10.5)
 
     # ---- REFERENCES (SPRINGER BASIC AUTHOR-DATE) ----
-    h_ref = base.add_apa_heading(doc, "References", level=1)
+    h_ref = add_springer_heading(doc, "References", level=1)
     h_ref.paragraph_format.page_break_before = True
     ref_items = []
     for k in sorted(used_keys):
@@ -597,7 +659,7 @@ def build_supplementary_package(bib, label_map):
     base.set_clean_core_properties(
         sdoc, "Supplementary Information: Periodic Mu Gating and Aperiodic 1/f Remodeling"
     )
-    base.configure_apa_doc(sdoc, "SUPPLEMENTARY INFORMATION: BRAIN TOPOGRAPHY")
+    configure_springer_doc(sdoc, line_numbers=False)
 
     p_h = sdoc.add_paragraph()
     p_h.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -626,27 +688,27 @@ def build_supplementary_package(bib, label_map):
         if cm:
             cap_by_lbl[cm.group(2)] = resolve_refs_and_cites_springer(cm.group(1).strip(), bib, label_map, dummy_keys)
 
-    base.add_apa_heading(sdoc, "Supplementary Fig. S1", level=2)
+    add_springer_heading(sdoc, "Supplementary Fig. S1", level=2)
     p = sdoc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.line_spacing = 1.0
     p.paragraph_format.keep_with_next = True
-    p.add_run().add_picture(str(fig_s1_png), width=Inches(6.3))
+    p.add_run().add_picture(str(fig_s1_png), width=Inches(6.2))
     pc = sdoc.add_paragraph()
     pc.paragraph_format.line_spacing = 1.4
     base.add_formatted_runs(pc, r"\textbf{Supplementary Fig. S1} " + cap_by_lbl["fig:adc_validation"], base_size=10)
 
-    base.add_apa_heading(sdoc, "Supplementary Fig. S2", level=2)
+    add_springer_heading(sdoc, "Supplementary Fig. S2", level=2)
     p = sdoc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.line_spacing = 1.0
     p.paragraph_format.keep_with_next = True
-    p.add_run().add_picture(str(fig_s2_png), width=Inches(6.3))
+    p.add_run().add_picture(str(fig_s2_png), width=Inches(6.2))
     pc = sdoc.add_paragraph()
     pc.paragraph_format.line_spacing = 1.4
     base.add_formatted_runs(pc, r"\textbf{Supplementary Fig. S2} " + cap_by_lbl["fig:cho2017_val"], base_size=10)
 
-    base.add_apa_heading(sdoc, "Supplementary Note: Additional Results and Sensitivity Checks", level=2)
+    add_springer_heading(sdoc, "Supplementary Note: Additional Results and Sensitivity Checks", level=2)
     note_m = re.search(
         r"\\textbf\{Supplementary Note: Additional Results and Sensitivity Checks\.\}(.*?)\\clearpage",
         supp_tex,
@@ -662,7 +724,7 @@ def build_supplementary_package(bib, label_map):
             p.paragraph_format.keep_with_next = True
         base.add_formatted_runs(p, resolve_refs_and_cites_springer(para, bib, label_map, dummy_keys), base_size=10)
 
-    base.add_apa_heading(sdoc, "Supplementary Tables S1–S6", level=2)
+    add_springer_heading(sdoc, "Supplementary Tables S1–S6", level=2)
     p_s1 = sdoc.add_paragraph()
     p_s1.paragraph_format.line_spacing = 1.4
     base.add_formatted_runs(
@@ -813,52 +875,56 @@ def build_supplementary_package(bib, label_map):
 def build_cover_letter_and_guide(abs_words: int):
     cl_blocks = [
         "December 17, 2026",
-        "Christoph M. Michel, PhD, and Micah M. Murray, PhD\nEditors-in-Chief, \\emph{Brain Topography}",
-        "Dear Drs. Michel and Murray,",
         (
-            "Please consider our manuscript, \"Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate "
-            "Motor Execution From Imagery,\" by Hongjie Chen and Fang Duan for publication as an Original "
-            "Paper in \\emph{Brain Topography}. An earlier topographical study in \\emph{Brain Topography} "
-            "(McFarland et al. 2000) mapped overlapping sensorimotor mu and beta rhythms across overt "
-            "movement and imagery, while recent work in the journal quantified the reliability of "
-            "aperiodic EEG components (Li et al. 2024). Here we separate periodic and broadband 1/f "
-            "layers in cortical source space to test whether execution and imagery diverge qualitatively."
+            "Micah M. Murray, PhD\n"
+            "Editor-in-Chief (Cognitive Neuroscience), \\emph{Brain Topography}\n"
+            "Functional Electrical Neuroimaging Laboratory, CHUV and University of Lausanne, Switzerland"
+        ),
+        "Dear Dr. Murray,",
+        (
+            "In accordance with the journal's editorial procedure for cognitive neuroscience submissions, please "
+            "consider our Original Article, \"Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate "
+            "Motor Execution From Imagery,\" by Hongjie Chen and Fang Duan for publication in \\emph{Brain Topography}. "
+            "Building on \\emph{Brain Topography} studies mapping overlapping motor mu/beta topographies "
+            "(McFarland et al. 2000), M1–SMA imagery–execution divergence (Kim et al. 2023), and EEG aperiodic "
+            "reliability (Li et al. 2024), this study tests a purely neurophysiological hypothesis (with no "
+            "single-trial decoding or classifier comparisons): whether overt execution and covert imagery "
+            "dissociate qualitatively once periodic oscillations are separated from broadband 1/f activity in "
+            "cortical source space."
         ),
         (
-            "Across three public human EEG cohorts (\\emph{N} = 189: EEGBCI, \\emph{n} = 109; Chang2025, "
-            "\\emph{n} = 28; Cho2017 EEG–EMG, \\emph{N}\u00A0=\u00A052), spherical-spline CSD, eLORETA "
-            "source imaging, and spectral parameterization show a replicable 2 × 2 Task × Metric "
-            "crossover in S1 and M1. Pooled means show greater contralateral 1/f lateralization during "
-            "execution and greater periodic mu lateralization during imagery. Rest-to-task decompositions "
-            "in EEGBCI explain why imagery yields larger mu asymmetry despite weaker contralateral "
-            "suppression: execution suppresses M1 mu bilaterally, whereas imagery preserves ipsilateral "
-            "mu closer to rest. Across Chang2025 rehabilitation paradigms, robotic assistance showed steeper "
-            "contralateral than ipsilateral S1 1/f slopes in the primary branch (sensitive to artifact controls "
-            "in \\emph{n} = 28), whereas mirror therapy shifted 1/f asymmetry to lateral occipital cortex "
-            "relative to the reflected target."
+            "Across three independent human EEG cohorts (\\emph{N} = 189: EEGBCI, \\emph{n} = 109; Chang2025, "
+            "\\emph{n} = 28; Cho2017 EEG–EMG, \\emph{N}\u00A0=\u00A052), eLORETA source imaging and spectral "
+            "parameterization reveal a replicable 2 × 2 Task × Metric crossover in S1 and M1: pooled means show "
+            "greater broadband 1/f lateralization during overt execution and greater periodic mu lateralization "
+            "during covert imagery. Rest-to-task decompositions in EEGBCI explain why imagery yields larger mu "
+            "asymmetry despite weaker contralateral suppression: execution suppresses M1 mu bilaterally, whereas "
+            "imagery preserves ipsilateral mu closer to rest. Across Chang2025 paradigms, robotic assistance "
+            "showed steeper contralateral than ipsilateral S1 1/f slopes in the primary branch (sensitive to "
+            "artifact controls in \\emph{n} = 28), whereas mirror therapy shifted 1/f asymmetry to lateral "
+            "occipital cortex relative to the reflected visual target."
         ),
         (
-            "• \\textbf{Spatial, muscular, and ICA controls:} Exact cross-talk function (CTF) resolution "
-            "modeling, leakage-ceiling and Monte Carlo spectral-fitting simulations, de-skewed evoked-response "
-            "subtraction, zero-lag orthogonalization, and an automated bad-channel interpolation plus "
-            "extended-Infomax ICA/ICLabel branch (preserving all nine ME–MI crossover cells under full ICLabel "
-            "FDR and raising 8-cell fit-quality retention to 81.0%) support ME–MI robustness; the S1/M1 crossover "
-            "also replicated in Cho2017 after forearm-EMG screening and trial matching (\\emph{n} = 50).\n"
-            "• \\textbf{Hardware de-skewing for EEG connectivity:} We identify sequential multiplexed "
-            "ADC sampling skew in EEGBCI (99.30 µs/ch) that inflates phase-lag connectivity (dwPLI) "
-            "and show that Fourier de-skewing brings EEGBCI dwPLI values into the range of "
-            "simultaneously sampled Chang2025 recordings.\n"
-            "• \\textbf{Individual differences and split-half reliability:} Standalone eyes-open resting "
-            "M1 mu power tracked imagery mu lateralization across EEGBCI (\\emph{r} = −0.579) and Cho2017 "
-            "(\\emph{r} = −0.573), supported by high split-half reliability for resting (0.963–0.974) and "
-            "imagery mu (0.720–0.924), whereas crossover-score reliability varied across regions and cohorts."
+            "• \\textbf{Interhemispheric gating and trait stability:} Standalone eyes-open resting M1 mu power "
+            "tracked imagery mu lateralization across EEGBCI (\\emph{r} = −0.579) and Cho2017 (\\emph{r} = −0.573), "
+            "backed by high split-half reliability for resting (0.963–0.974) and imagery mu (0.720–0.924), "
+            "whereas crossover-score reliability varied across regions and cohorts.\n"
+            "• \\textbf{Spatial, muscular, and ICA specificity:} Exact cross-talk function (CTF) leakage ceilings, "
+            "Monte Carlo spectral-fitting controls, de-skewed evoked-response subtraction, zero-lag orthogonalization, "
+            "and automated bad-channel interpolation plus extended-Infomax ICA/ICLabel (preserving all nine ME–MI "
+            "crossover cells under full ICLabel FDR and raising 8-cell QC retention to 81.0%) support ME–MI "
+            "robustness; the S1/M1 crossover also replicated in Cho2017 after forearm-EMG screening and trial "
+            "matching (\\emph{n} = 50).\n"
+            "• \\textbf{Hardware timing safeguard for EEG connectivity:} We identify sequential multiplexed ADC "
+            "skew in EEGBCI (99.30 µs/ch) that inflates phase-lag connectivity (dwPLI) and show that Fourier "
+            "de-skewing brings EEGBCI dwPLI values into the range of simultaneously sampled Chang2025 recordings."
         ),
         (
             "\\textbf{Suggested Reviewers} (independent experts with no co-authorship or institutional conflict):\n"
-            "1. Olaf Hauk, PhD (MRC CBU, University of Cambridge) – EEG/MEG source resolution and CTF spatial leakage.\n"
+            "1. Robert M. Hardwick, PhD (UCLouvain) – Neural dissociation of motor imagery and overt motor execution.\n"
             "2. Thomas Donoghue, PhD (University of Manchester) – Spectral parameterization of periodic and 1/f EEG.\n"
-            "3. Moritz Gerster, PhD (Charité – Universitätsmedizin Berlin / MPI CBS) – Separating oscillations from 1/f slopes.\n"
-            "4. Robert M. Hardwick, PhD (UCLouvain) – Neural overlap and dissociation of motor imagery and execution.\n"
+            "3. Olaf Hauk, PhD (MRC CBU, University of Cambridge) – EEG/MEG source resolution and CTF spatial leakage.\n"
+            "4. Moritz Gerster, PhD (Charité – Universitätsmedizin Berlin / MPI CBS) – Separating oscillations from 1/f slopes.\n"
             "5. Hohyun Cho, PhD (University of Alabama at Birmingham) – Simultaneous EEG–EMG execution and imagery."
         ),
         (
@@ -909,16 +975,16 @@ Publishing Route: Subscription / Traditional Publishing (Hybrid journal -> ZERO 
   * IMPORTANT: During the publishing-model step, select Subscription (Traditional) — do NOT select Open Choice / Open Access.
 
 1. Files in submission_package_brain_topography/:
-   - Main Manuscript (MS Word, Springer Basic author-date references, double-spaced, continuous line numbers):
+   - Main Manuscript (Native Springer Word, plain Times New Roman 11 pt, 1.5 spacing, bottom page numbers, continuous line numbers, NO APA running head):
        manuscript_brain_topography.docx
-       * Page 1: Title Page (Original Paper, ORCID 0000-0003-0982-2206, Affiliation, Running Title, Acknowledgements)
+       * Page 1: Title Page (Original Article, Authors, Affiliation, ORCID 0000-0003-0982-2206, Acknowledgments)
        * Page 2: {abs_words}-word Abstract (strictly within 150-250 words) + 6 Keywords
-       * Pages 3+: Sections 1-5, Equations 1-4, Table 1, embedded 300 DPI Figures 1-7
+       * Pages 3+: Sections 1-5 (with Methods 2.7 LLM note), Equations 1-4, Table 1, embedded 300 DPI Figs. 1-7
        * Back Matter: mandatory Springer "Statements and Declarations"
          (Funding, Competing Interests, Author Contributions, Ethics Approval, Consent to
-          Participate, Consent for Publication, Data and Code Availability, Use of Generative AI),
+          Participate, Consent for Publication, Data and Code Availability),
          and 51 Springer Basic (author-date) References (including 6 Brain Topography citations).
-   - Cover Letter (1 page, addressed to Drs. Christoph M. Michel & Micah M. Murray):
+   - Cover Letter (1 page, addressed solely to Micah M. Murray, PhD under Cognitive Neuroscience track):
        cover_letter_brain_topography.docx (or copy cover_letter_brain_topography.txt)
    - Abstract (plain text for portal metadata box, {abs_words} words):
        abstract_plain_text.txt
