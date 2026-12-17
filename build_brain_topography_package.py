@@ -902,7 +902,7 @@ def build_cover_letter_and_guide(abs_words: int):
             "imagery keeps ipsilateral mu closer to rest. Together, these cohorts separate two cortical operating "
             "regimes: trait-dependent rhythmic mu gating versus baseline-independent, modality-specific broadband "
             "1/f topography. In Chang2025, mirror therapy shifted 1/f asymmetry to lateral occipital cortex, "
-            "whereas robotic assistance showed exploratory primary-branch S1 steepening sensitive to ICA/ERP "
+            "whereas robotic assistance showed exploratory S1 1/f steepening sensitive to ICA/ERP "
             "controls (\\emph{n} = 28)."
         ),
         (
@@ -913,9 +913,9 @@ def build_cover_letter_and_guide(abs_words: int):
             "• \\textbf{Spatial, muscular, and ICA specificity:} Exact cross-talk function (CTF) leakage ceilings, "
             "Monte Carlo spectral-fitting controls, de-skewed evoked-response subtraction, zero-lag orthogonalization, "
             "and automated bad-channel interpolation plus extended-Infomax ICA/ICLabel (preserving all nine ME–MI "
-            "crossover cells under full ICLabel FDR and raising 8-cell QC retention to 81.0%) support ME–MI "
-            "robustness; the S1/M1 crossover also replicated in Cho2017 after forearm-EMG screening and trial "
-            "matching (\\emph{n} = 50).\n"
+            "crossover cells under full ICLabel FDR and raising spectral fit-quality retention to 81.0%) support "
+            "ME–MI robustness; the S1/M1 crossover also replicated in Cho2017 after forearm-EMG screening and "
+            "trial matching (\\emph{n} = 50).\n"
             "• \\textbf{Hardware timing safeguard for EEG connectivity:} We identify sequential multiplexed ADC "
             "skew in EEGBCI (99.30 µs/ch) that inflates phase-lag connectivity (dwPLI) and show that Fourier "
             "de-skewing brings EEGBCI dwPLI values into the range of simultaneously sampled Chang2025 recordings."
