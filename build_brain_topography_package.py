@@ -899,10 +899,11 @@ def build_cover_letter_and_guide(abs_words: int):
             "greater broadband 1/f lateralization during overt execution and greater periodic mu lateralization "
             "during covert imagery. Rest-to-task decompositions in EEGBCI explain why imagery yields larger mu "
             "asymmetry despite weaker contralateral suppression: execution suppresses M1 mu bilaterally, whereas "
-            "imagery preserves ipsilateral mu closer to rest. Across Chang2025 paradigms, robotic assistance "
-            "showed steeper contralateral than ipsilateral S1 1/f slopes in the primary branch (sensitive to "
-            "artifact controls in \\emph{n} = 28), whereas mirror therapy shifted 1/f asymmetry to lateral "
-            "occipital cortex relative to the reflected visual target."
+            "imagery keeps ipsilateral mu closer to rest. Together, these cohorts separate two cortical operating "
+            "regimes: trait-dependent rhythmic mu gating versus baseline-independent, modality-specific broadband "
+            "1/f topography. In Chang2025, mirror therapy shifted 1/f asymmetry to lateral occipital cortex, "
+            "whereas robotic assistance showed exploratory primary-branch S1 steepening sensitive to ICA/ERP "
+            "controls (\\emph{n} = 28)."
         ),
         (
             "• \\textbf{Interhemispheric gating and trait stability:} Standalone eyes-open resting M1 mu power "
