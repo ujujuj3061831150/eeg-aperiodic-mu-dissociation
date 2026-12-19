@@ -296,7 +296,7 @@ def build_cover_letter_and_guide(abs_words: int) -> None:
             "decompositions explain why imagery yields stronger mu asymmetry despite weaker contralateral "
             "suppression: execution suppresses M1 mu bilaterally, whereas imagery keeps ipsilateral mu near "
             "rest. Together, these cohorts dissociate two operating regimes: trait-dependent rhythmic mu gating "
-            "versus baseline-independent, modality-specific broadband 1/f topography (including mirror-therapy "
+            "versus task-driven, modality-specific broadband 1/f topography (including mirror-therapy "
             "occipital 1/f shifting in Chang2025)."
         ),
         (

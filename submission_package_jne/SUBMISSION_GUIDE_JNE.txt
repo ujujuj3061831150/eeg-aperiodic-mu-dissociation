@@ -35,7 +35,7 @@ Publishing Route: Traditional Subscription Access (Hybrid journal -> £0 / $0 AP
 2. Exact Copy-Paste Fields for ScholarOne Form:
    - Article Type: Paper
    - Title: Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery
-   - Structured Abstract (276 words, strictly <=300 words): copy from abstract_structured_jne.txt
+   - Structured Abstract (291 words, strictly <=300 words): copy from abstract_structured_jne.txt
    - Keywords: EEG source imaging; Spectral parameterization; Sensorimotor topography; Motor imagery; Motor execution; Aperiodic 1/f activity
    - Funding: No funding was received for this research.
    - Ethical Statement (entered in ScholarOne form, hidden from reviewers):
