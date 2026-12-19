@@ -1,0 +1,31 @@
+December 19, 2026
+
+Warren M. Grill, PhD
+Editor-in-Chief, Journal of Neural Engineering
+Department of Biomedical Engineering, Duke University, Durham, NC, USA
+
+Dear Professor Grill,
+
+Please consider our Paper, "Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery," by Hongjie Chen and Fang Duan for publication in Journal of Neural Engineering under double-anonymous peer review. Building directly on recent Journal of Neural Engineering investigations of rhythmic versus broadband spectral modeling (Bloniasz et al. 2025), regional desynchronization onset during motor imagery (Lee 2026), and neurophysiological stability of motor-imagery BCI features (Patel et al. 2026), this study provides a multi-cohort neurophysiological and signal-measurement foundation rather than a single-dataset classifier comparison.
+
+Across three independent human EEG cohorts widely used in neural engineering (N = 189: PhysioNet EEGBCI, n = 109; six-paradigm Chang2025, n = 28; Cho2017 EEG–EMG, N = 52), eLORETA source imaging and spectral parameterization uncover a replicable 2 × 2 Task × Metric crossover in S1 and M1: pooled means show greater broadband 1/f lateralization during overt execution and greater periodic mu lateralization during covert imagery. Rest-to-task decompositions explain why imagery yields stronger mu asymmetry despite weaker contralateral suppression: execution suppresses M1 mu bilaterally, whereas imagery keeps ipsilateral mu near rest. Together, these cohorts dissociate two operating regimes: trait-dependent rhythmic mu gating versus baseline-independent, modality-specific broadband 1/f topography (including mirror-therapy occipital 1/f shifting in Chang2025).
+
+• BCI calibration and reliability paradox: Standalone eyes-open resting M1 mu power tracked imagery mu lateralization across EEGBCI (r = −0.579) and Cho2017 (r = −0.573; high split-half reliability 0.963–0.974 for rest and 0.720–0.924 for imagery mu), whereas individual 1/f lateralization differences were unstable despite reproducible group effects.
+• Hardware timing safeguard for PhysioNet EEGBCI: We identify sequential multiplexed ADC sampling skew in EEGBCI (99.30 µs/ch) that inflates phase-lag connectivity (dwPLI) across the archive and show that Fourier de-skewing brings EEGBCI connectivity into the range of simultaneously sampled Chang2025 recordings.
+• Rigor across spatial, muscular, and ICA controls: Exact cross-talk ceilings, Monte Carlo spectral-fitting checks, evoked-response subtraction, zero-lag orthogonalization, automated bad-channel interpolation plus extended-Infomax ICA/ICLabel (preserving all nine crossover cells under full ICLabel FDR and raising spectral fit-quality retention to 81.0%), and forearm-EMG trial screening with trial-count matching in Cho2017 (n = 50) support robustness.
+
+Suggested Independent Reviewers (no co-authorship or institutional conflict):
+1. Robert M. Hardwick, PhD (UCLouvain) – Motor imagery versus motor execution neurophysiology.
+2. Thomas Donoghue, PhD (University of Manchester) – Spectral parameterization of 1/f EEG.
+3. Olaf Hauk, PhD (MRC CBU, University of Cambridge) – EEG source imaging and spatial leakage.
+4. Moritz Gerster, PhD (Charité – Universitätsmedizin Berlin / MPI CBS) – Periodic–aperiodic EEG.
+5. Hohyun Cho, PhD (University of Alabama at Birmingham) – Simultaneous EEG–EMG motor imagery.
+
+Declarations (per JNE double-anonymous policy): This manuscript is original, unpublished, not under consideration elsewhere, and approved by both authors. Conflict of Interest: The authors declare no competing financial or non-financial interests. Funding: No funding was received. Publishing Route: We request traditional subscription-access publishing (non-open access, zero APC). Code/Data: All scripts and derived tables are archived at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation (withheld from the anonymized PDFs).
+
+Thank you for your time and consideration.
+
+Sincerely,
+Fang Duan (Corresponding Author; ORCID: 0000-0003-0982-2206)
+College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China
+Email: nkfetsh@gmail.com | On behalf of co-author Hongjie Chen (chenhj976@gmail.com)

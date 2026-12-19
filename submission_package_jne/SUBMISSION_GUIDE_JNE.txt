@@ -1,0 +1,46 @@
+Journal of Neural Engineering (IOP Publishing, ISSN 1741-2552) Submission Guide
+===============================================================================
+Portal (ScholarOne Manuscripts): https://mc04.manuscriptcentral.com/jne-iop
+Peer Review Model: Double-Anonymous Peer Review (select Double-Anonymous at submission)
+Publishing Route: Traditional Subscription Access (Hybrid journal -> £0 / $0 APC, Non-OA)
+  * IMPORTANT: Do NOT select Gold Open Access (APC £2655 / $3665). Select Subscription Access.
+
+1. Files to Upload in ScholarOne (all filenames strictly a-zA-Z0-9_):
+   - Complete Document for Review (100% anonymized PDF, 12 pt, no line numbers, embedded Figs. 1-7 & Table 1):
+       manuscript_jne_anonymous.pdf
+   - Cover Letter (1 page, addressed to Warren M. Grill, PhD, includes mandatory COI disclosure):
+       cover_letter_jne.docx (or paste cover_letter_jne.txt)
+   - Supplementary Data (all 100% anonymized; enter SI Title <=30 chars & Description <=30 words):
+       1) ESM_1_Supplementary_Information.pdf
+          Title (<=30 chars): Supplementary Information PDF
+          Description (<=30 words): Supplementary Tables S1 to S6, Supplementary Figures S1 to S2, and Supplementary Note detailing all controls, EMG validation, reliability, and ICA sensitivity analyses.
+       2) ESM_2_Supplementary_Table_S1.csv
+          Title (<=30 chars): Supplementary Table S1 CSV
+          Description (<=30 words): Complete primary-cohort contrast statistics with effect sizes, confidence intervals, and Benjamini-Hochberg FDR values.
+       3) ESM_3_Split_Half_Reliability.csv
+          Title (<=30 chars): Split-Half Reliability CSV
+          Description (<=30 words): Odd-even split-half internal reliability and disattenuated resting-mu correlations across EEGBCI, Chang2025, and Cho2017.
+       4) ESM_4_ICA_Sensitivity_EEGBCI.csv
+          Title (<=30 chars): EEGBCI ICA Sensitivity CSV
+          Description (<=30 words): Participant-level spectral parameters under automated bad-channel interpolation and full or ocular-only extended-Infomax ICA/ICLabel cleaning in EEGBCI.
+       5) ESM_5_ICA_Sensitivity_Chang2025.csv
+          Title (<=30 chars): Chang2025 ICA Sensitivity CSV
+          Description (<=30 words): Participant-level spectral parameters under automated bad-channel interpolation and full or ocular-only extended-Infomax ICA/ICLabel cleaning in Chang2025.
+
+   * NOTE: No separate Title Page file is needed for new double-anonymous JNE submissions!
+     Enter all co-authors directly in Step 4 of ScholarOne:
+       - Author 1: Hongjie Chen (chenhj976@gmail.com) - College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China
+       - Author 2 (Corresponding): Fang Duan (nkfetsh@gmail.com, ORCID: 0000-0003-0982-2206) - College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China
+
+2. Exact Copy-Paste Fields for ScholarOne Form:
+   - Article Type: Paper
+   - Title: Periodic Mu Gating and Aperiodic 1/f Remodeling Dissociate Motor Execution From Imagery
+   - Structured Abstract (276 words, strictly <=300 words): copy from abstract_structured_jne.txt
+   - Keywords: EEG source imaging; Spectral parameterization; Sensorimotor topography; Motor imagery; Motor execution; Aperiodic 1/f activity
+   - Funding: No funding was received for this research.
+   - Ethical Statement (entered in ScholarOne form, hidden from reviewers):
+       This study performed secondary analyses of three publicly available, de-identified human EEG archives (PhysioNet EEGBCI, Chang2025, and Cho2017) whose original data collection received institutional ethics approval and written informed consent in accordance with the Declaration of Helsinki. Because no new human data were collected, additional institutional ethical approval was not required.
+   - Data Availability Statement (entered in ScholarOne form):
+       All three EEG datasets are publicly available via PhysioNet (https://physionet.org/content/eegmmidb/), Chang et al. (2025) (https://doi.org/10.6084/m9.figshare.28831730.v2), and Cho et al. (2017) (https://doi.org/10.5524/100295). Derived participant-level CSV tables and Python scripts reproducing all statistics, tables, and figures are publicly archived at https://github.com/ujujuj3061831150/eeg-aperiodic-mu-dissociation.
+   - Generative AI Disclosure (entered in ScholarOne form / Acknowledgements at revision):
+       During the preparation of this manuscript, the authors used Google Gemini and OpenAI ChatGPT to support code verification assistance and copy editing for grammar and readability. All empirical analyses were executed and verified locally by the authors, all empirical data figures were generated programmatically from analysis scripts, and both schematic diagrams were manually drawn as editable PowerPoint vector graphics with no generative AI imagery. The authors reviewed, validated and critically assessed all AI-assisted outputs and take full responsibility for the content of the manuscript.
